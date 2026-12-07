@@ -589,6 +589,85 @@ details p{padding:0 0 20px;max-width:60ch;color:var(--muted)}
 </main>
 
 <style>
+.cveil{position:fixed;inset:0;z-index:65;background:rgba(15,15,15,.3);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .45s ease}
+body.c-open .cveil{opacity:1;pointer-events:auto}
+.cpan{position:fixed;z-index:70;left:50%;bottom:20px;transform:translateX(-50%);width:min(440px,calc(100vw - 24px));height:60px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;border-radius:30px;background:light-dark(rgba(255,255,255,.86),rgba(23,23,22,.86));backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.18);overflow:hidden;transition:width .7s var(--ease2),height .7s var(--ease2),border-radius .7s var(--ease2),box-shadow .5s ease,background-color .4s ease}
+.cpan::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a,0deg),rgba(232,182,76,.0),rgba(232,182,76,.9),rgba(185,195,255,.9),rgba(159,211,164,.9),rgba(232,182,76,0) 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ring 5s linear infinite;pointer-events:none;opacity:.9;transition:opacity .5s ease}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes ring{to{--a:360deg}}
+.cpan:hover{box-shadow:0 22px 60px rgba(0,0,0,.24)}
+body.c-open .cpan{width:min(580px,calc(100vw - 24px));height:min(720px,calc(100svh - 96px));border-radius:24px;background:var(--bg);box-shadow:0 40px 120px rgba(0,0,0,.35)}
+body.c-open .cpan::before{opacity:0}
+body.in-studio .cpan{display:none}
+body:not(.c-show):not(.c-open) .cpan{opacity:0;transform:translate(-50%,30px);pointer-events:none}
+.cpan{transition:width .7s var(--ease2),height .7s var(--ease2),border-radius .7s var(--ease2),box-shadow .5s ease,background-color .4s ease,opacity .5s ease,transform .7s var(--ease2)}
+.ctop{max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease2),opacity .4s ease}
+body.c-open .ctop{max-height:140px;opacity:1}
+.chd{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#0f0f0f;color:#efeee9}
+.orb{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:conic-gradient(from 0deg,#e8b64c,#b9c3ff,#9fd3a4,#e8b64c);animation:spin 7s linear infinite}
+.orb::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--ob,#0f0f0f)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chd b{display:block;font:400 19px/1.1 var(--serif)}
+.chd small{font-size:12px;color:#a4a39c}
+.chd .x{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid rgba(239,238,233,.25);background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center}
+.cst{display:flex;gap:4px;padding:10px 16px 0}
+.cst i{flex:1;height:3px;border-radius:2px;background:var(--line);transition:background-color .4s}
+.cst i.on{background:var(--ink)}
+.cmsg{overflow-y:auto;padding:14px 16px 8px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;opacity:0;transition:opacity .4s ease .15s}
+body.c-open .cmsg{opacity:1}
+.m{max-width:86%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.45;animation:min .45s var(--ease2) both;white-space:pre-wrap}
+@keyframes min{from{opacity:0;transform:translateY(8px)}}
+.m.bot{align-self:flex-start;background:var(--bone);border-bottom-left-radius:6px}
+.m.me{align-self:flex-end;background:#0f0f0f;color:#efeee9;border-bottom-right-radius:6px}
+.m.typ{display:inline-flex;gap:4px;padding:14px}
+.m.typ i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bl 1.1s infinite}
+.m.typ i:nth-child(2){animation-delay:.15s}.m.typ i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25;transform:translateY(-2px)}}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:100%;animation:min .45s var(--ease2) both}
+.chips2 button{min-height:38px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:13.5px;color:inherit}
+.chips2 button:hover{border-color:var(--ink)}
+.chips2 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips2 .go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plan{align-self:stretch;border-radius:18px;border:1px solid var(--line);background:var(--card);overflow:hidden;animation:min .6s var(--ease2) both;flex:none}
+.plan .ph{padding:14px 16px;background:var(--bone);display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.plan .ph b{font:400 22px/1.1 var(--serif)}
+.plan .ph strong{font:300 30px/1 var(--serif);white-space:nowrap}
+.plan .pb{padding:12px 16px;display:grid;gap:10px;font-size:14px}
+.plan .it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center}
+.plan .it img{width:64px;height:64px;object-fit:contain;border-radius:10px;background:var(--stage)}
+.plan .it small{display:block;color:var(--muted);font-size:12.5px}
+.plan .it em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan .why{color:var(--muted);font-size:13.5px}
+.plan .tl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.plan .tl3 div{border-radius:10px;padding:8px;background:var(--bone);font-size:12.5px}
+.plan .tl3 b{display:block;font-weight:500;font-size:13.5px}
+.plan .warn{border-radius:10px;padding:8px 10px;background:#f4d9a8;color:#3a2a06;font-size:13px}
+.plan .pa{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 14px}
+.plan .pa button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:13.5px;color:inherit}
+.plan .pa button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cin{display:flex;align-items:flex-end;gap:8px;padding:9px 9px 9px 14px;transition:padding .5s var(--ease2)}
+body.c-open .cin{padding:10px 12px 12px;border-top:1px solid var(--line)}
+.cin .orb{--ob:light-dark(#fff,#171716);width:26px;height:26px;margin-bottom:8px;transition:width .4s,opacity .4s}
+body.c-open .cin .orb{width:0;opacity:0;margin-right:-8px}
+.cin textarea{flex:1;resize:none;border:0;border-radius:14px;background:transparent;padding:10px 4px;font:400 16px/1.4 var(--sans);color:inherit;min-height:42px;max-height:120px;outline:none;transition:background-color .4s,padding .4s}
+body.c-open .cin textarea{border:1px solid var(--line);background:var(--card);padding:11px 14px}
+body.c-open .cin textarea:focus{border-color:var(--ink)}
+.cin button{width:42px;height:42px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;display:grid;place-items:center;flex:none;transition:border-radius .5s,transform .3s}
+body.c-open .cin button{border-radius:14px;width:46px;height:46px}
+.cin button:active{transform:scale(.94)}
+.cfoot{padding:0 14px 10px;font-size:11.5px;color:var(--muted);text-align:center;display:none}
+body.c-open .cfoot{display:block}
+@media(max-width:600px){body.c-open .cpan{bottom:0;width:100vw;height:min(90svh,780px);border-radius:22px 22px 0 0}.cpan{bottom:12px}.plan .tl3{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.cpan::before{animation:none}}
+</style>
+<div class="cveil" id="cveil"></div>
+<div class="cpan" id="cpan" role="dialog" aria-labelledby="cTitle">
+  <div class="ctop"><div class="chd"><span class="orb" aria-hidden="true"></span><div><b id="cTitle">Soho Merch concierge</b><small id="cMode">A few questions, then your suggested plan</small></div><button class="x" id="cX" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="cst" id="cSt" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+  <div class="cmsg" id="cMsg" aria-live="polite"></div>
+  <div><form class="cin" id="cIn"><span class="orb" aria-hidden="true"></span><textarea id="cT" rows="1" placeholder="Ask about your merch" aria-label="Ask the merch concierge"></textarea><button type="submit" id="cSend" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></form><p class="cfoot">Prices are estimates until a founder confirms the quote. Your details are only used to reply to you.</p></div>
+</div>
+
+<style>
 .studio{padding-top:64px;min-height:100svh;background:var(--bg)}
 .sbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px max(2vw,16px);border-bottom:1px solid var(--line)}
 .sbar input{height:40px;border:1px solid transparent;border-radius:8px;background:transparent;padding:0 10px;font:400 22px/1 var(--serif);width:min(320px,60vw)}
@@ -1190,6 +1269,143 @@ let px=0,py=0,tx=0,ty=0,hRaf=0;
 heroEl.addEventListener('pointermove',e=>{if(RM||e.pointerType!=='mouse')return;const r=heroEl.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;heroEl.style.setProperty('--gx',(e.clientX-r.left)+'px');heroEl.style.setProperty('--gy',(e.clientY-r.top)+'px');if(!hRaf)hRaf=requestAnimationFrame(hPar)});
 function hPar(){hRaf=0;px+=(tx-px)*.18;py+=(ty-py)*.18;$$('.hi').forEach((b,k)=>{const d=HS[k].z/6;b.style.setProperty('--px',(-px*30*d).toFixed(1)+'px');b.style.setProperty('--py',(-py*18*d).toFixed(1)+'px')});if(Math.abs(tx-px)>.002||Math.abs(ty-py)>.002)hRaf=requestAnimationFrame(hPar)}
 $('#hglow').style.cssText='';heroEl.addEventListener('pointermove',e=>{const r=heroEl.getBoundingClientRect();$('#hglow').style.setProperty('--gx',(e.clientX-r.left)+'px');$('#hglow').style.setProperty('--gy',(e.clientY-r.top)+'px')});
+
+/* ---------- merch concierge: contact first, then questions, then a priced plan ---------- */
+{
+const cp=$('#cpan'),cm=$('#cMsg'),ct=$('#cT'),cf=$('#cIn');
+const C={step:'start',name:'',company:'',contact:'',desc:'',items:[],qty:0,ctype:'',path:'',method:'',deadline:null,dlTxt:'',delivery:'',sample:null,blank:false,ai:false,hist:[],started:false,busy:false};
+const MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const SYN=[[/zip(?:ped)?[\s-]*(?:up\s*)?hood(?:ie|y)?s?/gi,'zip'],[/hood(?:ie|y|ies)s?/gi,'sohood'],[/sweat\s?shirts?|crew\s?necks?|jumpers?|crewnecks?/gi,'clique'],[/polos?/gi,'club'],[/crop(?:\s?tops?)?/gi,'crop'],[/long[\s-]?sleeves?/gi,'long'],[/caps?\b|snapbacks?|hats?\b/gi,'snap'],[/t[\s-]?shirts?|tees?\b|shirts?\b/gi,'allday']];
+const scrollEnd=()=>requestAnimationFrame(()=>{cm.scrollTop=cm.scrollHeight});
+const bubble=(t,who)=>{const d=document.createElement('div');d.className='m '+who;d.textContent=t;cm.appendChild(d);scrollEnd();return d};
+const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+async function say(t,ms=650){const ty=document.createElement('div');ty.className='m bot typ';ty.innerHTML='<i></i><i></i><i></i>';cm.appendChild(ty);scrollEnd();await wait(Math.min(1400,ms+t.length*6));ty.remove();bubble(t,'bot');C.hist.push({role:'assistant',content:t})}
+function chips(opts,{multi=false,done='Done'}={}){clearChips();const w=document.createElement('div');w.className='chips2';w.id='cChips';const sel=new Set();
+ w.innerHTML=opts.map(o=>`<button type="button" data-v="${esc(o[0])}" aria-pressed="false">${esc(o[1]||o[0])}</button>`).join('')+(multi?`<button type="button" class="go" data-done="1">${esc(done)}</button>`:'');
+ w.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.done){if(!sel.size)return;const v=[...sel];clearChips();handle(v.map(x=>(opts.find(o=>o[0]===x)||[x,x])[1]||x).join(', '),v);return}
+  if(multi){const v=b.dataset.v;sel.has(v)?sel.delete(v):sel.add(v);b.setAttribute('aria-pressed',sel.has(v)?'true':'false');return}
+  const o=opts.find(o=>o[0]===b.dataset.v);clearChips();handle(o[1]||o[0],[o[0]])};
+ cm.appendChild(w);scrollEnd()}
+const clearChips=()=>$('#cChips')?.remove();
+function stage(n){$$('#cSt i').forEach((x,i)=>x.classList.toggle('on',i<n))}
+
+/* parsing */
+function parse(t){const s=' '+t.toLowerCase()+' ';const hits=[];
+ SYN.forEach(([re,k])=>{re.lastIndex=0;let m;while((m=re.exec(s))){const a=m.index,b=a+m[0].length;if(hits.some(h=>a<h.b&&b>h.a))continue;let kk=k;if(k==='allday'&&/oversized|heavy|boxy|street/.test(s.slice(Math.max(0,a-30),b)))kk='ohso';const nb=s.slice(Math.max(0,a-26),a).match(/(\d{1,5})\D{0,20}$/);hits.push({a,b,k:kk,q:nb?+nb[1]:0})}});
+ const items=[];hits.sort((x,y)=>x.a-y.a).forEach(h=>{const ex=items.find(i=>i.k===h.k);if(ex)ex.q+=h.q;else items.push({k:h.k,q:h.q})});
+ if(items.length)C.items=mergeItems(C.items,items);
+ const qn=s.match(/(\d{1,5})\s*(?:pcs|pieces|units|people|staff|guests|attendees|employees|members|x\b)/)||(!items.length&&s.match(/\b(\d{2,5})\b/));if(qn&&!C.items.some(i=>i.q))C.qty=+qn[1];
+ Object.keys(COL).forEach(c=>{if(s.includes(c))C.colour=c});
+ if(/\bblanks?\b|undecorated|plain|print (?:them|it)? ?ourselves|decorate (?:them )?ourselves/.test(s)){C.blank=true;C.method='none'}
+ else if(/embroider/.test(s))C.method='emb';else if(/screen/.test(s))C.method='screen';else if(/\bdtf\b|transfer/.test(s))C.method='dtf';else if(/\bdtg\b|digital|photo/.test(s))C.method='dtg';else if(/puff/.test(s))C.method='puff';
+ if(/government|ministry|authority|municipal|\bgov\b|federal/.test(s))C.ctype='gov';else if(/\bcorporate\b|\bbank\b|enterprise|multinational/.test(s))C.ctype=C.ctype||'corp';else if(/caf[eé]|restaurant|\bgym\b|startup|creator|agency|small business|our brand/.test(s))C.ctype=C.ctype||'sme';
+ if(/reorder|same as (?:last|before)|again/.test(s))C.path='reorder';else if(/adapt|tweak|refresh|update (?:our|the) logo/.test(s))C.path='adapt';else if(/new design|new artwork|need (?:a )?design|no logo|create (?:a )?design|design (?:it|something) for/.test(s))C.path='new';else if(/logo|artwork ready|vector|our design|have (?:a|the|our) design/.test(s)&&!C.path)C.path='visual';
+ if(/outside dubai|abu dhabi|sharjah|ajman|ras al|fujairah|umm al|oman|saudi|ksa|riyadh|qatar|bahrain|kuwait/.test(s))C.delivery='outside';else if(/collect|pick ?up/.test(s))C.delivery='pick';else if(/deliver/.test(s)&&/dubai/.test(s))C.delivery='one';
+ if(/sample/.test(s))C.sample=!/no sample|without (?:a )?sample|don.?t need (?:a )?sample|skip (?:the )?sample/.test(s);
+ const dl=parseDate(s);if(dl){C.deadline=dl;C.dlTxt=fmtD(dl)}
+ if(/event|conference|festival|launch|giveaway|activation|expo/.test(s))C.ctx='event';else if(/staff|uniform|team wear|crew|waiters|baristas/.test(s))C.ctx='staff';else if(/offsite|team|onboarding|welcome kit|new hires/.test(s))C.ctx=C.ctx||'team';
+ if(/winter|cold|offsite/.test(s))C.warm=true}
+function mergeItems(a,b){const out=a.map(x=>({...x}));b.forEach(i=>{const e=out.find(x=>x.k===i.k);if(e){if(i.q)e.q=i.q}else out.push({...i})});return out}
+function parseDate(s){const now=new Date();let m;
+ if(/asap|urgent|as soon as/.test(s))return addBiz(now,10);
+ if((m=s.match(/in (\d+|a|one|two|three|four|six) (day|week|month)s?/))){const n={a:1,one:1,two:2,three:3,four:4,six:6}[m[1]]||+m[1];const d=new Date(now);d.setDate(d.getDate()+n*(m[2]==='day'?1:m[2]==='week'?7:30));return d}
+ if(/next week/.test(s)){const d=new Date(now);d.setDate(d.getDate()+7);return d}
+ if(/next month/.test(s)){const d=new Date(now.getFullYear(),now.getMonth()+1,20);return d}
+ if((m=s.match(/(\d{1,2})(?:st|nd|rd|th)?\s*(?:of\s*)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/))||(m=s.match(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s*(\d{1,2})(?:st|nd|rd|th)?\b/))){const day=+(/\d/.test(m[1])?m[1]:m[2]),mo=MON.indexOf((/\d/.test(m[1])?m[2]:m[1]).slice(0,3));let d=new Date(now.getFullYear(),mo,day);if(d<now)d.setFullYear(d.getFullYear()+1);return d}
+ if((m=s.match(/(early|mid|late|end of)\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/))){const mo=MON.indexOf(m[2]);let d=new Date(now.getFullYear(),mo,{early:7,mid:15,late:25,'end of':28}[m[1]]);if(d<now)d.setFullYear(d.getFullYear()+1);return d}
+ return null}
+
+/* questions, asked one at a time for whatever is still missing */
+const Q={
+ items:async()=>{await say('Which pieces are you thinking of? Pick one or more, or let me suggest.');chips([...Object.entries(P).map(([k,v])=>[k,v.name+' · '+v.kind.replace(/ (sweatshirt|tee|cap|hoodie)$/,' $1')]),['suggest','Not sure, suggest something']],{multi:true})},
+ qty:async()=>{await say(C.items.length>1?'Roughly how many pieces in total? I’ll split it across the items, and you can adjust later.':'Roughly how many pieces?');chips([['15','10–19'],['30','20–49'],['60','50–99'],['150','100–249'],['300','250+']])},
+ ctype:async()=>{await say('Who is the order for? This decides how payment works.');chips([['sme','SME or startup'],['corp','Corporate'],['gov','Government'],['sme2','Creator or brand']])},
+ path:async()=>{await say('What’s the artwork situation?');chips([['visual','Logo ready to use'],['adapt','Adapt our existing logo'],['new','We need new artwork'],['reorder','Reorder of a past design']])},
+ method:async()=>{await say('Any decoration in mind? If not, I’ll recommend one per item.');chips([['auto','You recommend'],['emb','Embroidery'],['screen','Screen print'],['dtf','DTF transfer'],['dtg','Direct to garment'],['puff','Puff print'],['none','No decoration, blanks only']])},
+ deadline:async()=>{await say('When do you need them in hand? Pick one or type a date.');chips([['14','Within 2 weeks'],['25','In 3–4 weeks'],['45','In 1–2 months'],['flex','Flexible']])},
+ delivery:async()=>{await say('Where should they go?');chips([['one','Delivery in Dubai'],['pick','Collect from the studio'],['outside','Outside Dubai']])},
+ sample:async()=>{const big=totalQty()>=100||C.path==='new';await say(big?'For an order this size, a physical sample first is worth it. Would you like one?':'Would you like a physical sample to approve before the run?');chips([['y','Yes, sample first'],['n','No, the mockup is enough']])}};
+const ORDER=['items','qty','ctype','path','method','deadline','delivery','sample'];
+function missing(){return ORDER.find(k=>{if(k==='items')return!C.items.length;if(k==='qty')return!totalQty();if(k==='ctype')return!C.ctype;if(k==='path')return!C.blank&&!C.path;if(k==='method')return!C.method;if(k==='deadline')return!C.deadline&&C.dlTxt!=='flexible';if(k==='delivery')return!C.delivery;if(k==='sample')return!C.blank&&C.sample===null})}
+const totalQty=()=>C.items.reduce((a,i)=>a+(i.q||0),0)||C.qty;
+function suggestItems(){const s=[];if(C.ctx==='staff')s.push('club','allday');else if(C.ctx==='event')s.push('allday','snap');else if(C.warm||C.ctx==='team')s.push('sohood','allday');else s.push('allday','sohood');return s.map(k=>({k,q:0}))}
+
+async function next(){const k=missing();if(k){stage(k==='items'||k==='qty'?2:3);C.step=k;await Q[k]();return}stage(4);C.step='plan';await plan()}
+
+/* plan + quote, priced with the same model as the Studio */
+function recMethod(k,q){const p=P[k];if(C.method&&C.method!=='auto'&&C.method!=='none'&&p.m.includes(C.method))return C.method;if(['snap','club','zip'].includes(k))return'emb';if(q>=25&&p.m.includes('screen'))return'screen';return p.m.includes('dtf')?'dtf':p.m[0]}
+const WHY={emb:'Embroidery: raised, premium and durable, the natural choice for caps, polos and chest logos.',screen:'Screen print: the best price per piece from 25 pieces, with crisp opaque ink.',dtf:'DTF transfer: no minimum and full colour, good for small runs and tight dates.',dtg:'Direct to garment: soft hand-feel for photos and gradients in small runs.',puff:'Puff print: raised statement lettering, from 24 pieces.'};
+function split(q){const w=[.1,.3,.3,.2,.1],o={};SIZES.forEach((z,i)=>o[z]=Math.floor(q*w[i]));let r=q-Object.values(o).reduce((a,b)=>a+b,0);for(const z of['M','L','XL','S','XXL']){if(r<=0)break;o[z]++;r--}return o}
+function buildItems(){let its=C.items.map(i=>({...i}));const tq=C.qty;if(its.some(i=>!i.q)){const known=its.reduce((a,i)=>a+(i.q||0),0),blanks=its.filter(i=>!i.q);const rest=Math.max(blanks.length*10,(tq||blanks.length*25)-known);blanks.forEach((i,n)=>i.q=Math.round(rest/blanks.length)+(n===0?rest%blanks.length:0))}
+ return its.map(i=>{const p=P[i.k],colour=p.cols.includes(C.colour)?C.colour:(p.cols.includes('black')?'black':p.cols[0]);const method=C.blank?p.m[0]:recMethod(i.k,i.q);const dk=lumH(COL[colour])<.45;const area=Object.keys(p.a)[0];
+  const areas={front:art(),chest:art(),back:art(),side:art()};if(!C.blank)areas[area]=art({kind:'logo',logo:area==='chest'||area==='side'?'star':'badge',ink:dk?'#efeee9':'#111111'});
+  const st={...DEF(),product:i.k,colour,method,ctype:C.ctype||'sme',path:C.path||'visual',sample:!!C.sample,fulfil:C.delivery==='pick'?'pick':'one',brand:(C.company||'Your brand').toUpperCase().slice(0,22),areas,area,view:'front'};if(p.one)st.one=i.q;else st.sizes=split(i.q);return{...i,colour,method,st,r:price(st)}})}
+async function plan(){const its=buildItems();C.plan=its;const total=its.reduce((a,i)=>a+i.r.total,0),q=its.reduce((a,i)=>a+i.q,0);
+ const dp=DP[C.path||'visual'],days=Math.max(...its.map(i=>i.r.days)),t0=new Date(),quote=addBiz(t0,1),mk=addBiz(quote,C.blank?0:(C.path==='new'||C.path==='adapt'?4:2)),smp=C.sample?addBiz(mk,3):mk,ready=addBiz(smp,1+days),land=addBiz(ready,C.delivery==='pick'?0:2);
+ const late=C.deadline&&land>C.deadline;
+ await say(`Thanks${C.name?', '+C.name.split(' ')[0]:''}. Here’s a suggested plan for ${C.company||'you'}. It uses our real blank prices; decoration and fees are estimates until a founder confirms the quote.`,500);
+ const el=document.createElement('div');el.className='plan';
+ el.innerHTML=`<div class="ph"><div><span class="lab muted">Suggested plan · ${q} pieces</span><br><b>${esc(C.company||'Your merch')}</b></div><div style="text-align:right"><span class="lab muted">Estimate incl. VAT</span><br><strong>${aed(total,0)}${(dp.tier&&!C.blank)||C.delivery==='outside'||C.sample?'+':''}</strong></div></div>
+ <div class="pb">${its.map((i,n)=>`<div class="it"><img alt="" data-n="${n}"><div><b style="font-weight:500">${i.q} × ${esc(P[i.k].name)}</b> <span class="muted">(${SKU[i.k]})</span><small>${esc(i.colour)} · ${C.blank?'blank, no decoration':esc(M[i.method].name)} · ${aed(i.r.per)} each</small></div><em>${aed(i.r.total,0)}</em></div>`).join('')}
+ ${C.blank?'<p class="why">Blanks only: this can go straight through the wholesale store, with trade tiers of 5–15% off from 50 pieces.</p>':`<p class="why">${[...new Set(its.map(i=>i.method))].map(m=>WHY[m]).join(' ')}</p>`}
+ <div class="tl3"><div><span class="muted">Quote approved</span><b>${fmtD(quote)}</b></div><div><span class="muted">${C.blank?'Order confirmed':C.sample?'Sample signed off':'Mockup signed off'}</span><b>${fmtD(C.blank?quote:smp)}</b></div><div><span class="muted">${C.delivery==='pick'?'Ready to collect':'Delivered'}</span><b>${fmtD(land)}</b></div></div>
+ ${late?`<div class="warn">That’s after your date of ${esc(C.dlTxt)}. To make it, we’d suggest DTF instead of ${esc(M[its[0].method].name.toLowerCase())}${C.sample?', skipping the physical sample':''}, or a split delivery. A founder will confirm what’s possible.</div>`:''}
+ <p class="why"><b style="font-weight:500;color:var(--ink)">${esc(CT[C.ctype||'sme'].n)} terms.</b> ${esc(CT[C.ctype||'sme'].pay)}${dp.tier&&!C.blank?` Design fee: ${esc(dp.tier)} tier, quoted separately.`:''}${C.sample?' Sample: quoted separately.':''}${C.delivery==='outside'?' Delivery outside Dubai: quoted separately.':''}</p></div>
+ <div class="pa"><button class="pri" data-a="send">Send to the Soho Merch team</button><button data-a="studio">${C.blank?'Open wholesale':'Open in the Studio'}</button><button data-a="edit">Change something</button><button data-a="copy">Copy plan</button></div>`;
+ cm.appendChild(el);scrollEnd();
+ const tc=document.createElement('canvas');tc.width=tc.height=N;for(let n=0;n<its.length;n++){if(await render(its[n].st,'front',tc)){const im=el.querySelector(`img[data-n="${n}"]`);if(im)im.src=tc.toDataURL('image/webp',.85)}}
+ el.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='send'){b.disabled=true;bubble('Send it to the team','me');await say(`Done. In the live system this creates your brief and a draft quote v1 in the founders’ approval queue, and the team replies to ${C.contact} once a founder approves it. (This is a prototype, so nothing has been sent yet.)`)}
+  if(a==='studio'){const i=its[0];if(C.blank){wk=i.k;wCol='';wsRender();close();document.getElementById('wholesale').scrollIntoView({behavior:RM?'auto':'smooth'});return}S=JSON.parse(JSON.stringify(i.st));$('#dname').value=(C.company||'My')+' merch';commit();full();close();go('studio')}
+  if(a==='edit'){await say('What would you like to change?');chips([['items','Items'],['qty','Quantity'],['method','Decoration'],['deadline','Date'],['delivery','Delivery'],['sample','Sample'],['ctype','Client type']]);C.step='edit'}
+  if(a==='copy'){const txt=`Soho Merch plan for ${C.company} (${C.name}, ${C.contact})\n`+its.map(i=>`${i.q} x ${P[i.k].name} (${SKU[i.k]}), ${i.colour}, ${C.blank?'blank':M[i.method].name}: ${aed(i.r.total,0)}`).join('\n')+`\nEstimate incl. VAT: ${aed(total,0)}\nDelivery by: ${fmtD(land)}\nTerms: ${CT[C.ctype||'sme'].pay}`;try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch{b.textContent='Copy not available'}}}}
+
+/* the conversation */
+async function handle(text,vals){if(C.busy)return;C.busy=true;clearChips();bubble(text,'me');C.hist.push({role:'user',content:text});const v=vals&&vals[0];
+ try{
+ if(C.step==='name'&&(text.trim().split(/\s+/).length>4||/\d/.test(text))){C.desc=text;await say('Great, I’ll plan that with you. First, what’s your name?');return}
+ if(C.step==='name'){C.name=text.replace(/^(hi|hello|hey)[,!.\s]*/i,'').replace(/^(i'?m|my name is|this is)\s+/i,'').split(/\s+/).slice(0,3).join(' ').replace(/[^\p{L}\s'.-]/gu,'').trim()||text.slice(0,30);C.step='company';await say(`Nice to meet you, ${C.name.split(' ')[0]}. Which company or brand is this for?`)}
+ else if(C.step==='company'){C.company=text.trim().slice(0,40);parse(text);C.step='contact';await say('And the best email or WhatsApp number to send your plan to?')}
+ else if(C.step==='contact'){const em=text.match(/[^\s@]+@[^\s@]+\.[^\s@]{2,}/),ph=text.replace(/[^\d+]/g,'');if(!em&&ph.replace(/\D/g,'').length<8){await say('That doesn’t look like an email address or phone number. Could you check it?');return}C.contact=em?em[0]:ph;stage(1);
+  if(C.desc){parse(C.desc);C.step='desc';await say('Thanks. I’ve got your request, so let me ask a few things to fill in the gaps.');await next()}else{C.step='desc';stage(2);await say('Thanks. Now tell me about the merch: who it’s for, what you have in mind, and any dates. Whatever you know so far is fine.');chips([['eg1','60 embroidered polos for our café staff'],['eg2','Caps and tees for an event in 3 weeks'],['eg3','Blank hoodies to print ourselves'],['eg4','Not sure yet, help me choose']])}}
+ else if(C.ai&&C.step!=='edit'&&!vals){await aiTurn()}
+ else if(C.step==='desc'){if(v==='eg4'||/not sure|help me choose|no idea/i.test(text)){C.items=[];await say('No problem. What’s the occasion: staff wear, an event, a team gift, or merch to sell?');chips([['staff','Staff wear'],['event','An event'],['team','Team gift or offsite'],['sell','Merch to sell']]);C.step='ctx'}else{C.desc=text;parse(text);await next()}}
+ else if(C.step==='ctx'){C.ctx=v==='sell'?'event':v||'team';if(v==='sell')C.ctype='sme';C.items=suggestItems();await say(`For that, I’d start with ${C.items.map(i=>P[i.k].name+' ('+P[i.k].kind.toLowerCase()+')').join(' and ')}. You can swap these later.`);await next()}
+ else if(C.step==='edit'){if(v==='items')C.items=[];if(v==='qty'){C.qty=0;C.items.forEach(i=>i.q=0)}if(v==='method')C.method='';if(v==='deadline'){C.deadline=null;C.dlTxt=''}if(v==='delivery')C.delivery='';if(v==='sample')C.sample=null;if(v==='ctype')C.ctype='';if(!vals)parse(text);await next()}
+ else{const k=C.step;
+  if(vals){if(k==='items'){if(vals.includes('suggest'))C.items=suggestItems();else C.items=vals.filter(x=>P[x]).map(x=>({k:x,q:0}))}
+   if(k==='qty'){C.qty=+v;C.items.forEach(i=>i.q=0)}
+   if(k==='ctype')C.ctype=v==='sme2'?'sme':v;
+   if(k==='path')C.path=v;
+   if(k==='method'){if(v==='none'){C.blank=true;C.method='none'}else C.method=v}
+   if(k==='deadline'){if(v==='flex'){C.dlTxt='flexible'}else{const d=new Date();d.setDate(d.getDate()+(+v));C.deadline=d;C.dlTxt=fmtD(d)}}
+   if(k==='delivery')C.delivery=v;
+   if(k==='sample')C.sample=v==='y'}
+  else{parse(text);if(k==='qty'&&!totalQty()){const n=text.match(/\d+/);if(n)C.qty=+n[0]}
+   if(k==='deadline'&&!C.deadline&&/flex|no rush|whenever|any ?time/i.test(text))C.dlTxt='flexible';
+   if(k==='sample'&&C.sample===null&&/^(y|yes|sure|ok)/i.test(text))C.sample=true;if(k==='sample'&&C.sample===null&&/^(n|no|nope)/i.test(text))C.sample=false;
+   if(k==='method'&&!C.method&&/recommend|you choose|not sure|any/i.test(text))C.method='auto'}
+  await next()}
+ }finally{C.busy=false}}
+
+/* optional real AI: on Vercel, /api/concierge answers if an API key is set; anything else stays on the guided flow */
+async function aiTurn(){try{const r=await fetch('/api/concierge',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:C.name,company:C.company,messages:C.hist.slice(-24)})});if(!r.ok)throw 0;const j=await r.json();let t=String(j.text||'');const m=t.match(/PLAN_JSON\s*:?\s*(\{[\s\S]*\})/);if(m){t=t.slice(0,m.index).trim();try{const p=JSON.parse(m[1]);applyAI(p)}catch{}}
+  if(t)await say(t,300);if(m){C.step='plan';stage(4);const k=missing();if(k){C.ai=false;await next()}else await plan()}}
+ catch{C.ai=false;$('#cMode').textContent='A few questions, then your suggested plan';parse(C.hist.filter(h=>h.role==='user').map(h=>h.content).join(' . '));await next()}}
+function applyAI(p){if(Array.isArray(p.items))C.items=p.items.filter(i=>P[i.product]).map(i=>({k:i.product,q:+i.qty||0}));if(p.colour&&COL[p.colour])C.colour=p.colour;if(p.method){if(p.method==='none'){C.blank=true;C.method='none'}else C.method=p.method}if(CT[p.client_type])C.ctype=p.client_type;if(DP[p.design_path])C.path=p.design_path;if(p.deadline){const d=new Date(p.deadline);if(!isNaN(d)){C.deadline=d;C.dlTxt=fmtD(d)}}if(['one','pick','outside'].includes(p.delivery))C.delivery=p.delivery;if(typeof p.sample==='boolean')C.sample=p.sample}
+fetch('/api/concierge').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ai){C.ai=true;$('#cMode').textContent='AI concierge · a founder confirms every quote'}}).catch(()=>{});
+
+/* open, close, input */
+async function open(){if(document.body.classList.contains('c-open'))return;document.body.classList.add('c-open');ct.placeholder='Type your answer';lenis&&lenis.stop();if(!C.started){C.started=true;C.step='name';stage(0);await wait(350);await say(C.desc?'Hi, I’m the Soho Merch concierge. I’ll plan that with you and come back with a suggested plan and an estimated quote. First, what’s your name?':'Hi, I’m the Soho Merch concierge. I’ll ask a few quick questions and put together a suggested plan with an estimated quote. First, what’s your name?',200)}}
+function close(){document.body.classList.remove('c-open');ct.placeholder=C.started?'Continue your plan':'Ask about your merch';lenis&&lenis.start();ct.blur()}
+ct.addEventListener('focus',open);
+new IntersectionObserver(es=>{document.body.classList.toggle('c-show',!es[0].isIntersecting)},{threshold:.35}).observe($('#hero'));cp.addEventListener('click',e=>{if(!document.body.classList.contains('c-open')&&!e.target.closest('#cX'))ct.focus()});
+$('#cX').onclick=e=>{e.stopPropagation();close()};$('#cveil').onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('c-open'))close()});
+const grow=()=>{ct.style.height='auto';ct.style.height=Math.min(120,ct.scrollHeight)+'px'};ct.addEventListener('input',grow);
+ct.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();cf.requestSubmit()}});
+cf.onsubmit=async e=>{e.preventDefault();const t=ct.value.trim();if(!t)return;ct.value='';grow();if(!C.started){C.desc=t;C.hist.push({role:'user',content:t});bubble(t,'me');await open();return}handle(t)};
+}
 
 /* ---------- boot: render catalogue thumbnails from the real blanks ---------- */
 window.SMX={N};commit();ui();renderSaved();route();
