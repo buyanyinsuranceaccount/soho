@@ -622,7 +622,7 @@ details p{padding:0 0 20px;max-width:60ch;color:var(--muted)}
     <h2 data-split>Good questions</h2>
     <div class="rv">
       <details open><summary>Can I order blanks without printing?</summary><p>Yes. Every blank can be ordered plain from one piece, with lower prices at 10, 20 and 50 pieces of a style.</p></details>
-      <details><summary>Do I see a sample before production?</summary><p>Yes. You approve a sample before the full run, so colour, placement and fit are signed off first.</p></details>
+      <details><summary>Do I see a sample before production?</summary><p>You always sign off a digital mockup, and that exact file goes to production. A physical sample is available on request, which we recommend for large orders or new designs.</p></details>
       <details><summary>What files should I send?</summary><p>Vector files (SVG, PDF or AI) give the sharpest result. PNGs work too at print size. If you don't have artwork, ask for a custom design.</p></details>
       <details><summary>Can you manage a whole merch programme?</summary><p>Yes. From blank sourcing and design to production, decoration and final delivery, we can run it end to end.</p></details>
       <details><summary>Are the Studio mockups accurate?</summary><p>They're photoreal previews for placement and colour. Your sample is the final check before production.</p></details>
@@ -668,8 +668,11 @@ body.c-open .cveil{opacity:1;pointer-events:auto}
 .cpan:hover{box-shadow:0 22px 60px rgba(0,0,0,.24)}
 body.c-open .cpan{width:min(580px,calc(100vw - 24px));height:min(720px,calc(100svh - 96px));border-radius:24px;background:var(--bg);box-shadow:0 40px 120px rgba(0,0,0,.35)}
 body.c-open .cpan::before{opacity:0}
-body.in-studio .cpan{display:none}
-body:not(.c-show):not(.c-open) .cpan{opacity:0;transform:translate(-50%,30px);pointer-events:none}
+body.in-studio .cveil{display:none}
+@media(min-width:761px){body.in-studio .cpan{left:auto;right:18px;transform:none;width:min(380px,calc(100vw - 24px))}body.in-studio.c-open .cpan{width:min(420px,calc(100vw - 24px));height:min(680px,calc(100svh - 150px))}body.in-studio .summary{padding-bottom:96px}}
+@media(max-width:760px){body.in-studio:not(.c-open) .cpan{bottom:84px}}
+@media(min-width:901px){.cap,.try,.ptag{bottom:calc(clamp(28px,5vh,56px) + 74px)!important}}
+body:not(.in-studio)::after{content:"";display:block;height:88px;background:#0f0f0f}
 .cpan{transition:width .7s var(--ease2),height .7s var(--ease2),border-radius .7s var(--ease2),box-shadow .5s ease,background-color .4s ease,opacity .5s ease,transform .7s var(--ease2)}
 .ctop{max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease2),opacity .4s ease}
 body.c-open .ctop{max-height:140px;opacity:1}
@@ -732,9 +735,9 @@ body.c-open .cfoot{display:block}
 </style>
 <div class="cveil" id="cveil"></div>
 <div class="cpan" id="cpan" role="dialog" aria-labelledby="cTitle">
-  <div class="ctop"><div class="chd"><span class="orb" aria-hidden="true"></span><div><b id="cTitle">Soho Merch concierge</b><small id="cMode">A few questions, then your suggested plan</small></div><button class="x" id="cX" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="cst" id="cSt" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+  <div class="ctop"><div class="chd"><span class="orb" aria-hidden="true"></span><div><b id="cTitle">Soho Merch assistant</b><small id="cMode">Questions, design changes and quotes</small></div><button class="x" id="cX" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="cst" id="cSt" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
   <div class="cmsg" id="cMsg" aria-live="polite"></div>
-  <div><form class="cin" id="cIn"><span class="orb" aria-hidden="true"></span><textarea id="cT" rows="1" placeholder="Ask about your merch" aria-label="Ask the merch concierge"></textarea><button type="submit" id="cSend" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></form><p class="cfoot">Prices are estimates until a founder confirms the quote. Your details are only used to reply to you.</p></div>
+  <div><form class="cin" id="cIn"><span class="orb" aria-hidden="true"></span><textarea id="cT" rows="1" placeholder="Ask anything about your merch" aria-label="Ask the Soho Merch assistant"></textarea><button type="submit" id="cSend" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></form><p class="cfoot">Prices are estimates until a founder confirms the quote. Your details are only used to reply to you.</p></div>
 </div>
 
 <style>
@@ -1354,7 +1357,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
 async function say(t,ms=650){const ty=document.createElement('div');ty.className='m bot typ';ty.innerHTML='<i></i><i></i><i></i>';cm.appendChild(ty);scrollEnd();await wait(Math.min(1400,ms+t.length*6));ty.remove();bubble(t,'bot');C.hist.push({role:'assistant',content:t})}
 function chips(opts,{multi=false,done='Done'}={}){clearChips();const w=document.createElement('div');w.className='chips2';w.id='cChips';const sel=new Set();
  w.innerHTML=opts.map(o=>`<button type="button" data-v="${esc(o[0])}" aria-pressed="false">${esc(o[1]||o[0])}</button>`).join('')+(multi?`<button type="button" class="go" data-done="1">${esc(done)}</button>`:'');
- w.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.done){if(!sel.size)return;const v=[...sel];clearChips();handle(v.map(x=>(opts.find(o=>o[0]===x)||[x,x])[1]||x).join(', '),v);return}
+ w.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v&&b.dataset.v.startsWith('act:')){const o=opts.find(o=>o[0]===b.dataset.v);clearChips();doAct(b.dataset.v,o?o[1]:'');return}if(b.dataset.done){if(!sel.size)return;const v=[...sel];clearChips();handle(v.map(x=>(opts.find(o=>o[0]===x)||[x,x])[1]||x).join(', '),v);return}
   if(multi){const v=b.dataset.v;sel.has(v)?sel.delete(v):sel.add(v);b.setAttribute('aria-pressed',sel.has(v)?'true':'false');return}
   const o=opts.find(o=>o[0]===b.dataset.v);clearChips();handle(o[1]||o[0],[o[0]])};
  cm.appendChild(w);scrollEnd()}
@@ -1386,6 +1389,86 @@ function parseDate(s){const now=new Date();let m;
  if((m=s.match(/(\d{1,2})(?:st|nd|rd|th)?\s*(?:of\s*)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/))||(m=s.match(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s*(\d{1,2})(?:st|nd|rd|th)?\b/))){const day=+(/\d/.test(m[1])?m[1]:m[2]),mo=MON.indexOf((/\d/.test(m[1])?m[2]:m[1]).slice(0,3));let d=new Date(now.getFullYear(),mo,day);if(d<now)d.setFullYear(d.getFullYear()+1);return d}
  if((m=s.match(/(early|mid|late|end of)\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/))){const mo=MON.indexOf(m[2]);let d=new Date(now.getFullYear(),mo,{early:7,mid:15,late:25,'end of':28}[m[1]]);if(d<now)d.setFullYear(d.getFullYear()+1);return d}
  return null}
+
+/* ---------- assistant knowledge + design commands (used with or without the AI backend) ---------- */
+const KB={
+ contact:'You can reach the team at GetMerched@sohomerch.com or on WhatsApp at +971 55 669 9113. We’re based in Dubai, UAE.',
+ payment:'It depends on who’s ordering. SMEs, startups and creators confirm with a deposit by payment link and pay the balance when they accept the goods. Corporates raise a PO and are invoiced on credit terms after acceptance. Government orders use a PO with compliant documents and credit terms. Prices exclude 5% VAT, which is added on the invoice.',
+ delivery:'Delivery anywhere in Dubai is AED 45 and free on orders over AED 2,500. You can also collect from our Dubai studio for free. Delivery outside Dubai is quoted separately.',
+ sample:'Every order gets a digital mockup you sign off, and that exact file goes to production. A physical sample is available on request, which we recommend for large orders or new designs. It adds a few working days and is quoted separately.',
+ files:'Vector files (SVG, PDF or AI) give the sharpest result. PNGs work too at print size. No artwork yet? Our designer can adapt your logo or create something new, priced at the Adaptation or New design tier.',
+ reorder:'Reorders copy your signed-off design and spec exactly, so it’s a one-tap “same again”, re-quoted at the reorder tier.',
+ process:'It runs in ten steps: you enquire and brief us, get an itemised quote, confirm with a deposit or PO, sign off your mockup (and a sample if you want one), then we produce, QC, pack and deliver, and you can reorder in one tap. You can see the whole flow in “How it works” on this page.',
+ portfolio:'We’ve made merch for Higher Colleges of Technology, Oatly, Alserkal, Cinema Akil, Project Chaiwala, House of Habanero and Saathi, across F&B, education, culture and events. The Portfolio section on this page has the projects.',
+ quality:'Our blanks are premium BCI cotton, from 200 to 280 GSM depending on the style, cut in modern fits: relaxed, oversized and regular.',
+ mockup:'The Studio mockups are photoreal previews for placement and colour. Your signed-off mockup (and a sample, if you ask for one) is the final check before production.',
+ returns:'Every order is QC’d against your signed mockup before it leaves us, and you confirm acceptance on delivery. If anything isn’t right, tell the team straight away and a founder will sort it out with you.',
+ programme:'Yes. From blank sourcing and design to production, decoration and delivery, we can run a merch programme end to end, and reorders are one tap.',
+ me:'I’m the Soho Merch assistant. I can answer questions about our blanks, pricing and process, change your design in the Studio, and put together a plan with an estimated quote. A founder confirms every quote before it’s final.'};
+const INKW={white:'#ffffff',black:'#111111',bone:'#efeee9',cream:'#efeee9',red:'#e0402b',blue:'#2f45ff',cobalt:'#2f45ff',gold:'#c9a24a'};
+const findProducts=t=>{const s=' '+t.toLowerCase()+' ',out=[];SYN.forEach(([re,k])=>{re.lastIndex=0;let m;while((m=re.exec(s))){let kk=k;if(k==='allday'&&/oversized|heavy|boxy|street/.test(s))kk='ohso';if(!out.includes(kk))out.push(kk)}});
+ Object.entries(P).forEach(([k,v])=>{const n=v.name.toLowerCase();if(s.includes(n)&&!out.includes(k))out.unshift(k)});return out};
+const findColour=t=>{const s=t.toLowerCase().replace(/\bgray\b/g,'grey').replace(/\bnavy\b(?! blue)/,'navy blue').replace(/\bolive\b(?! green)/,'olive green');return Object.keys(COL).sort((a,b)=>b.length-a.length).find(c=>s.includes(c))};
+const findMethod=t=>{const s=t.toLowerCase();return /embroider|stitch/.test(s)?'emb':/screen/.test(s)?'screen':/\bdtf\b|transfer/.test(s)?'dtf':/\bdtg\b|direct to garment/.test(s)?'dtg':/puff/.test(s)?'puff':''};
+const tiers=k=>{const p=P[k];return `${p.name} (${p.kind.toLowerCase()}${p.gsm?', '+p.gsm+' GSM':''}): AED ${p.t[0]} each for 1–9, ${p.t[1]} for 10–19, ${p.t[2]} for 20–49 and ${p.t[3]} for 50+.`};
+function classify(t){const s=t.toLowerCase().trim();
+ const q=/\?\s*$/.test(s)||/^(what|what's|whats|how|do|does|can|could|is|are|which|when|where|why|who|price|prices|pricing|cost|tell me|any|should|would|will|explain)\b/.test(s);
+ const cmd=/^(make|change|switch|set|add|put|use|try|show|print|embroider|write|turn|upload|move|place|remove|delete|go|open|swap|apply|give me|i want it|let'?s|bigger|smaller|larger|center|centre)\b/.test(s)||/\b(make it|change (it|the|to)|switch to|in (white|black|navy|sand|grey|gray|blush|pink|beige|burgundy|olive|green)|on the (back|front|chest|left chest)|bigger|smaller|in 3d|the back view)\b/.test(s);
+ const plan=/\b(quote|quotation|plan (my|an|our)|place an order|we need|i need|looking for|order for)\b/.test(s);
+ return cmd&&!/^(what|how|which|when|why|is|are|do|does)\b/.test(s)?'command':q?'question':plan?'plan':'answer'}
+function kbAnswer(t){const s=t.toLowerCase(),pr=findProducts(t),here=!$('#view-studio').hidden,k=pr[0]||(here&&/\b(this|it|that|current|mine)\b/.test(s)?S.product:null);const ch=[];let a='';
+ if(/^(hi|hello|hey|salam|good (morning|afternoon|evening))\b/.test(s)&&s.length<25)a='Hi! Ask me anything about our blanks, pricing or process, tell me what to change in your design, or let me plan your order.';
+ else if(/thank/.test(s)&&s.length<40)a='You’re welcome. Anything else I can help with?';
+ else if(/who are you|are you (a )?(bot|ai|human)|what can you do/.test(s))a=KB.me;
+ else if(/contact|reach|phone|call|whats ?app|email|location|located|address|where are you|visit/.test(s))a=KB.contact;
+ else if(/wholesale|trade|resell|bulk blanks|blanks only|undecorated|print (them )?ourselves/.test(s)){a='Wholesale blanks come at a trade discount on top of the list price: 5% from 50 pieces, 10% from 150 and 15% from 300 (sample tiers for this prototype). Approved trade accounts can pay by PO. Use the size-by-colour grid in the Wholesale section to build an order with live stock.';ch.push(['act:wholesale','Open wholesale'])}
+ else if(/price|cost|how much|cheap|expensive|budget|tier|discount|rate/.test(s)&&!/deliver|shipping|sample/.test(s)){const n=(s.match(/(\d{1,5})\s*(?:pcs|pieces|units|x\b|of)?/)||[])[1];
+  if(k&&n){const q=+n,p=P[k],m=findMethod(t)||(['snap','club','zip'].includes(k)?'emb':q>=25&&p.m.includes('screen')?'screen':'dtf');const st={...JSON.parse(JSON.stringify(S)),product:k,method:p.m.includes(m)?m:p.m[0],colour:p.cols.includes(S.colour)?S.colour:p.cols[0]};const ak=Object.keys(p.a)[0];st.areas={front:art(),chest:art(),back:art(),side:art()};st.areas[ak]=art({kind:'logo'});if(p.one)st.one=q;else{st.sizes=split(q)}const r=price(st);
+   a=`${q} × ${p.name} with ${M[st.method].name.toLowerCase()} on one area comes to about ${aed(r.total,0)} including VAT and Dubai delivery (${aed(r.per)} per piece). The blank alone is AED ${p.t[tierIdx(q)]} at that quantity. ${tiers(k)}`;ch.push(['act:studio:'+k,'Customise it'],['act:plan','Plan my order'])}
+  else if(k){a=tiers(k)+` Decoration adds per print area: screen print AED 9, DTF AED 11, puff AED 14, direct to garment AED 16, embroidery AED 21, plus a one-off setup for screen, puff and embroidery (sample decoration prices). Tell me a quantity and I’ll work out a total.`;ch.push(['act:studio:'+k,'Customise it'],['act:plan','Get a quote'])}
+  else{a='Blank prices drop at 10, 20 and 50 pieces. From the 50+ tier: '+Object.values(P).map(p=>`${p.name} AED ${p.t[3]}`).join(', ')+'. Decoration adds AED 9–21 per print area depending on the method. Tell me the item and quantity and I’ll give you a total.';ch.push(['act:pricing','See the price table'],['act:plan','Get a quote'])}}
+ else if(/colou?rs?\b|shades?/.test(s)&&!findMethod(t)){if(k)a=`${P[k].name} comes in ${P[k].cols.join(', ')}.`;else a=Object.values(P).map(p=>`${p.name}: ${p.cols.join(', ')}`).join('. ')+'.';if(k)ch.push(['act:studio:'+k,'Try the colours'])}
+ else if(/size|fit|measure|xxl|xl\b|small|large/.test(s)&&!/bigger|smaller/.test(s)){a=k?(P[k].one?`${P[k].name} is one size, with an adjustable snap back.`:`${P[k].name} is a ${P[k].fit.toLowerCase()} fit in S, M, L, XL and XXL. You can mix sizes freely; the price tier counts the whole order of that style.`):'All garments come in S to XXL (the snapback is one size), in relaxed, oversized and regular fits. You can mix sizes freely within a style.'}
+ else if(/gsm|fabric|material|cotton|quality|weight|heavy|thick|bci|sustainab|organic|eco/.test(s))a=k?`${P[k].name} is a ${P[k].kind.toLowerCase()}${P[k].gsm?' in '+P[k].gsm+' GSM BCI cotton':''}, ${P[k].fit.toLowerCase()} fit. `+KB.quality:KB.quality;
+ else if(findMethod(t)||/decorat|print|embroid|method|technique|which (one|method)|difference/.test(s)){const m=findMethod(t);a=m?`${M[m].name}: ${M[m].best.toLowerCase()}. ${M[m].look}. AED ${M[m].unit} per print area${M[m].setup?`, plus AED ${M[m].setup} setup per area`:''}; ${M[m].moq>1?'minimum '+M[m].moq+' pieces':'no minimum'}; about ${M[m].days} working days after sign-off.`:'We offer '+Object.values(M).map(m=>`${m.name.toLowerCase()} (${m.best.toLowerCase()}, ${m.moq>1?'from '+m.moq:'no minimum'})`).join('; ')+'. I can recommend one if you tell me the item and quantity.';ch.push(['act:method:'+(m||''),'Use it on my design'])}
+ else if(/minimum|moq|min order|smallest|just one|single piece/.test(s))a='Blanks start from one piece. Decorated minimums depend on the method: no minimum for DTF and direct to garment, 6 for embroidery, 24 for puff print and 25 for screen print.';
+ else if(/how long|lead ?time|turnaround|when (will|can|would)|ready|deadline|urgent|rush|days|weeks/.test(s)){const m=findMethod(t);a=(m?`${M[m].name} usually takes about ${M[m].days} working days after you sign off the mockup`:'Production usually takes 4 to 8 working days after mockup sign-off, depending on the method (DTF and direct to garment are fastest, embroidery and puff the longest)')+', plus delivery. A physical sample adds a few days. A founder confirms the dates on your quote, and rush jobs are possible case by case.'}
+ else if(/pay|deposit|invoice|credit|\bpo\b|purchase order|vat|tax|terms/.test(s))a=KB.payment;
+ else if(/deliver|shipping|ship|courier|collect|pick ?up|outside dubai|abu dhabi|sharjah|international/.test(s))a=KB.delivery;
+ else if(/sample/.test(s))a=KB.sample;
+ else if(/file|vector|artwork|logo|design(er)?|svg|png|pdf|illustrator/.test(s)){a=KB.files;ch.push(['act:upload','Upload my logo'])}
+ else if(/reorder|same again|repeat/.test(s))a=KB.reorder;
+ else if(/how (does|do) (it|this|you) work|process|steps|how to order/.test(s))a=KB.process;
+ else if(/portfolio|client|worked with|projects?|brands you/.test(s)){a=KB.portfolio;ch.push(['act:portfolio','See the portfolio'])}
+ else if(/return|refund|defect|wrong|damaged|exchange/.test(s))a=KB.returns;
+ else if(/programme|program|manage|end to end|kits|uniform/.test(s))a=KB.programme;
+ else if(/mockup|accurate|preview|3d/.test(s))a=KB.mockup;
+ else if(/products?|sell|range|catalog|catalogue|items|blanks|options|what do you (have|offer|make)/.test(s)||k){a=k?`${tiers(k)} Colours: ${P[k].cols.join(', ')}.`:'Nine core blanks: '+Object.values(P).map(p=>`${p.name} (${p.kind.toLowerCase()})`).join(', ')+'.';ch.push(['act:studio:'+(k||S.product),'Design one'])}
+ return a?{a,ch}:null}
+function applyCmd(t){const s=t.toLowerCase(),did=[],no=[];
+ const pr=findProducts(t);if(pr[0]&&pr[0]!==S.product){setProduct(pr[0]);did.push(P[pr[0]].name)}
+ const p=P[S.product];
+ if(/left chest|on the chest|chest/.test(s)&&p.a.chest)S.area='chest';else if(/right chest/.test(s)&&p.a.side)S.area='side';else if(/\bback\b/.test(s)&&p.a.back&&!/back view|show (me )?the back|from the back/.test(s))S.area='back';else if(/\bfront\b/.test(s)&&p.a.front&&!/front view/.test(s))S.area='front';
+ if(!p.a[S.area])S.area=Object.keys(p.a)[0];const A=S.areas[S.area];
+ const ink=(s.match(/\b(white|black|bone|cream|red|blue|cobalt|gold)\s+(ink|print|text|thread|logo|letters|lettering|embroidery)/)||[])[1];
+ const c=findColour(s.replace(/\b(white|black|bone|cream|red|blue|cobalt|gold)\s+(ink|print|text|thread|logo|letters|lettering|embroidery)/,''));
+ if(c){if(p.cols.includes(c)){if(S.colour!==c){S.colour=c;did.push(c)}}else no.push(`${p.name} doesn’t come in ${c}; it comes in ${p.cols.join(', ')}`)}
+ const m=findMethod(t);if(m){if(p.m.includes(m)){S.method=m;did.push(M[m].name.toLowerCase())}else no.push(`${M[m].name} isn’t offered on ${p.name}`)}
+ const qt=t.match(/["“‘']([^"”’']{1,40})["”’']/)||t.match(/\b(?:text|say|saying|reads?|write|wording|words)\s*:?\s+(.{1,40})$/i);
+ if(qt){A.kind='text';A.text=qt[1].trim();did.push(`“${A.text}” on the ${AREA_N[S.area].toLowerCase()}`)}
+ else if(/\b(badge|stack|star|script)\b/.test(s)){A.kind='logo';A.logo=s.match(/\b(badge|stack|star|script)\b/)[1];did.push(`${A.logo} logo on the ${AREA_N[S.area].toLowerCase()}`)}
+ else if(/\b(remove|delete|clear|no)\b.*\b(print|text|logo|artwork|design)\b|\bplain\b|\bblank\b/.test(s)){A.kind='none';did.push(`${AREA_N[S.area].toLowerCase()} cleared`)}
+ else if(/\blogo\b/.test(s)&&/\b(add|put|place|use)\b/.test(s)&&A.kind==='none'){A.kind='logo';did.push(`logo on the ${AREA_N[S.area].toLowerCase()}`)}
+ if(ink){A.ink=INKW[ink];did.push(ink+(S.method==='emb'?' thread':' ink'))}
+ const br=t.match(/\b(?:brand|company|our name)(?: name)?\s*(?:is|:|=)\s*([A-Za-z0-9][\w &'.-]{1,24})/i);if(br){S.brand=br[1].trim().toUpperCase();did.push('brand '+S.brand)}
+ if(/bigger|larger|increase/.test(s)){A.scale=Math.min(1.6,(A.scale||1)+.2);did.push('artwork bigger')}if(/smaller|reduce|decrease/.test(s)){A.scale=Math.max(.4,(A.scale||1)-.2);did.push('artwork smaller')}
+ if(/cent(er|re)/.test(s)){A.pos=null;A.rot=0;did.push('artwork centred')}
+ const q=t.match(/(\d{1,5})\s*(?:pcs|pieces|units|x\b|of them|shirts|tees|hoodies|caps|polos)/i)||t.match(/(?:qty|quantity|make it)\s*(\d{1,5})\b/i);if(q){const n=Math.min(5000,+q[1]);if(p.one)S.one=n;else S.sizes=split(n);did.push(n+' pieces')}
+ if(/collect|pick ?up/.test(s)){S.fulfil='pick';did.push('collection from the studio')}
+ commit();full();
+ if($('#view-studio').hidden)go('studio');
+ if(/3d|spin|rotate/.test(s))setTimeout(()=>setView('3d'),350);else if(/back view|show (me )?the back|from the back/.test(s)&&p.v.back)setTimeout(()=>setView('back'),350);else if(/front view/.test(s))setTimeout(()=>setView('front'),350);
+ const r=price(S);return{did,no,r}}
 
 /* questions, asked one at a time for whatever is still missing */
 const Q={
@@ -1433,13 +1516,59 @@ async function plan(){const its=buildItems();C.plan=its;const total=its.reduce((
   if(a==='copy'){const txt=`Soho Merch plan for ${C.company} (${C.name}, ${C.contact})\n`+its.map(i=>`${i.q} x ${P[i.k].name} (${SKU[i.k]}), ${i.colour}, ${C.blank?'blank':M[i.method].name}: ${aed(i.r.total,0)}`).join('\n')+`\nEstimate incl. VAT: ${aed(total,0)}\nDelivery by: ${fmtD(land)}\nTerms: ${CT[C.ctype||'sme'].pay}`;try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch{b.textContent='Copy not available'}}}}
 
 /* the conversation */
+
+const CQ={name:'what’s your name?',company:'which company or brand is this for?',contact:'what’s the best email or WhatsApp number to reach you?'};
+async function reask(){if(!['name','company','contact'].includes(C.step))return;C.reasked=C.reasked||{};if(C.reasked[C.step])return;C.reasked[C.step]=1;await say('Whenever you’re ready, '+CQ[C.step],200);if(C.step==='name')chips([['act:skip','Skip for now']])}
+async function startPlan(){C.wantPlan=true;if(!C.name){C.step='name';stage(1);await say('Happy to put a plan together. First, what’s your name?');return}if(!C.company){C.step='company';await say('Which company or brand is this for?');return}if(!C.contact){C.step='contact';await say('And the best email or WhatsApp number to send your plan to?');return}
+ if(C.desc){parse(C.desc);C.step='desc';await next()}else{C.step='desc';stage(2);await say('Tell me about the merch: who it’s for, what you have in mind, and any dates.');chips([['eg1','60 embroidered polos for our café staff'],['eg2','Caps and tees for an event in 3 weeks'],['eg3','Blank hoodies to print ourselves'],['eg4','Not sure yet, help me choose']])}}
+function planThis(){const p=P[S.product],r=price(S);C.items=[{k:S.product,q:r.q||qtyOf(S)}];C.colour=S.colour;C.method=r.areas.length?S.method:'none';C.blank=!r.areas.length;C.path=C.path||(S.path&&S.path!=='visual'?S.path:'');if(S.ctype&&S.ctype!=='sme')C.ctype=S.ctype;C.desc=C.desc||' '}
+function doAct(v,label){const [_,a,arg]=v.split(':');
+ if(a==='upload'){if($('#view-studio').hidden)go('studio');S.areas[S.area].kind='upload';const f=$('#file');f&&f.click();bubble(label||'Upload my logo','me');say('Pick your logo file. PNG, JPG or SVG work; a transparent background looks best. It will appear on the '+AREA_N[S.area].toLowerCase()+'.');return}
+ bubble(label||a,'me');
+ (async()=>{C.busy=true;try{
+ if(a==='skip'){C.step='free';await say('No problem. What would you like to know or change?');chips([['act:plan','Plan my order'],['act:studio:','Customise my design'],['act:pricing','Prices']])}
+ else if(a==='plan'){await startPlan()}
+ else if(a==='planthis'){planThis();await startPlan()}
+ else if(a==='studio'){if(arg&&P[arg])setProduct(arg);commit();full();if($('#view-studio').hidden)go('studio');await say(`Here’s the ${P[S.product].name} in the Studio. Tell me what to change, for example: “navy, embroidery, ‘TEAM 2027’ on the back, 60 pieces”.`);chips([['act:upload','Upload my logo'],['act:3d','Show it in 3D'],['act:planthis','Get a quote for this']])}
+ else if(a==='method'){if(arg&&P[S.product].m.includes(arg)){S.method=arg;commit();full()}if($('#view-studio').hidden)go('studio');await say(arg?`Switched your design to ${M[S.method].name.toLowerCase()}.`:'Pick a decoration in the Studio, or tell me which one you’d like.')}
+ else if(a==='3d'){if($('#view-studio').hidden)go('studio');setTimeout(()=>setView('3d'),300);await say('Here it is in 3D. Drag to turn it.')}
+ else if(['pricing','portfolio','wholesale'].includes(a)){if(!$('#view-studio').hidden)go('home');close();setTimeout(()=>document.getElementById(a).scrollIntoView({behavior:RM?'auto':'smooth'}),120)}
+ }finally{C.busy=false}})()}
+async function doCommand(text){const {did,no,r}=applyCmd(text);
+ if(!did.length&&!no.length){await say('I can change the blank, colour, decoration, text, logo, placement, artwork size and quantity. For example: “switch to the SoHood in black, embroidery, ‘TEAM 2027’ on the back, 60 pieces”.');chips([['act:upload','Upload my logo'],['act:3d','Show it in 3D'],['act:planthis','Get a quote for this']]);return}
+ await say(`${did.length?'Done: '+did.join(', ')+'. ':''}${no.length?no.join('. ')+'. ':''}It’s now the ${P[S.product].name} in ${S.colour}${r.areas.length?' with '+M[S.method].name.toLowerCase():', blank'}: ${aed(r.per)} each for ${r.q} pieces, ${aed(r.total,0)} including VAT.`);
+ chips([['act:3d','Show it in 3D'],['act:upload','Upload my logo'],['act:planthis','Get a quote for this']])}
+function execActions(list){let changed=false;for(const x of list||[]){const p=()=>P[S.product];const ar=x.area&&p().a[x.area]?x.area:S.area;
+ if(x.type==='set_product'&&P[x.product]){setProduct(x.product);changed=true}
+ if(x.type==='set_colour'&&p().cols.includes(x.colour)){S.colour=x.colour;changed=true}
+ if(x.type==='set_method'&&p().m.includes(x.method)){S.method=x.method;changed=true}
+ if(x.type==='set_text'&&x.text){S.area=ar;Object.assign(S.areas[ar],{kind:'text',text:String(x.text).slice(0,40)});changed=true}
+ if(x.type==='set_logo'){S.area=ar;Object.assign(S.areas[ar],{kind:'logo',logo:['badge','stack','star','script'].includes(x.style)?x.style:'badge'});changed=true}
+ if(x.type==='clear_area'){S.areas[ar].kind='none';changed=true}
+ if(x.type==='set_ink'&&INKW[x.ink]){S.areas[ar].ink=INKW[x.ink];changed=true}
+ if(x.type==='set_qty'&&+x.qty>0){const n=Math.min(5000,+x.qty);if(p().one)S.one=n;else S.sizes=split(n);changed=true}
+ if(x.type==='set_brand'&&x.brand){S.brand=String(x.brand).toUpperCase().slice(0,24);changed=true}
+ if(x.type==='set_view'&&['front','back','3d'].includes(x.view)){if($('#view-studio').hidden)go('studio');setTimeout(()=>setView(x.view),350)}
+ if(x.type==='open'&&x.target){if(x.target==='studio'){if($('#view-studio').hidden)go('studio')}else doAct('act:'+x.target,'')}
+ if(x.type==='start_plan'){C.wantPlan=true}}
+ if(changed){commit();full();if($('#view-studio').hidden)go('studio')}}
+
 async function handle(text,vals){if(C.busy)return;C.busy=true;clearChips();bubble(text,'me');C.hist.push({role:'user',content:text});const v=vals&&vals[0];
  try{
+ if(!vals){const kind=classify(text),contactStep=['name','company','contact'].includes(C.step),slotStep=ORDER.includes(C.step)||['desc','ctx','edit'].includes(C.step),free=['free','plan','start'].includes(C.step);
+  if((kind==='command'&&!slotStep)||(kind==='question'&&(!slotStep||/\?\s*$/.test(text)))||(free&&kind!=='plan')){
+   if(C.ai&&!contactStep){await aiTurn(true);await reask();return}
+   if(kind==='command'){await doCommand(text)}
+   else{const r=kbAnswer(text);if(r){await say(r.a);if(r.ch.length)chips(r.ch)}
+    else if(free&&(findProducts(text).length||/\d/.test(text))){C.desc=text;await startPlan();return}
+    else{await say('I don’t have that answer to hand. The team can help directly at GetMerched@sohomerch.com or on WhatsApp at +971 55 669 9113, or I can plan an order or change your design.');chips([['act:plan','Plan my order'],['act:studio:','Customise my design'],['act:pricing','See prices']])}}
+   await reask();return}
+  if(kind==='plan'&&free){C.desc=text;await startPlan();return}}
  if(C.step==='name'&&(text.trim().split(/\s+/).length>4||/\d/.test(text))){C.desc=text;await say('Great, I’ll plan that with you. First, what’s your name?');return}
  if(C.step==='name'){C.name=text.replace(/^(hi|hello|hey)[,!.\s]*/i,'').replace(/^(i'?m|my name is|this is)\s+/i,'').split(/\s+/).slice(0,3).join(' ').replace(/[^\p{L}\s'.-]/gu,'').trim()||text.slice(0,30);C.step='company';await say(`Nice to meet you, ${C.name.split(' ')[0]}. Which company or brand is this for?`)}
  else if(C.step==='company'){C.company=text.trim().slice(0,40);parse(text);C.step='contact';await say('And the best email or WhatsApp number to send your plan to?')}
  else if(C.step==='contact'){const em=text.match(/[^\s@]+@[^\s@]+\.[^\s@]{2,}/),ph=text.replace(/[^\d+]/g,'');if(!em&&ph.replace(/\D/g,'').length<8){await say('That doesn’t look like an email address or phone number. Could you check it?');return}C.contact=em?em[0]:ph;stage(1);
-  if(C.desc){parse(C.desc);C.step='desc';await say('Thanks. I’ve got your request, so let me ask a few things to fill in the gaps.');await next()}else{C.step='desc';stage(2);await say('Thanks. Now tell me about the merch: who it’s for, what you have in mind, and any dates. Whatever you know so far is fine.');chips([['eg1','60 embroidered polos for our café staff'],['eg2','Caps and tees for an event in 3 weeks'],['eg3','Blank hoodies to print ourselves'],['eg4','Not sure yet, help me choose']])}}
+  if(C.desc){parse(C.desc);C.step='desc';await say('Thanks. I’ve got your request, so let me ask a few things to fill in the gaps.');await next()}else if(!C.wantPlan){C.step='free';await say(`Thanks${C.name?', '+C.name.split(' ')[0]:''}. What can I help with? Ask about blanks, prices or timing, tell me what to change in your design, or ask me to plan your order.`);chips([['act:plan','Plan my order'],['act:studio:','Customise my design'],['act:pricing','Prices']])}else{C.step='desc';stage(2);await say('Thanks. Now tell me about the merch: who it’s for, what you have in mind, and any dates. Whatever you know so far is fine.');chips([['eg1','60 embroidered polos for our café staff'],['eg2','Caps and tees for an event in 3 weeks'],['eg3','Blank hoodies to print ourselves'],['eg4','Not sure yet, help me choose']])}}
  else if(C.ai&&C.step!=='edit'&&!vals){await aiTurn()}
  else if(C.step==='desc'){if(v==='eg4'||/not sure|help me choose|no idea/i.test(text)){C.items=[];await say('No problem. What’s the occasion: staff wear, an event, a team gift, or merch to sell?');chips([['staff','Staff wear'],['event','An event'],['team','Team gift or offsite'],['sell','Merch to sell']]);C.step='ctx'}else{C.desc=text;parse(text);await next()}}
  else if(C.step==='ctx'){C.ctx=v==='sell'?'event':v||'team';if(v==='sell')C.ctype='sme';C.items=suggestItems();await say(`For that, I’d start with ${C.items.map(i=>P[i.k].name+' ('+P[i.k].kind.toLowerCase()+')').join(' and ')}. You can swap these later.`);await next()}
@@ -1461,17 +1590,21 @@ async function handle(text,vals){if(C.busy)return;C.busy=true;clearChips();bubbl
  }finally{C.busy=false}}
 
 /* optional real AI: on Vercel, /api/concierge answers if an API key is set; anything else stays on the guided flow */
-async function aiTurn(){try{const r=await fetch('/api/concierge',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:C.name,company:C.company,messages:C.hist.slice(-24)})});if(!r.ok)throw 0;const j=await r.json();let t=String(j.text||'');const m=t.match(/PLAN_JSON\s*:?\s*(\{[\s\S]*\})/);if(m){t=t.slice(0,m.index).trim();try{const p=JSON.parse(m[1]);applyAI(p)}catch{}}
-  if(t)await say(t,300);if(m){C.step='plan';stage(4);const k=missing();if(k){C.ai=false;await next()}else await plan()}}
- catch{C.ai=false;$('#cMode').textContent='A few questions, then your suggested plan';parse(C.hist.filter(h=>h.role==='user').map(h=>h.content).join(' . '));await next()}}
+async function aiTurn(free){try{const r0=price(S);const ctx={page:$('#view-studio').hidden?'home':'studio',design:{product:S.product,colour:S.colour,method:S.method,qty:r0.q,per_piece_aed:+r0.per.toFixed(2),areas:Object.fromEntries(printed(S).map(a=>[a,S.areas[a].kind==='text'?'text: '+S.areas[a].text:S.areas[a].kind]))}};
+ const r=await fetch('/api/concierge',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:C.name,company:C.company,context:ctx,messages:C.hist.slice(-24)})});if(!r.ok)throw 0;const j=await r.json();let t=String(j.text||'');
+ const am=t.match(/ACTIONS_JSON\s*:?\s*(\[[\s\S]*?\])\s*(?=PLAN_JSON|$)/);if(am){t=t.replace(am[0],'').trim();try{execActions(JSON.parse(am[1]))}catch{}}
+ const m=t.match(/PLAN_JSON\s*:?\s*(\{[\s\S]*\})/);if(m){t=t.slice(0,m.index).trim();try{applyAI(JSON.parse(m[1]))}catch{}}
+ if(t)await say(t,300);
+ if(m||C.wantPlan&&!free){C.wantPlan=true;if(!C.contact){await startPlan();return}C.step='plan';stage(4);const k=missing();if(k){await next()}else await plan()}}
+ catch{C.ai=false;$('#cMode').textContent='Questions, design changes and quotes';const last=C.hist.filter(h=>h.role==='user').slice(-1)[0]?.content||'';const kind=classify(last);if(kind==='command')await doCommand(last);else{const a=kbAnswer(last);if(a){await say(a.a);if(a.ch.length)chips(a.ch)}else{C.desc=last;await startPlan()}}}}
 function applyAI(p){if(Array.isArray(p.items))C.items=p.items.filter(i=>P[i.product]).map(i=>({k:i.product,q:+i.qty||0}));if(p.colour&&COL[p.colour])C.colour=p.colour;if(p.method){if(p.method==='none'){C.blank=true;C.method='none'}else C.method=p.method}if(CT[p.client_type])C.ctype=p.client_type;if(DP[p.design_path])C.path=p.design_path;if(p.deadline){const d=new Date(p.deadline);if(!isNaN(d)){C.deadline=d;C.dlTxt=fmtD(d)}}if(['one','pick','outside'].includes(p.delivery))C.delivery=p.delivery;if(typeof p.sample==='boolean')C.sample=p.sample}
-fetch('/api/concierge').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ai){C.ai=true;$('#cMode').textContent='AI concierge · a founder confirms every quote'}}).catch(()=>{});
+fetch('/api/concierge').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ai){C.ai=true;$('#cMode').textContent='AI assistant · a founder confirms every quote'}}).catch(()=>{});
 
 /* open, close, input */
-async function open(){if(document.body.classList.contains('c-open'))return;document.body.classList.add('c-open');ct.placeholder='Type your answer';if(!C.started){C.started=true;C.step='name';stage(0);await wait(350);await say(C.desc?'Hi, I’m the Soho Merch concierge. I’ll plan that with you and come back with a suggested plan and an estimated quote. First, what’s your name?':'Hi, I’m the Soho Merch concierge. I’ll ask a few quick questions and put together a suggested plan with an estimated quote. First, what’s your name?',200)}}
-function close(){document.body.classList.remove('c-open');ct.placeholder=C.started?'Continue your plan':'Ask about your merch';ct.blur()}
+async function open(){if(document.body.classList.contains('c-open'))return;document.body.classList.add('c-open');ct.placeholder='Ask anything, or tell me what to change';if(!C.started){C.started=true;C.step='name';stage(0);await wait(350);await say(C.desc?'Hi, I’m the Soho Merch assistant. I’ll plan that with you and come back with a suggested plan and an estimated quote. First, what’s your name?':'Hi, I’m the Soho Merch assistant. Ask me anything about our blanks, prices or process, tell me what to change in your design, or let me plan your order with a quote. To start, what’s your name?',200);if(!C.desc)chips([['act:skip','Skip for now'],['act:plan','Plan my order'],['act:studio:','Customise my design']])}}
+function close(){document.body.classList.remove('c-open');ct.placeholder=C.started?'Continue the conversation':'Ask anything about your merch';ct.blur()}
 ct.addEventListener('focus',open);
-new IntersectionObserver(es=>{document.body.classList.toggle('c-show',!es[0].isIntersecting)},{threshold:.35}).observe($('#hero'));cp.addEventListener('click',e=>{if(!document.body.classList.contains('c-open')&&!e.target.closest('#cX'))ct.focus()});
+cp.addEventListener('click',e=>{if(!document.body.classList.contains('c-open')&&!e.target.closest('#cX'))ct.focus()});
 $('#cX').onclick=e=>{e.stopPropagation();close()};$('#cveil').onclick=close;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('c-open'))close()});
 const grow=()=>{ct.style.height='auto';ct.style.height=Math.min(120,ct.scrollHeight)+'px'};ct.addEventListener('input',grow);
