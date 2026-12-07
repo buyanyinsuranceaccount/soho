@@ -1,1 +1,15 @@
-{"images":{"sizes":[1080],"formats":["image/webp"],"minimumCacheTTL":31536000,"remotePatterns":[{"protocol":"https","hostname":"d8j0ntlcm91z4.cloudfront.net"}]},"cleanUrls":true}
+{
+  "cleanUrls": true,
+  "images": {
+    "sizes": [320, 640, 1080, 1600],
+    "formats": ["image/webp"],
+    "minimumCacheTTL": 31536000,
+    "remotePatterns": [
+      { "protocol": "https", "hostname": "d8j0ntlcm91z4.cloudfront.net" },
+      { "protocol": "https", "hostname": "www.sohomerch.com", "pathname": "/wp-content/uploads/**" }
+    ]
+  },
+  "rewrites": [
+    { "source": "/media/:path*", "destination": "https://www.sohomerch.com/wp-content/uploads/:path*" }
+  ]
+}

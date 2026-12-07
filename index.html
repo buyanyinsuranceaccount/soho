@@ -169,6 +169,73 @@ body.in-studio #navCta{display:none}
   </div>
   <div class="marq" aria-label="Who we make merch for"><div id="marq"></div></div>
 </section>
+<style>
+.needs-media{display:none}
+body.media-on .needs-media{display:block}
+body.media-on .no-media-only{display:none}
+.film{position:relative;background:#0f0f0f;color:#efeee9;overflow:hidden}
+.film .fr{position:relative;width:100%;height:min(86svh,820px);min-height:420px}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.film video.ok{opacity:1}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,15,15,.1) 40%,rgba(15,15,15,.75));pointer-events:none}
+.film .cap2{position:absolute;z-index:2;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(24px,5vw,56px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.film h2{font-size:clamp(36px,5.4vw,76px);max-width:16ch}
+.film .vc{display:flex;gap:8px}
+.film .vc button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(239,238,233,.45);background:rgba(15,15,15,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#efeee9;cursor:pointer;display:grid;place-items:center}
+.lb{background:var(--bone);overflow:hidden}
+.lbh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.lbh .nav2{display:flex;gap:8px}
+.lbh .nav2 button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;color:inherit}
+.lbs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 max(5vw,16px) 6px;margin:0 calc(-1*max(5vw,16px))}
+.lbs::-webkit-scrollbar{display:none}
+.lbi{flex:none;width:clamp(240px,24vw,340px);scroll-snap-align:start;border:0;padding:0;background:none;text-align:left;cursor:pointer;color:inherit}
+.lbi .ph2{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--stage)}
+.lbi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.1s var(--ease2)}
+.lbi:hover img{transform:scale(1.045)}
+.lbi .tg{position:absolute;left:10px;bottom:10px;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.88);color:#0f0f0f;font:500 11px/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .5s var(--ease2)}
+.lbi:hover .tg,.lbi:focus-visible .tg{opacity:1;transform:none}
+.lbi b{display:block;font:400 20px/1.15 var(--serif);margin-top:10px}
+.lbi small{color:var(--muted);font-size:13px}
+.pc .img{position:relative}
+.pc .mdl{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;opacity:0;transition:opacity .6s ease,transform 1.1s var(--ease2)!important;transform:scale(1.04)}
+body.media-on .pc:hover .mdl,.pc.show-m .mdl{opacity:1;transform:none}
+.pc .mt{position:absolute;z-index:2;left:10px;top:10px;padding:7px 11px;border-radius:99px;background:rgba(255,255,255,.88);color:#0f0f0f;font:500 10.5px/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;display:none}
+body.media-on .pc .mt{display:block}
+.pc.show-m .mt{background:#0f0f0f;color:#efeee9}
+.onm{display:grid;gap:8px}
+.onm .row3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.onm button{border:0;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;aspect-ratio:3/4;background:var(--stage)}
+.onm img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease2)}
+.onm button:hover img{transform:scale(1.06)}
+.pj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pjc{position:relative;border:0;padding:0;background:none;text-align:left;cursor:pointer;color:inherit}
+.pjc .ph3{position:relative;aspect-ratio:893/648;border-radius:18px;overflow:hidden;background:var(--stage)}
+.pjc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease,transform 1.2s var(--ease2)}
+.pjc img.h{opacity:0}
+.pjc:hover img.h{opacity:1}
+.pjc:hover img{transform:scale(1.03)}
+.pjc .t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px}
+.pjc .t b{font:300 clamp(26px,3vw,38px)/1.05 var(--serif);letter-spacing:-.02em}
+.pjc .t span{font-size:13.5px;color:var(--muted)}
+.lbx{position:fixed;inset:0;z-index:120;background:rgba(15,15,15,.92);display:grid;grid-template-rows:auto minmax(0,1fr) auto;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.lbx.on{opacity:1;pointer-events:auto}
+.lbx .top3{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(3vw,16px);color:#efeee9}
+.lbx .top3 b{font:400 22px/1.1 var(--serif)}
+.lbx .top3 small{display:block;color:#a4a39c;font-size:13px}
+.lbx .x2{width:44px;height:44px;border-radius:50%;border:1px solid rgba(239,238,233,.35);background:transparent;color:#efeee9;cursor:pointer;display:grid;place-items:center;flex:none}
+.lbx .stg{position:relative;display:grid;place-items:center;padding:0 max(3vw,16px);min-height:0}
+.lbx .stg img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;transition:opacity .3s}
+.lbx .ar2{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(239,238,233,.35);background:rgba(15,15,15,.4);color:#efeee9;cursor:pointer;display:grid;place-items:center}
+.lbx .ar2.l{left:max(2vw,10px)}.lbx .ar2.r{right:max(2vw,10px)}
+.lbx .strip{display:flex;gap:6px;overflow-x:auto;padding:12px max(3vw,16px) 16px;justify-content:center}
+.lbx .strip button{flex:none;width:58px;height:58px;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:#222;opacity:.6}
+.lbx .strip button.on{border-color:#efeee9;opacity:1}
+.lbx .strip img{width:100%;height:100%;object-fit:cover}
+.lbx .desc{color:#d6d5cf;font-size:14.5px;max-width:70ch;text-align:center;margin:0 auto;padding:0 16px}
+.lbx .desc a{color:#efeee9}
+@media(max-width:700px){.pj{grid-template-columns:1fr}.onm .row3{grid-template-columns:repeat(3,minmax(0,1fr))}.lbx .ar2{display:none}}
+</style>
+<section class="film needs-media" id="film" aria-label="Soho Merch film"><div class="fr"><video id="filmV" muted loop playsinline preload="metadata"></video><div class="cap2"><div><span class="lab" style="opacity:.8">The Soho Merch film</span><h2 style="margin-top:8px">Merch people actually want to wear.</h2></div><div class="vc"><button id="fPlay" type="button"></button><button id="fSnd" type="button"></button></div></div></div></section>
 
 <style>
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
@@ -194,6 +261,7 @@ body.in-studio #navCta{display:none}
     <div class="cards" id="cards"></div>
   </div>
 </section>
+<section class="band lb needs-media" id="lookbook"><div class="wrap"><div class="lbh"><div><span class="lab muted">Lookbook · from our own photoshoot</span><h2 style="margin-top:8px">Every blank, on real people</h2></div><div class="nav2"><button type="button" id="lbPrev" aria-label="Previous photos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button type="button" id="lbNext" aria-label="Next photos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div></div><div class="lbs" id="lbs" data-lenis-prevent></div><p class="muted" style="font-size:13.5px;margin-top:14px">Tap any look to design on that blank and colour.</p></div></section>
 
 <style>
 .dark{background:#0f0f0f;color:#efeee9}
@@ -443,7 +511,8 @@ body.in-studio #navCta{display:none}
       <div title="Cinema Akil" data-logo="cinema-akil.png|https://www.sohomerch.com/wp-content/uploads/2026/07/cinema_akil_Logo.png"><span class="nm">Cinema Akil</span></div>
       <div title="Project Chaiwala" data-logo="chaiwala.svg|https://www.sohomerch.com/wp-content/uploads/2026/07/Project-Chaiwala-Logo.svg"><span class="nm">Project Chaiwala</span></div>
     </div>
-    <div class="pf rv">
+    <div class="pj needs-media" id="pj"></div>
+    <div class="pf rv no-media-only">
       <a href="https://www.sohomerch.com/portfolio/"><b>House of Habanero</b><span class="lab">View collaboration<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
       <a href="https://www.sohomerch.com/portfolio/"><b>Saathi</b><span class="lab">View collaboration<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
       <a href="https://www.sohomerch.com/portfolio/"><b>Project Chaiwala</b><span class="lab">View collaboration<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
@@ -793,6 +862,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     </section>
     <aside class="panel summary sum" aria-label="Order summary">
       <div><span class="lab muted">Your order</span><h2 id="sTitle">SoHood</h2><p class="muted" id="sSpec" style="font-size:14px;margin-top:4px"></p></div>
+      <div class="ctl onm needs-media"><h3>On model <span id="onmS"></span></h3><div class="row3" id="onmG"></div></div>
       <div class="ctl"><h3>Quantities <span id="qTot"></span></h3><div class="sizes" id="sizes"></div><div class="tiers" id="tiers"></div></div>
       <div id="tier"></div>
       <div id="moq"></div>
@@ -1408,6 +1478,80 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.class
 const grow=()=>{ct.style.height='auto';ct.style.height=Math.min(120,ct.scrollHeight)+'px'};ct.addEventListener('input',grow);
 ct.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();cf.requestSubmit()}});
 cf.onsubmit=async e=>{e.preventDefault();const t=ct.value.trim();if(!t)return;ct.value='';grow();if(!C.started){C.desc=t;C.hist.push({role:'user',content:t});bubble(t,'me');await open();return}handle(t)};
+}
+
+/* ---------- Soho Merch's own photoshoot, film and portfolio (served from sohomerch.com) ---------- */
+{
+const MB='https://www.sohomerch.com/wp-content/uploads/';
+const R=(p,a,b,f='07')=>Array.from({length:b-a+1},(_,i)=>`2026/${f}/${p}${a+i}.jpg`);
+const MP={
+ allday:{burgundy:['2026/07/Color-Change-Design-21.jpg','2026/07/Color-Change-Design-22.jpg','2026/07/Partial-Color-Change-Fashion-Diffusion.jpg','2026/07/Color-Change-Design-23.jpg'],'olive green':['2026/07/over-gr-th1.jpg','2026/07/Color-Change-Design-26.jpg','2026/07/Color-Change-Design-16.jpg'],white:['2026/07/UNHG9VIVH2_1.jpg','2026/07/UNHG9VIVH2_2.jpg','2026/07/UNHG9VIVH2_3.jpg'],black:['2026/07/Color-Change-Design-18.jpg','2026/07/Color-Change-Design-19.jpg','2026/07/Color-Change-Design-20.jpg']},
+ ohso:{black:R('ob',1,4),'dark green':R('og',1,4),'heather grey':R('ohg',1,4),sand:R('os',1,4),white:R('owh',1,4)},
+ crop:{white:R('ccw',1,3),blush:R('ccb',1,3),black:R('ccbl',1,3),'olive green':R('ccg',1,3)},
+ long:{sand:R('lss',1,4),white:R('lswh',1,4),black:R('lsb',1,4)},
+ club:{'navy blue':R('polonb',1,4),black:R('polobl',1,4)},
+ clique:{'heather grey':['2026/09/UTICCCZKF4_1.jpg','2026/09/UTICCCZKF4_2.jpg'],white:R('sw',1,4,'06'),black:R('sbl',1,4,'06')},
+ sohood:{black:R('hb',1,4),white:R('hw',1,4),'heather grey':['2026/07/hg2.jpg','2026/07/hg3.jpg','2026/07/hg7.jpg','2026/07/hg8.jpg']},
+ zip:{black:R('zipbl',1,4),'navy blue':R('zipnb',1,4)},
+ snap:{'dark green':R('cgreen',1,3),black:R('cblack',1,4),beige:R('cbeige',1,4),pink:R('cpink',1,2)}};
+const CARDC={allday:'white',ohso:'sand',crop:'blush',long:'black',club:'navy blue',clique:'heather grey',sohood:'black',zip:'black',snap:'dark green'};
+const LOOK=[['sohood','black',0],['ohso','sand',0],['crop','blush',0],['club','navy blue',0],['clique','heather grey',0],['allday','burgundy',0],['long','sand',0],['snap','dark green',0],['zip','navy blue',0],['ohso','dark green',0],['crop','olive green',0],['sohood','heather grey',0],['allday','olive green',2],['clique','white',0]];
+const PJ=[{n:'Higher Colleges of Technology',t:'Heritage, Future and Basic collections',c:'2026/07/image_1.png',h:'2026/07/im3.webp',d:'Heritage: a typographic design celebrating the pride and legacy of HCT, with an homage to its founding year, 1988. Pieces across Soho All Day, OhSo Street, SoHood, The Clique and Soho All Day Long.',g:['2026/07/portfolio_bg.png','2026/07/Section-1-Card-Image-1.png','2026/07/Section-1-Card-Image-2.png','2026/07/Section-1-Card-Image-3.png','2026/07/Section-2-Card-Image-1.png','2026/07/Section-2-Card-Image-2.png','2026/07/Section-2-Card-Image-3.png','2026/07/Section-3-Card-1.png','2026/07/Section-3-Card-2.png','2026/07/Section-3-Card-3.png'],u:'higher-colleges-of-technology'},
+ {n:'House of Habanero',t:'Collaboration',c:'2026/09/HOH.png',h:'2026/09/2-2.png',g:['2026/09/House-of-Habanero-1500x539-1.jpg','2026/09/1-1.png','2026/09/2-1.png','2026/09/4-2.png','2026/09/7-1.png','2026/09/8-1.png','2026/09/6-1.png'],u:'house-of-habanero'},
+ {n:'Saathi',t:'Collaboration',c:'2026/09/Kitchen-Mockup-V4.png',h:'2026/09/Tee-Front-Flatlay.png',g:['2026/09/Saathi-Banner-3.jpg','2026/09/Kitchen-Mockup-V4.png','2026/09/Tee-Front-Flatlay.png','2026/09/Tee-Front-Flatlay2.png','2026/09/Tee-Front-Flatlay3.png'],u:'saathi'},
+ {n:'Project Chaiwala',t:'“Dubai Runs on Karak”',c:'2026/09/Rectangle-279.jpg',h:'2026/09/Rectangle-281.png',d:'“Dubai Runs on Karak” and “Karak Landing”, on Soho All Day tees and The Clique sweatshirts.',g:['2026/09/1ea51651a3.jpg','2026/09/Rectangle-279.jpg','2026/09/Rectangle-281.png'],u:'project-chaiwala'}];
+const photos=(k,c)=>{const p=MP[k]||{};return p[c]||p[CARDC[k]]||Object.values(p)[0]||[]};
+function mimg(img,u,w){const L=[`/_vercel/image?url=${encodeURIComponent(MB+u)}&w=${w}&q=78`,'/media/'+u,MB+u];let i=0;img.decoding='async';img.onerror=()=>{if(++i<L.length)img.src=L[i];else img.classList.add('gone')};img.src=L[0]}
+const arrow=d=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="${d?'M4 12h16M14 6l6 6-6 6':'M20 12H4M10 6l-6 6 6 6'}"/></svg>`;
+
+/* lightbox */
+const lbx=document.createElement('div');lbx.className='lbx';lbx.id='lbx';lbx.setAttribute('role','dialog');lbx.setAttribute('aria-modal','true');lbx.setAttribute('aria-label','Gallery');lbx.setAttribute('data-lenis-prevent','');
+lbx.innerHTML=`<div class="top3"><div><b id="lbT"></b><small id="lbS"></small></div><button class="x2" id="lbX" aria-label="Close gallery"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="stg"><img id="lbI" alt=""><button class="ar2 l" id="lbP" aria-label="Previous photo">${arrow(0)}</button><button class="ar2 r" id="lbN" aria-label="Next photo">${arrow(1)}</button></div><div><p class="desc" id="lbD"></p><div class="strip" id="lbG"></div></div>`;
+document.body.appendChild(lbx);
+let LB={list:[],i:0};
+function show(i){LB.i=(i+LB.list.length)%LB.list.length;const im=$('#lbI');im.style.opacity=.3;const n=new Image();n.onload=()=>{im.src=n.src;im.style.opacity=1};mimg(n,LB.list[LB.i],1600);$$('#lbG button').forEach((b,k)=>b.classList.toggle('on',k===LB.i));$('#lbG button.on')?.scrollIntoView({block:'nearest',inline:'center'})}
+function openLB(t,sub,list,i=0,desc=''){LB={list,i};$('#lbT').textContent=t;$('#lbS').textContent=sub;$('#lbD').innerHTML=desc;$('#lbG').innerHTML=list.map((u,k)=>`<button aria-label="Photo ${k+1}"><img alt=""></button>`).join('');$$('#lbG img').forEach((im,k)=>mimg(im,list[k],320));$('#lbP').hidden=$('#lbN').hidden=list.length<2;lbx.classList.add('on');show(i);$('#lbX').focus()}
+const closeLB=()=>lbx.classList.remove('on');
+$('#lbX').onclick=closeLB;$('#lbP').onclick=()=>show(LB.i-1);$('#lbN').onclick=()=>show(LB.i+1);
+$('#lbG').onclick=e=>{const b=e.target.closest('button');if(b)show([...b.parentNode.children].indexOf(b))};
+lbx.addEventListener('click',e=>{if(e.target===lbx||e.target.classList.contains('stg'))closeLB()});
+document.addEventListener('keydown',e=>{if(!lbx.classList.contains('on'))return;if(e.key==='Escape')closeLB();if(e.key==='ArrowRight')show(LB.i+1);if(e.key==='ArrowLeft')show(LB.i-1)});
+let tx0=null;lbx.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});lbx.addEventListener('touchend',e=>{if(tx0==null)return;const d=e.changedTouches[0].clientX-tx0;if(Math.abs(d)>50)show(LB.i+(d<0?1:-1));tx0=null});
+
+/* product cards: hover or tap "On model" to see the real photoshoot */
+function addModels(){if(!document.body.classList.contains('media-on'))return;$$('#cards .pc').forEach(c=>{if(c.querySelector('.mdl'))return;const k=c.dataset.open,L=photos(k,CARDC[k]);if(!L.length)return;const box=c.querySelector('.img');const im=document.createElement('img');im.className='mdl';im.alt=`${P[k].name} on model`;mimg(im,L[0],640);box.appendChild(im);const t=document.createElement('span');t.className='mt';t.textContent='On model';t.setAttribute('role','button');t.tabIndex=0;box.appendChild(t)})}
+document.addEventListener('click',e=>{const t=e.target.closest('.pc .mt');if(!t)return;e.stopPropagation();e.preventDefault();const c=t.closest('.pc');c.classList.toggle('show-m');t.textContent=c.classList.contains('show-m')?'Mockup':'On model'},true);
+const _cards=cards;cards=function(){_cards();addModels()};
+
+/* studio: real photos of the selected blank and colour */
+function onm(){const g=$('#onmG');if(!g||!document.body.classList.contains('media-on'))return;const key=S.product+'|'+S.colour;if(g.dataset.k===key)return;g.dataset.k=key;const L=photos(S.product,S.colour),exact=!!(MP[S.product]||{})[S.colour];
+ $('#onmS').textContent=L.length?(exact?S.colour:'shown in '+Object.entries(MP[S.product]).find(([,v])=>v===L)[0]):'';
+ g.innerHTML=L.slice(0,4).map((u,i)=>`<button data-i="${i}" aria-label="${esc(P[S.product].name)} on model, photo ${i+1}"><img alt=""></button>`).join('');$$('#onmG img').forEach((im,i)=>mimg(im,L[i],320));
+ g.onclick=e=>{const b=e.target.closest('button');if(b)openLB(P[S.product].name,(exact?S.colour:'')+' · Soho Merch photoshoot',L,+b.dataset.i)}}
+const _summary=summary;summary=function(){_summary();onm()};
+
+/* lookbook, film and portfolio */
+function build(){
+ $('#lbs').innerHTML=LOOK.map(([k,c,i])=>`<button class="lbi" data-k="${k}" data-c="${esc(c)}"><div class="ph2"><img alt="${esc(P[k].name)} in ${esc(c)}, on model"><span class="tg">Design this</span></div><b>${esc(P[k].name)}</b><small>${esc(P[k].kind)} · ${esc(c)}</small></button>`).join('');
+ $$('#lbs .lbi').forEach((b,n)=>{const[k,c,i]=LOOK[n];mimg(b.querySelector('img'),photos(k,c)[i]||photos(k,c)[0],640)});
+ $('#lbs').onclick=e=>{const b=e.target.closest('.lbi');if(!b)return;const k=b.dataset.k,c=b.dataset.c;setProduct(k);if(P[k].cols.includes(c)){S.colour=c;commit()}full();go('studio')};
+ const sc=$('#lbs'),step=()=>Math.max(260,sc.clientWidth*.8);$('#lbPrev').onclick=()=>sc.scrollBy({left:-step(),behavior:RM?'auto':'smooth'});$('#lbNext').onclick=()=>sc.scrollBy({left:step(),behavior:RM?'auto':'smooth'});
+ $('#pj').innerHTML=PJ.map((p,n)=>`<button class="pjc" data-n="${n}"><div class="ph3"><img class="c" alt="${esc(p.n)} project"><img class="h" alt=""></div><div class="t"><b>${esc(p.n)}</b><span>${esc(p.t)}</span></div></button>`).join('');
+ $$('#pj .pjc').forEach((b,n)=>{mimg(b.querySelector('img.c'),PJ[n].c,1080);mimg(b.querySelector('img.h'),PJ[n].h,1080)});
+ $('#pj').onclick=e=>{const b=e.target.closest('.pjc');if(!b)return;const p=PJ[+b.dataset.n];openLB(p.n,p.t,p.g,0,`${p.d?esc(p.d)+' ':''}<a href="https://www.sohomerch.com/portfolio/${p.u}/" target="_blank" rel="noopener">Full project on sohomerch.com</a>`)};
+ const v=$('#filmV');['/media/2026/07/SOHOMERCH-WEBSITE-BANNER-VIDEO-3.mp4',MB+'2026/07/SOHOMERCH-WEBSITE-BANNER-VIDEO-3.mp4'].forEach(u=>{const s=document.createElement('source');s.src=u;s.type='video/mp4';v.appendChild(s)});
+ v.addEventListener('loadeddata',()=>v.classList.add('ok'));
+ let userPaused=false;new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(on&&!userPaused&&!RM)v.play().catch(()=>{});else if(!on)v.pause()},{threshold:.35}).observe(v);
+ const pI=['<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>','<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>'];
+ const sI=['<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l4 6M21 9l-4 6"/></svg>','<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h4l5-4v14l-5-4H4zM17 8a5 5 0 0 1 0 8M19.5 5.5a9 9 0 0 1 0 13"/></svg>'];
+ const pb=$('#fPlay'),sb=$('#fSnd');const paint=()=>{pb.innerHTML=v.paused?pI[1]:pI[0];pb.setAttribute('aria-label',v.paused?'Play film':'Pause film');sb.innerHTML=v.muted?sI[0]:sI[1];sb.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off')};
+ v.addEventListener('play',paint);v.addEventListener('pause',paint);paint();
+ pb.onclick=()=>{if(v.paused){userPaused=false;v.play().catch(()=>{})}else{userPaused=true;v.pause()}};sb.onclick=()=>{v.muted=!v.muted;if(!v.muted&&v.paused)v.play().catch(()=>{});paint()};
+ addModels();onm();
+ }
+
+/* only switch these sections on where the photos actually load (the live site); elsewhere the page keeps its mockups */
+const probe=new Image();probe.onload=()=>{if(probe.naturalWidth>1){document.body.classList.add('media-on');build()}};mimg(probe,'2026/07/hb1.jpg',320);
 }
 
 /* ---------- boot: render catalogue thumbnails from the real blanks ---------- */
