@@ -67,7 +67,7 @@ body.in-studio #navCta{display:none}
 <header class="nav" id="nav">
   <button class="logo" data-go="home" aria-label="SohoMerch home"><svg class="smlogo" viewBox="0 0 363.6 40.0" aria-hidden="true"><use href="#lg-soho"/></svg></button>
   <nav class="links lab" aria-label="Main">
-    <button data-sec="products">Shop blanks</button><button data-go="wholesale">Wholesale</button><button data-sec="process">How it works</button><a href="/portfolio/">Portfolio</a><a href="charts.html">Blueprint</a><button data-sec="contact">Contact</button>
+    <button data-sec="products">Shop blanks</button><button data-go="wholesale">Wholesale</button><button data-sec="process">How it works</button><a href="/portfolio/">Portfolio</a><button data-sec="contact">Contact</button>
   </nav>
   <button class="qpill" data-qopen data-qwrap hidden>Quote <b data-qcount>0</b></button><a class="login" href="portal.html">Log in</a><button class="btn bone" data-go="studio" id="navCta"><span class="r"><span>Open the Studio</span><span>Open the Studio</span></span></button>
 </header>
@@ -123,7 +123,7 @@ body.in-studio #navCta{display:none}
 }
 </style>
 <section class="hero" id="hero" aria-label="SohoMerch">
-  <div class="mark" aria-hidden="true"><svg viewBox="0 0 363.6 40.0"><use href="#lg-soho"/></svg></div>
+  
   <div class="hglow" id="hglow" aria-hidden="true"></div>
   <div class="hstack" id="hstack" role="group" aria-label="SohoMerch blanks. Hover or tap a piece to explore it."></div>
   <div class="hlabel" id="hlabel" aria-hidden="true"><b></b><span></span><em><span class="pr"></span><span>Customise →</span></em></div>
@@ -278,7 +278,7 @@ body.media-on .pc .mt{display:block}
     <div class="cards" id="cards"></div>
   </div>
 </section>
-<section class="band lb needs-media" id="lookbook"><div class="wrap"><div class="lbh"><div><span class="lab muted">From our own photoshoot</span><h2 style="margin-top:8px">Every blank, on real people</h2></div><div class="nav2"><button type="button" id="lbPrev" aria-label="Previous photos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button type="button" id="lbNext" aria-label="Next photos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div></div><div class="lbs" id="lbs" data-lenis-prevent></div><p class="muted" style="font-size:13.5px;margin-top:14px">Tap any look to design on that blank and colour.</p></div></section>
+<section class="band lb" id="lookbook"><div class="wrap"><div class="lbh"><div><span class="lab muted">Lookbook</span><h2 style="margin-top:8px">Every blank, in real life</h2></div><div class="nav2"><button type="button" id="lb2P" aria-label="Previous photos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><button type="button" id="lb2N" aria-label="Next photos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div></div><div class="lbs" id="lbs2" data-lenis-prevent><figure class="lbi2"><div class="ph2"><img src="img/life/rooftop.webp" alt="A woman in a long check shirt on a rooftop backdrop" loading="lazy"></div><figcaption>Soho Forever.</figcaption></figure><figure class="lbi2"><div class="ph2"><img src="img/life/rug.webp" alt="A man in a white tee and white socks on a woven rug" loading="lazy"></div><figcaption>Not Just A Tee.</figcaption></figure><figure class="lbi2"><div class="ph2"><img src="img/life/beret.webp" alt="A woman in a beret and leather jacket on the subway" loading="lazy"></div><figcaption>Soho State of Mind.</figcaption></figure><figure class="lbi2"><div class="ph2"><img src="img/life/stool.webp" alt="A man in a white shirt and olive cap on a stool" loading="lazy"></div><figcaption>Basics, Elevated.</figcaption></figure><figure class="lbi2"><div class="ph2"><img src="img/life/crossing.webp" alt="A woman in a white tank and wide jeans at a crossing" loading="lazy"></div><figcaption>Your New Everyday.</figcaption></figure><figure class="lbi2"><div class="ph2"><img src="img/life/jacket-back.webp" alt="A man in a camel jacket on a Paris street" loading="lazy"></div><figcaption>The Soho Way.</figcaption></figure><figure class="lbi2"><div class="ph2"><img src="img/life/chair.webp" alt="A man in a hoodie and canvas jacket on a leather chair" loading="lazy"></div><figcaption>Every Basic, Every Day.</figcaption></figure><figure class="lbi2"><div class="ph2"><img src="img/life/backdrop.webp" alt="A man in a blue jacket in front of a desert backdrop" loading="lazy"></div><figcaption>Custom, Premium, Soho.</figcaption></figure></div><p class="muted" style="font-size:13.5px;margin-top:14px">Everyday moments, not studio poses. Photos from the Soho Merch brand guide.</p></div></section>
 
 <section class="band ydh" id="launch" aria-label="Your Design Here launch collection">
   <div class="wrap">
@@ -616,7 +616,33 @@ details p{padding:0 0 20px;max-width:60ch;color:var(--muted)}
 .foot .smlogo{max-width:100%;height:auto!important;aspect-ratio:363.6/40.0}
 @media(max-width:960px){.foot{grid-template-columns:repeat(2,minmax(0,1fr))}.foot>div:first-child{grid-column:1/-1}}
 </style>
-<section class="band dark cta canopy" id="contact">
+<section class="band contact" id="contact" aria-label="Contact Soho Merch">
+  <div class="wrap ctg">
+    <div class="cl rv">
+      <h2 data-idx="08/Contact">Let’s make your merch.</h2>
+      <p class="muted">Tell us what you have in mind: the pieces, roughly how many, and when you need them. A founder reads every message.</p>
+      <ul class="cways">
+        <li><a href="mailto:GetMerched@sohomerch.com"><span class="lab muted">Email</span><b>GetMerched@sohomerch.com</b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+        <li><a href="https://wa.me/971556699113" target="_blank" rel="noopener"><span class="lab muted">WhatsApp</span><b>+971 55 669 9113</b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></li>
+        <li><div><span class="lab muted">Studio</span><b>Dubai, UAE</b><small class="muted">Visits by appointment</small></div></li>
+      </ul>
+      <p style="margin-top:22px"><button class="more" data-go="studio" style="background:none;border:0;border-bottom:1px solid currentColor;padding:0 0 6px;cursor:pointer">Or start a quote in the Studio <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></p>
+    </div>
+    <form class="cform rv" id="cForm">
+      <div class="r2"><label>Name<input required autocomplete="name"></label><label>Company or brand<input autocomplete="organization"></label></div>
+      <div class="r2"><label>Email<input type="email" required autocomplete="email"></label><label>WhatsApp or phone<input type="tel" autocomplete="tel"></label></div>
+      <fieldset><legend>What do you need?</legend><div class="pills">
+        <label><input type="radio" name="need" value="custom" checked><span>Custom printed merch</span></label>
+        <label><input type="radio" name="need" value="whole"><span>Wholesale blanks</span></label>
+        <label><input type="radio" name="need" value="design"><span>Design help</span></label>
+        <label><input type="radio" name="need" value="other"><span>Something else</span></label></div></fieldset>
+      <div class="r2"><label>Roughly how many?<select><option>10–49 pieces</option><option>50–149 pieces</option><option>150–299 pieces</option><option>300+ pieces</option><option>Not sure yet</option></select></label><label>Needed by<input type="date"></label></div>
+      <label>Message<textarea rows="4" placeholder="Pieces, colours, where the print goes, any dates"></textarea></label>
+      <div class="send"><button class="btn" type="submit"><span class="r"><span>Send message</span><span>Send message</span></span></button><p class="muted" id="cfMsg" aria-live="polite"></p></div>
+    </form>
+  </div>
+</section>
+<section class="band dark cta canopy" id="cta">
   <div class="wrap">
     <img id="ctaImg" alt="Photoreal mockup of a black The Hood hoodie with your brand">
     <h2 data-idx="Custom, Premium, Soho." data-split>Get merched now.</h2>
@@ -625,7 +651,7 @@ details p{padding:0 0 20px;max-width:60ch;color:var(--muted)}
     <footer class="foot">
       <div><svg class="lock" viewBox="0 0 364.0 63.1" role="img" aria-label="sohomerch. Curated apparel"><use href="#lg-lock"/></svg><p class="muted" style="margin-top:14px;max-width:34ch">Premium blanks and custom merch for brands, communities and events.</p><p class="lab muted" style="margin-top:18px">Prototype: Studio garment photos are generated blanks; lifestyle photos are the brand guide's reference images. Printing prices, design tiers, stock, cockpit drafts and SKU codes (other than SM-S001, SM-H001, SM-H002) are sample content.</p></div>
       <div><h4 class="lab">Shop</h4><button data-go="studio">Design Studio</button><button data-sec="products">Blanks</button><button data-go="wholesale">Wholesale</button><a href="portal.html">Client portal</a></div>
-      <div><h4 class="lab">Company</h4><button data-sec="process">How we work</button><a href="/portfolio/">Portfolio</a><a href="charts.html">Service blueprint</a><a href="https://www.sohomerch.com/about/">About</a></div>
+      <div><h4 class="lab">Company</h4><button data-sec="process">How we work</button><a href="/portfolio/">Portfolio</a><a href="https://www.sohomerch.com/about/">About</a></div>
       <div><h4 class="lab">Contact</h4><span class="muted" style="display:block;padding:4px 0">Dubai, UAE</span><a href="mailto:GetMerched@sohomerch.com">GetMerched@sohomerch.com</a><a href="https://wa.me/971556699113">WhatsApp +971 55 669 9113</a></div>
     </footer>
   </div>
@@ -844,6 +870,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     </section>
     <aside class="panel summary sum" aria-label="Your order">
       <div class="seg otabs" id="oTabs" role="group" aria-label="Order type"><button data-o="custom" aria-pressed="true">Custom printed</button><button data-o="whole" aria-pressed="false">Wholesale blanks</button></div>
+      <div class="qbar" id="qbar"><div><span class="lab muted" id="qbL">Total incl. VAT</span><strong id="qbT">AED 0</strong></div><button class="btn" id="addQ"><span class="r"><span>Add to quote</span><span>Add to quote</span></span></button></div>
       <div class="qbox" id="qbox" hidden></div>
       <div id="oCustom" class="ost">
         <div><span class="lab muted" id="sBrand"></span><h2 id="sTitle"></h2><p class="muted" id="sSpec" style="font-size:14px;margin-top:4px"></p></div>
@@ -857,8 +884,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
         <div class="ctl"><h3>Delivery</h3><div class="ful" id="ful"></div></div>
         <details class="bdd"><summary>Price breakdown</summary><dl class="bd" id="bd"></dl></details>
         <p class="note" id="eta"></p>
-        <button class="btn" id="addQ" style="width:100%"><span class="r"><span>Add to quote</span><span>Add to quote</span></span></button>
-        <div class="ctl onm needs-media"><h3>On model <span id="onmS"></span></h3><div class="row3" id="onmG"></div></div>
+                <div class="ctl onm needs-media"><h3>On model <span id="onmS"></span></h3><div class="row3" id="onmG"></div></div>
       </div>
       <div id="oWhole" class="ost" hidden>
         <div><span class="lab muted" id="wsK"></span><h2 id="wsN"></h2></div>
@@ -1064,6 +1090,7 @@ function setColour(n){if(S.colour===n)return;S.colour=n;const dk=lumH(COL[n])<.4
 function setProduct(k){if(k===S.product)return;S.product=k;const p=P[k];if(!p.cols.includes(S.colour)){S.colour=p.cols[0]}const dk=lumH(COL[S.colour])<.45;for(const a in S.areas){S.areas[a].pos=null;const x=S.areas[a];if(dk&&x.ink==='#111111')x.ink='#f1ede6';if(!dk&&(x.ink==='#f1ede6'||x.ink==='#ffffff'))x.ink='#111111'}if(!p.m.includes(S.method))S.method=p.m[0];if(!p.a[S.area])S.area=Object.keys(p.a)[0];if(S.view!=='3d'&&!p.v[S.view])S.view='front';if(p.one&&!S.one)S.one=40;commit();full()}
 let OM='custom';
 const curS=()=>OM==='whole'?{...S,areas:blankAreas()}:S;
+function sleeveFocus(){const st=$('#stage'),c=$('#stCv'),d=P[S.product].a[S.area];const on=!!d&&(S.area==='lsl'||S.area==='rsl')&&S.view==='front'&&OM!=='whole';st.classList.toggle('slf',on);if(on){c.style.transformOrigin=`${d[1]*100}% ${d[2]*100}%`;$('#sHint').textContent=`Showing the ${AREA_N[S.area].toLowerCase()}. Pick a print or text, then drag to place it.`}else if(OM!=='whole'&&/sleeve/.test($('#sHint').textContent))$('#sHint').textContent='Pick an area and add artwork. Drag it to move; double-click to zoom into the fabric.'}
 function ui(){const p=P[S.product],a=S.areas[S.area]||art();
  $('#pName').textContent=p.name;if(thumbs[S.product])$('#pThumb').src=thumbs[S.product];
  $('#pGrid').innerHTML=Object.entries(P).map(([k,v])=>`<button data-p="${k}" aria-pressed="${k===S.product}">${thumbs[k]?`<img src="${thumbs[k]}" alt="">`:'<span style="aspect-ratio:1;width:100%"></span>'}${esc(v.name)}</button>`).join('');
@@ -1080,7 +1107,7 @@ function ui(){const p=P[S.product],a=S.areas[S.area]||art();
  $('#mth').innerHTML=Object.entries(M).filter(([k])=>p.m.includes(k)).map(([k,m])=>`<button data-m="${k}" aria-pressed="${k===S.method}"><b style="font-weight:500">${m.name}</b><span class="muted" style="font-size:13px;white-space:nowrap">${m.moq>1?'Min '+m.moq:'No minimum'}</span><small>${m.best}</small></button>`).join('');
  $$('.vtools [data-v]').forEach(b=>{if(b.dataset.v==='back')b.hidden=!p.v.back;if(b.dataset.v!=='zoom')pressed(b,b.dataset.v===S.view)});if(S.view==='back'&&!p.v.back)S.view='front';
  $$('#oTabs button').forEach(b=>pressed(b,b.dataset.o===OM));
- summary();hero();if(OM==='whole'&&typeof wsRender==='function'&&wk!==S.product){wk=S.product;wCol=S.colour;wsRender()}}
+ summary();hero();sleeveFocus();if(OM==='whole'&&typeof wsRender==='function'&&wk!==S.product){wk=S.product;wCol=S.colour;wsRender()}}
 function summary(){if(!FUL[S.fulfil])S.fulfil='one';if(!DP[S.path])S.path='visual';const p=P[S.product],r=price(S),m=M[S.method],dp=DP[S.path];
  $('#sBrand').textContent=S.brand&&S.brand!=='YOUR BRAND'?S.brand+' · custom printed':'Custom printed';
  $('#sTitle').textContent=p.name;$('#sSpec').textContent=`${p.kind}${p.gsm?', '+p.gsm+' GSM':''}, ${S.colour}. ${r.areas.length?m.name+' on '+r.areas.map(a=>AREA_N[a].toLowerCase()).join(' + '):'Blank so far: pick an area and add artwork'}.`;
@@ -1097,7 +1124,7 @@ function summary(){if(!FUL[S.fulfil])S.fulfil='one';if(!DP[S.path])S.path='visua
  $('#dpL').innerHTML=Object.entries(DP).map(([k,d])=>`<button data-dp="${k}" aria-pressed="${S.path===k}"><b style="font-weight:500">${d.n}</b><span class="muted" style="font-size:13px;white-space:nowrap">${d.tier?'Design fee':'Included'}</span><small>${d.d}</small></button>`).join('');
  const mk=addBiz(new Date(),S.path==='visual'?1:3),ready=addBiz(mk,1+r.days),arr=addBiz(ready,r.ship);
  $('#eta').innerHTML=r.q?`Mockup to sign off around <b>${fmtD(mk)}</b>. Printing takes 7–10 working days after sign-off${S.fulfil==='pick'?'; we tell you when it’s ready to collect':', then we deliver'}.`:'Enter quantities to see dates.';
- $('#mQty').textContent=`${r.q} pcs · ${aed(r.per)} each`;$('#mTot').textContent=aed(r.total,0)}
+ $('#mQty').textContent=`${r.q} pcs · ${aed(r.per)} each`;$('#mTot').textContent=aed(r.total,0);if(OM!=='whole'){$('#qbL').textContent=r.q?`${r.q} pcs · incl. VAT`:'Add quantities';$('#qbT').textContent=aed(r.total,0)}}
 let heroK='sohood';
 function heroSt(k){const p=P[k];return{...S,product:k,areas:blankAreas(),method:p.m.includes(S.method)?S.method:p.m[0]}}
 function hero(){const p=P[heroK],st=heroSt(heroK),r=price(st,50);$('#heroTagLab').textContent=`${p.name}, 50 pieces${r.areas.length?', '+M[st.method].name.toLowerCase():''}`;$('#heroPrice').textContent=aed(r.unit+r.setup/50);$('#heroEta').textContent=`per piece for the blank. Printing from AED 9 per area.`;
@@ -1187,7 +1214,7 @@ function addCustom(){const r=price(S),p=P[S.product],m=M[S.method];if(!r.q){$('#
  QB.push({kind:'custom',name:p.name,q:r.q,goods:r.goods,fulfil:S.fulfil,per:r.per,tier:DP[S.path].tier,desc:`${S.colour} · ${r.areas.length?m.name.toLowerCase()+' on '+r.areas.map(a=>AREA_N[a].toLowerCase()).join(', '):'blank'} · ${aed(r.goods/r.q)} each`,thumb:shot(120),s:JSON.parse(JSON.stringify({...S,areas:Object.fromEntries(Object.entries(S.areas).map(([k,v])=>[k,{...v,img:v.img&&v.img.length<200000?v.img:null}]))}))});
  qSave();qRender();return true}
 function flash(el,t){const o=el.innerHTML;el.innerHTML=`<span class="r"><span>${t}</span><span>${t}</span></span>`;el.disabled=true;setTimeout(()=>{el.innerHTML=o;el.disabled=false},1400)}
-$('#addQ').onclick=()=>{if(addCustom())flash($('#addQ'),'Added to your quote')};
+$('#addQ').onclick=()=>{if(OM==='whole'){const had=wsQty();$('#wsBuy').click();if(had)flash($('#addQ'),'Added to your quote');return}if(addCustom())flash($('#addQ'),'Added to your quote')};
 $('#mProof').onclick=()=>{if(OM==='whole'){$('#wsBuy').click();return}if(addCustom())openProof()};
 $('#qbox').onclick=e=>{const d=e.target.closest('[data-qdel]');if(d){QB.splice(+d.dataset.qdel,1);qSave();qRender()}if(e.target.closest('#qGo'))openProof()};
 $('#qOpen').onclick=()=>{if(!QB.length){if(OM==='whole')$('#wsBuy').click();else addCustom()}if(QB.length)openProof()};
@@ -1328,7 +1355,7 @@ function wsSum(){const p=P[wk],q=wsQty(),ti=wTier(q),base=p.t[0],unit=base*(1-WT
  $$('#wsM tbody tr').forEach(tr=>{let s=0;tr.querySelectorAll('input').forEach(i=>s+=+i.value||0);tr.querySelector('.rt').textContent=s});
  $('#wsT').innerHTML=WT.map(([t,d],i)=>`<div class="${q&&i===ti?'on':''}"><b>${aed(base*(1-d/100))}</b>${i<3?`${t}–${WT[i+1][0]-1}`:t+'+'} · ${d}%</div>`).join('');
  const nx=ti<3?WT[ti+1]:null;$('#wsNote').textContent=q?(nx?`Add ${nx[0]-q} more pieces of ${p.name} for ${nx[1]}% off the whole order.`:'Top trade tier unlocked: 15% off.'):'Type quantities into the matrix. Stock is checked as you type.';
- $('#wsTot').textContent=aed(tot,0);$('#wsPer').textContent=q?`${q} pcs · ${aed(unit)} each + VAT`:'No pieces yet';$('#wsDep').innerHTML=q?`10% deposit to confirm: <b>${aed(tot*DEPOSIT,0)}</b>`:''}
+ $('#wsTot').textContent=aed(tot,0);$('#wsPer').textContent=q?`${q} pcs · ${aed(unit)} each + VAT`:'No pieces yet';$('#wsDep').innerHTML=q?`10% deposit to confirm: <b>${aed(tot*DEPOSIT,0)}</b>`:'';if(typeof OM!=='undefined'&&OM==='whole'){$('#qbL').textContent=q?`${q} pcs · incl. VAT`:'Enter quantities';$('#qbT').textContent=aed(tot,0)}}
 $('#wsP')&&($('#wsP').onclick=e=>{const b=e.target.closest('[data-w]');if(b){wk=b.dataset.w;wCol='';$('#wsMsg').textContent='';wsRender()}});
 $('#wsM').addEventListener('input',e=>{const i=e.target.closest('input');if(!i)return;const c=i.closest('tr').dataset.c,mx=+i.max;let v=Math.max(0,parseInt(i.value)||0);if(v>mx){v=mx;i.value=mx;$('#wsMsg').textContent=`Only ${mx} of ${c}, ${i.dataset.z} in stock, so the line is capped.`}wq[wk+'|'+c+'|'+i.dataset.z]=v;wsSum()});
 $('#wsM').addEventListener('focusin',e=>{const tr=e.target.closest('tr[data-c]');if(tr&&tr.dataset.c!==wCol){wCol=tr.dataset.c;if(P[S.product].cols.includes(wCol)){S.colour=wCol;ui();refresh()}}});
@@ -2091,5 +2118,52 @@ body.o-whole .cust-only{display:none}
 #lGrid button.dk{background:#2a2628}
 #lGrid img{max-width:100%;max-height:100%;object-fit:contain}
 </style>
+<script>(()=>{const f=document.getElementById('cForm');if(f)f.onsubmit=e=>{e.preventDefault();document.getElementById('cfMsg').textContent='Thanks. Prototype: nothing is sent yet. Live, this reaches the founders and your client portal, and we reply by email or WhatsApp.'}})()</script>
+<style>
+/* v5 */
+.slf #stCv{transform:scale(2.1)}
+.hero .side-l,.hero .side-r{top:clamp(92px,12vh,132px)}
+.hstack{top:clamp(84px,11vh,130px)}
+@media(max-width:900px){.hero .hstack{margin-top:8px}}
+.links{gap:30px}
+.links button,.links a{font:500 13.5px/1 var(--sans);letter-spacing:.005em;opacity:1;text-transform:none}
+.links button:hover,.links a:hover{text-decoration:underline;text-underline-offset:6px}
+.nav .login{font-size:11.5px;opacity:1}
+.qbar{position:sticky;top:-18px;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-4px calc(-1*max(1.4vw,16px)) 0;padding:12px max(1.4vw,16px);background:var(--bone);border-bottom:1px solid var(--line);box-shadow:0 10px 18px -16px rgba(20,17,20,.5)}
+.qbar strong{display:block;margin-top:3px;font:500 24px/1.05 var(--serif);white-space:nowrap}
+.qbar .btn{flex:none;padding:0 18px}
+@media(max-width:1180px){.qbar{position:static;margin:0;padding:12px;border:1px solid var(--line)}}
+.contact{background:var(--marble)}
+.ctg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.contact h2{font-size:clamp(44px,5.6vw,80px);line-height:.95}
+.contact .cl>p{max-width:40ch;margin-top:18px;font-size:16.5px}
+.cways{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--line)}
+.cways li{border-bottom:1px solid var(--line)}
+.cways a,.cways div{display:grid;grid-template-columns:110px minmax(0,1fr) auto;align-items:center;gap:12px;padding:18px 0;color:inherit;text-decoration:none}
+.cways b{font:500 clamp(20px,2vw,26px)/1.1 var(--serif)}
+.cways small{grid-column:2}
+.cways a svg{transition:transform .4s var(--ease2)}.cways a:hover svg{transform:translateX(4px)}
+.cform{display:grid;gap:14px;padding:clamp(18px,2.4vw,30px);background:var(--card);border:1px solid var(--line);border-radius:3px}
+.cform .r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cform label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.cform input,.cform select,.cform textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);font:16px/1.4 var(--sans)}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--ink)}
+.cform fieldset{border:0;margin:0;padding:0}
+.cform legend{font-size:13px;color:var(--muted);margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{display:block;cursor:pointer;color:var(--ink)}
+.pills input{position:absolute;opacity:0;pointer-events:none;width:auto;min-height:0}
+.pills span{display:inline-block;padding:10px 14px;border:1px solid var(--line);border-radius:2px;font-size:14px;transition:background-color .2s,color .2s}
+.pills input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pills input:focus-visible+span{outline:2px solid var(--taxi);outline-offset:2px}
+.cform .send{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cform .send p{font-size:13.5px;flex:1;min-width:200px}
+@media(max-width:860px){.ctg{grid-template-columns:1fr}.cform .r2{grid-template-columns:1fr}}
+</style><script>(()=>{const sc=document.getElementById('lbs2');if(!sc)return;const st=()=>Math.max(260,sc.clientWidth*.8);document.getElementById('lb2P').onclick=()=>sc.scrollBy({left:-st(),behavior:'smooth'});document.getElementById('lb2N').onclick=()=>sc.scrollBy({left:st(),behavior:'smooth'})})()</script>
+<style>.lbi2{flex:none;width:clamp(240px,24vw,340px);margin:0;scroll-snap-align:start}
+.lbi2 .ph2{aspect-ratio:3/4;overflow:hidden;background:var(--stage)}
+.lbi2 img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease2)}
+.lbi2:hover img{transform:scale(1.04)}
+.lbi2 figcaption{margin-top:10px;font:500 20px/1.15 var(--serif)}</style>
 </body>
 </html>
