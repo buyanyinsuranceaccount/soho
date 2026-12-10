@@ -1218,7 +1218,7 @@ $('#mConfirm').onclick=()=>{$('#mMsg').textContent='Prototype: nothing is sent. 
 /* ---------- home content ---------- */
 $('#marq').innerHTML=(t=>t+t)(['F&B','Startups','Events','Universities','Health & Fitness','Lifestyle Communities','Oatly','Higher Colleges of Technology','Alserkal'].map(x=>`<span>${esc(x)}</span>`).join(''));
 const LIFE={allday:'rug',ohso:'bike',crop:'crossing',long:'backdrop',club:'stool',clique:'jacket-back',sohood:'chair',zip:'subway',snap:'car-cap'};
-function cards(){$('#cards').innerHTML=Object.entries(P).map(([k,v])=>`<button class="pc rv in" data-open="${k}"><div class="img"><span class="ap">${thumbs[k]?`<img src="${thumbs[k]}" alt="The ${esc(v.name)}, blank">`:'<span class="ph lab">Rendering…</span>'}</span><img class="mdl" src="img/life/${LIFE[k]}.webp" alt="" loading="lazy"><span class="mt">${esc(v.name)} · hover for the blank</span></div><div class="meta"><span class="lab muted">${esc(v.kind)}${v.gsm?' · '+v.gsm+' GSM':''} · ${esc(v.fit)}</span><h3>${esc(v.name)}</h3><span class="price"><span>From <b style="font-weight:500">AED ${v.t[0]}</b> <span class="muted" style="font-size:13px">· AED ${v.t[3]} at 50+</span></span><span class="dots">${v.cols.map(c=>`<i style="background:${COL[c]}" title="${esc(c)}"></i>`).join('')}</span></span></div></button>`).join('')}
+function cards(){$('#cards').innerHTML=Object.entries(P).map(([k,v])=>`<button class="pc rv in" data-open="${k}"><div class="img"><span class="ap">${thumbs[k]?`<img src="${thumbs[k]}" alt="The ${esc(v.name)}, blank">`:'<span class="ph lab">Rendering…</span>'}</span><img class="mdl" alt="${esc(v.name)} on model" hidden><span class="mt">${esc(v.name)} · hover for the blank</span></div><div class="meta"><span class="lab muted">${esc(v.kind)}${v.gsm?' · '+v.gsm+' GSM':''} · ${esc(v.fit)}</span><h3>${esc(v.name)}</h3><span class="price"><span>From <b style="font-weight:500">AED ${v.t[0]}</b> <span class="muted" style="font-size:13px">· AED ${v.t[3]} at 50+</span></span><span class="dots">${v.cols.map(c=>`<i style="background:${COL[c]}" title="${esc(c)}"></i>`).join('')}</span></span></div></button>`).join('')}
 cards();
 $('#cards').onclick=e=>{const b=e.target.closest('[data-open]');if(b){setProduct(b.dataset.open);go('studio')}};
 const TL=['1–9','10–19','20–49','50+'];
@@ -1693,9 +1693,9 @@ document.addEventListener('keydown',e=>{if(!lbx.classList.contains('on'))return;
 let tx0=null;lbx.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});lbx.addEventListener('touchend',e=>{if(tx0==null)return;const d=e.changedTouches[0].clientX-tx0;if(Math.abs(d)>50)show(LB.i+(d<0?1:-1));tx0=null});
 
 /* product cards: hover or tap "On model" to see the real photoshoot */
-function addModels(){if(!document.body.classList.contains('media-on'))return;$$('#cards .pc').forEach(c=>{if(c.querySelector('.mdl'))return;const k=c.dataset.open,L=photos(k,CARDC[k]);if(!L.length)return;const box=c.querySelector('.img');const im=document.createElement('img');im.className='mdl';im.alt=`${P[k].name} on model`;mimg(im,L[0],640);box.appendChild(im);const t=document.createElement('span');t.className='mt';t.textContent='On model';t.setAttribute('role','button');t.tabIndex=0;box.appendChild(t)})}
+function addModels(){$$('#cards .pc').forEach(c=>{const im=c.querySelector('.mdl');if(!im||im.dataset.on)return;im.dataset.on=1;const k=c.dataset.open,L=photos(k,CARDC[k]);if(!L.length)return;im.onload=()=>{im.hidden=false;c.classList.add('has-m')};mimg(im,L[0],640)})}
 document.addEventListener('click',e=>{const t=e.target.closest('.pc .mt');if(!t)return;e.stopPropagation();e.preventDefault();const c=t.closest('.pc');c.classList.toggle('show-m');t.textContent=c.classList.contains('show-m')?'Mockup':'On model'},true);
-
+const _cards=cards;cards=function(){_cards();addModels()};
 
 /* studio: real photos of the selected blank and colour */
 function onm(){const g=$('#onmG');if(!g||!document.body.classList.contains('media-on'))return;const key=S.product+'|'+S.colour;if(g.dataset.k===key)return;g.dataset.k=key;const L=photos(S.product,S.colour),exact=!!(MP[S.product]||{})[S.colour];
@@ -1720,7 +1720,7 @@ function build(){
  const pb=$('#fPlay'),sb=$('#fSnd');const paint=()=>{pb.innerHTML=v.paused?pI[1]:pI[0];pb.setAttribute('aria-label',v.paused?'Play film':'Pause film');sb.innerHTML=v.muted?sI[0]:sI[1];sb.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off')};
  v.addEventListener('play',paint);v.addEventListener('pause',paint);paint();
  pb.onclick=()=>{if(v.paused){userPaused=false;v.play().catch(()=>{})}else{userPaused=true;v.pause()}};sb.onclick=()=>{v.muted=!v.muted;if(!v.muted&&v.paused)v.play().catch(()=>{});paint()};
- onm();
+ addModels();onm();
  }
 
 /* only switch these sections on where the photos actually load (the live site); elsewhere the page keeps its mockups */
@@ -1977,9 +1977,11 @@ const L=document.getElementById('launch');if(L)L.addEventListener('click',e=>{co
 .pc .ap img{width:88%;height:88%;object-fit:contain}
 .pc .mdl,body.media-on .pc .mdl{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;opacity:1;transform:none;transition:opacity .6s ease,transform 1.1s var(--ease2)!important}
 .pc:hover .mdl,.pc:focus-visible .mdl,body.media-on .pc:hover .mdl{opacity:0;transform:scale(1.03)}
-.pc .mt,body.media-on .pc .mt{display:block;position:absolute;z-index:2;left:10px;top:auto;bottom:10px;padding:7px 10px;border-radius:2px;background:rgba(241,237,230,.92);color:var(--ink);font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;transition:opacity .4s ease}
+.pc.has-m .mt{display:block;position:absolute;z-index:2;left:10px;top:auto;bottom:10px;padding:7px 10px;border-radius:2px;background:rgba(241,237,230,.92);color:var(--ink);font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;transition:opacity .4s ease}
 .pc:hover .mt{opacity:0}
-@media(hover:none){.pc .ap{inset:auto 8px 8px auto;width:34%;height:34%;z-index:2;background:var(--bone);border:1px solid var(--line)}.pc .mt{display:none!important}}
+@media(hover:none){.pc.has-m .ap{inset:auto 8px 8px auto;width:34%;height:34%;z-index:2;background:var(--bone);border:1px solid var(--line)}.pc .mt{display:none!important}}
+.pc .mdl[hidden]{display:none!important}
+.pc:not(.has-m) .mt{display:none!important}
 
 /* process: five simple steps */
 .steps5{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
