@@ -827,9 +827,9 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
       <div class="cust-only">
       <div class="ctl"><h3>Where to print <span>tap an area</span></h3><div class="chips" id="aChips"></div></div>
       <div class="ctl"><h3>Artwork <span id="aName"></span></h3>
-        <div class="seg" id="kSeg" role="group" aria-label="Artwork type"><button data-k="none">None</button><button data-k="text">Text</button><button data-k="logo">Logo</button><button data-k="upload">Upload</button></div>
+        <div class="seg" id="kSeg" role="group" aria-label="Artwork type"><button data-k="none">None</button><button data-k="text">Text</button><button data-k="logo">Library</button><button data-k="upload">Upload</button></div>
         <div id="kText"><div class="fld"><label for="tTxt">Text (new line for a second line)</label><textarea id="tTxt" rows="2"></textarea></div><div class="fld"><label for="tFont">Typeface</label><select id="tFont"><option value="sans">Grotesk</option><option value="serif">Condensed serif</option><option value="block">Archivo Black</option><option value="script">Caveat script</option><option value="mono">Space Mono</option></select></div></div>
-        <div id="kLogo"><div class="logos" id="lGrid"></div><p class="muted" style="font-size:13px;margin:-4px 0 12px">Starter marks built from your brand: <b id="lBrand"></b></p></div>
+        <div id="kLogo"><div class="logos" id="lGrid"></div><p class="muted" style="font-size:13px;margin:-4px 0 12px">Prints from the Soho Merch “Your Design Here” launch collection. Upload your own artwork any time.</p></div>
         <div id="kUp"><label class="drop" id="drop" for="file"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg><span><b>Drop your logo</b> or click to choose</span><small class="muted">PNG, JPG or SVG. Transparent PNG or SVG looks best.</small></label><input type="file" id="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden></div>
         <div id="kInk"><div class="fld"><label>Ink colour</label><div class="sws" id="iSw" role="group" aria-label="Ink colour"></div></div></div>
         <div id="kAdj"><div class="rng"><label for="sz">Size</label><input type="range" id="sz" min="40" max="160" value="100"><span id="szV">100%</span></div><div class="rng"><label for="rt">Rotate</label><input type="range" id="rt" min="-30" max="30" value="0"><span id="rtV">0°</span></div><button class="tb" id="centreB" style="margin-top:6px">Reset position</button></div>
@@ -942,6 +942,8 @@ const AREA_N={front:'Front',chest:'Left chest',back:'Back',side:'Right chest',ls
 const AREA_F={front:1,chest:.6,back:1.1,side:.6,lsl:.5,rsl:.5};
 const SLV={tee_f:[.165,.385,.075,.45],crop_f:[.15,.5,.075,.35],longsleeve_f:[.175,.4,.075,.1],polo_f:[.16,.37,.075,.45],crew_f:[.165,.42,.075,.1],hoodie_f:[.19,.47,.08,.1],zip_f:[.19,.47,.08,.1]};
 for(const p of Object.values(P)){const v=SLV[p.v.front];if(v){p.a.rsl=['front',v[0],v[1],v[2],v[3]];p.a.lsl=['front',1-v[0],v[1],v[2],-v[3]]}}
+const LIB={ydh1:'Your Design Here · block',ydh2:'Your Design Here · curated',ydh3:'Your Design Here · box',ydh4:'Your Design Here · varsity',ydh5:'Your Design Here · bubble',ydh6:'Your Design Here · script',allday:'Soho All Day',street:'Soho Street',clique:'The Clique',hood:'The Hood',mark:'sohomerch. wordmark',star:'Soho star'};
+const libSrc=(k,dark)=>'img/prints/'+(LIB[k]?k:'ydh1')+(dark?'-d':'')+'.webp';
 const INKS=[['Marble','#f1ede6'],['Black','#111111'],['White','#ffffff'],['Signal red','#e0402b'],['Cobalt','#2f45ff'],['Gold','#c9a24a']];
 const M={
  screen:{name:'Screen print',unit:9,setup:180,moq:25,days:7,best:'Bold logos in solid colours',look:'Crisp, opaque ink'},
@@ -955,7 +957,7 @@ const FUL={one:{n:'Delivery in Dubai',d:'Booked courier, acceptance confirmed on
 const CT={sme:{n:'SME / creator',pay:'A deposit by payment link confirms the order; the balance is paid when you accept the goods.',docs:'Quote PDF, payment link, VAT invoice'},corp:{n:'Corporate',pay:'Raise a PO; we acknowledge it and invoice on credit terms once you accept delivery.',docs:'Formal quote, PO match, VAT invoice, delivery note'},gov:{n:'Government',pay:'PO with compliant documents, invoiced on credit terms after acceptance.',docs:'Formal quote, PO match, VAT invoice, delivery note'}};
 const DP={visual:{n:'Use my artwork',d:'We prepare the print-ready file from your artwork; a founder checks it.',tier:''},adapt:{n:'Adapt my logo',d:'Our designer adapts your artwork (Adaptation tier).',tier:'Adaptation'},new:{n:'Design it for me',d:'New artwork from our designer (New design tier).',tier:'New'}};
 const DEPOSIT=.1;
-const art=o=>Object.assign({kind:'none',logo:'badge',text:'SOHO',font:'sans',ink:'#f1ede6',scale:1,rot:0,pos:null,img:null},o);
+const art=o=>Object.assign({kind:'none',logo:'ydh1',text:'SOHO',font:'sans',ink:'#f1ede6',scale:1,rot:0,pos:null,img:null},o);
 const blankAreas=()=>({front:art(),chest:art(),back:art(),side:art(),lsl:art(),rsl:art()});
 const DEF=()=>({product:'sohood',colour:'black',method:'screen',area:'front',brand:'YOUR BRAND',fulfil:'one',view:'front',path:'visual',areas:blankAreas(),sizes:{S:4,M:8,L:8,XL:4,XXL:1},one:25});
 let S=DEF();
@@ -991,7 +993,7 @@ const artCache=new Map();
 function drawArt(a,method,brand){const key=JSON.stringify([a.kind,a.logo,a.text,a.font,a.ink,a.kind==='upload'?(a.img||'').length:0,method,brand]);if(artCache.has(key))return artCache.get(key);
  const c=document.createElement('canvas'),x=c.getContext('2d');
  if(a.kind==='text'){const L=(a.text||' ').split('\n').slice(0,3).map(l=>l||' ');x.font=fnt(a.font,200);const mw=Math.max(...L.map(l=>x.measureText(l).width),1);const s=Math.min(240,980*200/mw),lh=s*1.06;c.width=1024;c.height=Math.ceil(L.length*lh+s*.3);x.font=fnt(a.font,s);x.fillStyle=a.ink;x.textAlign='center';x.textBaseline='middle';L.forEach((l,i)=>x.fillText(l,512,s*.15+lh*(i+.5)))}
- else if(a.kind==='logo'){c.width=c.height=1024;drawLogo(x,a.logo,a.ink,brand)}
+ else if(a.kind==='logo'){const im=getUp(libSrc(a.logo,lumH(a.ink||'#111111')>.5));if(!im.complete||!im.naturalWidth)return null;const r=im.naturalHeight/im.naturalWidth;c.width=1024;c.height=Math.max(64,Math.round(1024*Math.min(r,1.6)));const sc=Math.min(c.width/im.naturalWidth,c.height/im.naturalHeight),w=im.naturalWidth*sc,h=im.naturalHeight*sc;x.drawImage(im,(c.width-w)/2,(c.height-h)/2,w,h)}
  else if(a.kind==='upload'&&a.img){const im=getUp(a.img);if(!im.complete||!im.naturalWidth)return null;const r=im.naturalHeight/im.naturalWidth;c.width=1024;c.height=Math.max(64,Math.round(1024*Math.min(r,1.6)));const sc=Math.min(c.width/im.naturalWidth,c.height/im.naturalHeight),w=im.naturalWidth*sc,h=im.naturalHeight*sc;x.drawImage(im,(c.width-w)/2,(c.height-h)/2,w,h)}
  else return null;
  if(method==='emb'){x.globalCompositeOperation='source-atop';x.lineWidth=3;for(let i=-c.height;i<c.width;i+=7){x.strokeStyle='rgba(255,255,255,.22)';x.beginPath();x.moveTo(i,0);x.lineTo(i+c.height*.55,c.height);x.stroke();x.strokeStyle='rgba(0,0,0,.2)';x.beginPath();x.moveTo(i+3,0);x.lineTo(i+3+c.height*.55,c.height);x.stroke()}x.globalCompositeOperation='source-over'}
@@ -1070,10 +1072,9 @@ function ui(){const p=P[S.product],a=S.areas[S.area]||art();
  $('#aChips').innerHTML=Object.keys(p.a).map(k=>{const x=S.areas[k],has=x&&x.kind!=='none'&&!(x.kind==='upload'&&!x.img);return`<button class="chip" data-a="${k}" aria-pressed="${k===S.area}">${has?'<span class="dot"></span>':''}${AREA_N[k]}</button>`}).join('');
  $('#aName').textContent=AREA_N[S.area];
  $$('#kSeg button').forEach(b=>pressed(b,b.dataset.k===a.kind));
- $('#kText').hidden=a.kind!=='text';$('#kLogo').hidden=a.kind!=='logo';$('#kUp').hidden=a.kind!=='upload';$('#kInk').hidden=!(a.kind==='text'||a.kind==='logo');$('#kAdj').hidden=a.kind==='none';
+ $('#kText').hidden=a.kind!=='text';$('#kLogo').hidden=a.kind!=='logo';$('#kUp').hidden=a.kind!=='upload';$('#kInk').hidden=a.kind!=='text';$('#kAdj').hidden=a.kind==='none';
  if(document.activeElement!==$('#tTxt'))$('#tTxt').value=a.text;$('#tFont').value=a.font;$('#lBrand').textContent=S.brand;
- if(a.kind==='logo'){$('#lGrid').innerHTML=['badge','stack','star','script'].map(k=>`<button data-l="${k}" aria-pressed="${a.logo===k}" aria-label="${k} logo"><canvas width="160" height="160"></canvas></button>`).join('');
- $$('#lGrid button').forEach(b=>{const c=b.querySelector('canvas').getContext('2d');c.scale(160/1024,160/1024);drawLogo(c,b.dataset.l,getComputedStyle(document.body).color,S.brand)})}
+ if(a.kind==='logo'){const dk=lumH(COL[S.colour]||'#fff')<.45;$('#lGrid').innerHTML=Object.entries(LIB).map(([k,n])=>`<button data-l="${k}" aria-pressed="${a.logo===k}" aria-label="${esc(n)}" title="${esc(n)}" class="${dk?'dk':''}"><img src="${libSrc(k,dk)}" alt="" loading="lazy"></button>`).join('')}
  renderSw($('#iSw'),INKS,(INKS.find(i=>i[1]===a.ink)||[''])[0],n=>{a.ink=INKS.find(i=>i[0]===n)[1];commit();full()});
  $('#sz').value=Math.round(a.scale*100);$('#szV').textContent=Math.round(a.scale*100)+'%';$('#rt').value=Math.round(a.rot*57.3);$('#rtV').textContent=Math.round(a.rot*57.3)+'°';
  $('#mName').textContent=M[S.method].name;
@@ -1118,7 +1119,7 @@ const pickOpen=o=>{$('#pGrid').hidden=!o;$('#pickT').setAttribute('aria-expanded
 $('#pickT').onclick=()=>pickOpen($('#pGrid').hidden);
 $('#pGrid').onclick=e=>{const b=e.target.closest('[data-p]');if(b){setProduct(b.dataset.p);pickOpen(false)}};
 $('#aChips').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;S.area=b.dataset.a;const v=P[S.product].a[S.area][0];if(S.view!=='3d'&&v!==S.view)setView(v);ui()};
-$('#kSeg').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;S.areas[S.area].kind=b.dataset.k;if(b.dataset.k==='text'&&(!S.areas[S.area].text||S.areas[S.area].text==='SOHO'))S.areas[S.area].text=S.brand;if(b.dataset.k==='upload'&&!S.areas[S.area].img)setTimeout(()=>$('#file').click(),0);const v=P[S.product].a[S.area][0];if(S.view!=='3d'&&v!==S.view)setView(v);commit();full()};
+$('#kSeg').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;S.areas[S.area].kind=b.dataset.k;if(b.dataset.k==='logo'){const A=S.areas[S.area];if(!LIB[A.logo]||A.logo==='ydh1')A.logo=S.area==='lsl'||S.area==='rsl'?'star':S.area==='chest'||S.area==='side'?'mark':'ydh1';A.ink=lumH(COL[S.colour]||'#fff')<.45?'#f1ede6':'#111111'}if(b.dataset.k==='text'&&(!S.areas[S.area].text||S.areas[S.area].text==='SOHO'))S.areas[S.area].text=S.brand;if(b.dataset.k==='upload'&&!S.areas[S.area].img)setTimeout(()=>$('#file').click(),0);const v=P[S.product].a[S.area][0];if(S.view!=='3d'&&v!==S.view)setView(v);commit();full()};
 let tT;$('#tTxt').oninput=e=>{S.areas[S.area].text=e.target.value.slice(0,60);clearTimeout(tT);tT=setTimeout(()=>{refresh();ui()},120)};$('#tTxt').onchange=commit;
 $('#tFont').onchange=e=>{S.areas[S.area].font=e.target.value;commit();full()};
 $('#lGrid').onclick=e=>{const b=e.target.closest('[data-l]');if(b){S.areas[S.area].logo=b.dataset.l;commit();full()}};
@@ -1497,7 +1498,7 @@ function applyCmd(t){const s=t.toLowerCase(),did=[],no=[];
  const m=findMethod(t);if(m){if(p.m.includes(m)){S.method=m;did.push(M[m].name.toLowerCase())}else no.push(`${M[m].name} isn’t offered on ${p.name}`)}
  const qt=t.match(/["“‘']([^"”’']{1,40})["”’']/)||t.match(/\b(?:text|say|saying|reads?|write|wording|words)\s*:?\s+(.{1,40})$/i);
  if(qt){A.kind='text';A.text=qt[1].trim();did.push(`“${A.text}” on the ${AREA_N[S.area].toLowerCase()}`)}
- else if(/\b(badge|stack|star|script)\b/.test(s)){A.kind='logo';A.logo=s.match(/\b(badge|stack|star|script)\b/)[1];did.push(`${A.logo} logo on the ${AREA_N[S.area].toLowerCase()}`)}
+ else if(/\b(your design here|all day|soho street|the clique|the hood|wordmark|star)\b.*\b(print|design|graphic)\b|\b(print|design|graphic)\b.*\b(your design here|wordmark|star)\b/.test(s)){A.kind='logo';const mm=s.match(/your design here|all day|soho street|the clique|the hood|wordmark|star/)[0];A.logo={'your design here':'ydh1','all day':'allday','soho street':'street','the clique':'clique','the hood':'hood','wordmark':'mark','star':'star'}[mm];A.ink=lumH(COL[S.colour]||'#fff')<.45?'#f1ede6':'#111111';did.push(`the ${LIB[A.logo]} print on the ${AREA_N[S.area].toLowerCase()}`)}
  else if(/\b(remove|delete|clear|no)\b.*\b(print|text|logo|artwork|design)\b|\bplain\b|\bblank\b/.test(s)){A.kind='none';did.push(`${AREA_N[S.area].toLowerCase()} cleared`)}
  else if(/\blogo\b/.test(s)&&/\b(add|put|place|use)\b/.test(s)&&A.kind==='none'){A.kind='logo';did.push(`logo on the ${AREA_N[S.area].toLowerCase()}`)}
  if(ink){A.ink=INKW[ink];did.push(ink+(S.method==='emb'?' thread':' ink'))}
@@ -1535,7 +1536,7 @@ const WHY={emb:'Embroidery: raised, premium and durable, the natural choice for 
 function split(q){const w=[.1,.3,.3,.2,.1],o={};SIZES.forEach((z,i)=>o[z]=Math.floor(q*w[i]));let r=q-Object.values(o).reduce((a,b)=>a+b,0);for(const z of['M','L','XL','S','XXL']){if(r<=0)break;o[z]++;r--}return o}
 function buildItems(){let its=C.items.map(i=>({...i}));const tq=C.qty;if(its.some(i=>!i.q)){const known=its.reduce((a,i)=>a+(i.q||0),0),blanks=its.filter(i=>!i.q);const rest=Math.max(blanks.length*10,(tq||blanks.length*25)-known);blanks.forEach((i,n)=>i.q=Math.round(rest/blanks.length)+(n===0?rest%blanks.length:0))}
  return its.map(i=>{const p=P[i.k],colour=p.cols.includes(C.colour)?C.colour:(p.cols.includes('black')?'black':p.cols[0]);const method=C.blank?p.m[0]:recMethod(i.k,i.q);const dk=lumH(COL[colour])<.45;const area=Object.keys(p.a)[0];
-  const areas=blankAreas();if(!C.blank)areas[area]=art({kind:'logo',logo:area==='chest'||area==='side'?'star':'badge',ink:dk?'#f1ede6':'#111111'});
+  const areas=blankAreas();if(!C.blank)areas[area]=art({kind:'logo',logo:area==='chest'||area==='side'?'mark':'ydh1',ink:dk?'#f1ede6':'#111111'});
   const st={...DEF(),product:i.k,colour,method,ctype:C.ctype||'sme',path:C.path||'visual',sample:!!C.sample,fulfil:C.delivery==='pick'?'pick':'one',brand:(C.company||'Your brand').toUpperCase().slice(0,22),areas,area,view:'front'};if(p.one)st.one=i.q;else st.sizes=split(i.q);return{...i,colour,method,st,r:price(st)}})}
 async function plan(quick){const its=buildItems();C.plan=its;const goods=its.reduce((a,i)=>a+i.r.goods,0),q=its.reduce((a,i)=>a+i.q,0),del=C.delivery==='pick'||C.delivery==='outside'?0:(goods>=2500?0:45),sub=goods+del,vat=sub*.05,total=sub+vat;
  const dp=DP[C.path||'visual'],merged=C.mergedNote||'';
@@ -1582,7 +1583,7 @@ function execActions(list){let changed=false;for(const x of list||[]){const p=()
  if(x.type==='set_colour'&&p().cols.includes(x.colour)){S.colour=x.colour;changed=true}
  if(x.type==='set_method'&&p().m.includes(x.method)){S.method=x.method;changed=true}
  if(x.type==='set_text'&&x.text){S.area=ar;Object.assign(S.areas[ar],{kind:'text',text:String(x.text).slice(0,40)});changed=true}
- if(x.type==='set_logo'){S.area=ar;Object.assign(S.areas[ar],{kind:'logo',logo:['badge','stack','star','script'].includes(x.style)?x.style:'badge'});changed=true}
+ if(x.type==='set_logo'){S.area=ar;Object.assign(S.areas[ar],{kind:'logo',logo:LIB[x.style]?x.style:'ydh1',ink:lumH(COL[S.colour]||'#fff')<.45?'#f1ede6':'#111111'});changed=true}
  if(x.type==='clear_area'){S.areas[ar].kind='none';changed=true}
  if(x.type==='set_ink'&&INKW[x.ink]){S.areas[ar].ink=INKW[x.ink];changed=true}
  if(x.type==='set_qty'&&+x.qty>0){const n=Math.min(5000,+x.qty);if(p().one)S.one=n;else S.sizes=split(n);changed=true}
@@ -1734,7 +1735,7 @@ window.SMX={N};commit();ui();renderSaved();route();
  for(const[k,[c]]of Object.entries(feat)){const st={...DEF(),product:k,colour:c,brand:S.brand,areas:blankAreas()};
   if(await render(st,'front',tc))thumbs[k]=tc.toDataURL('image/webp',.88);await new Promise(r=>setTimeout(r,0))}
  cards();ui();
- const cta={...DEF(),brand:S.brand};if(await render(cta,'back',tc))$('#ctaImg').src=tc.toDataURL('image/webp',.88);
+ const cta={...DEF(),brand:S.brand,areas:{...blankAreas(),back:art({kind:'logo',logo:'hood',ink:'#f1ede6',scale:1.05})}};await new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=libSrc('hood',true)});if(await render(cta,'back',tc))$('#ctaImg').src=tc.toDataURL('image/webp',.88);
  $$('.pc').forEach(el=>io.observe(el));
 })();
 }
@@ -2084,6 +2085,10 @@ body.o-whole .cust-only{display:none}
 .cta .legal{max-width:none;margin:16px 0 0;text-align:left}
 @media(max-width:600px){.nav .login{display:none}}
 
+#lGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#lGrid button{aspect-ratio:1;padding:8px;display:grid;place-items:center;background:var(--marble)}
+#lGrid button.dk{background:#2a2628}
+#lGrid img{max-width:100%;max-height:100%;object-fit:contain}
 </style>
 </body>
 </html>
