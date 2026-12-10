@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portal · Soho Merch</title>
+<style>
+@font-face{font-family:'Libre Caslon Condensed';src:url(fonts/libre-caslon-condensed-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Libre Caslon Condensed';src:url(fonts/libre-caslon-condensed-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Schibsted Grotesk';src:url(fonts/schibsted-grotesk-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Schibsted Grotesk';src:url(fonts/schibsted-grotesk-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Schibsted Grotesk';src:url(fonts/schibsted-grotesk-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Schibsted Grotesk';src:url(fonts/schibsted-grotesk-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+/* Soho Merch portal mockup: visual only, no sign-in. Brand Guidelines 2026 palette and type. */
+:root{color-scheme:light;--asphalt:#141114;--rubber:#47403e;--sandstone:#c9bdab;--marble:#f1ede6;--bone:#e9e3d9;--card:#f8f5f0;--concrete:#87888a;--steel:#55575c;--brick:#a85840;--sky:#a5b9c6;--canopy:#333e2c;--taxi:#d89833;--line:rgba(20,17,20,.13);--serif:'Eighties Comeback','Libre Caslon Condensed',Georgia,serif;--sans:'Lyyra Standard','Schibsted Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--marble);color:var(--asphalt);font:15px/1.5 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.05;margin:0}
+a{color:inherit}img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+.lab{font:600 10px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.muted{color:var(--steel)}
+.banner{background:var(--asphalt);color:var(--marble);text-align:center;font-size:12.5px;padding:8px 16px}
+.banner b{color:var(--taxi);font-weight:600}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:calc(100vh - 34px)}
+.side{background:var(--bone);border-right:1px solid var(--line);padding:20px 16px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:calc(100vh - 34px);overflow:auto}
+.side .wm{height:18px;width:auto;display:block}
+.role{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.role button{border:0;background:var(--card);padding:9px 6px;font-size:13px;font-weight:500}
+.role button[aria-pressed=true]{background:var(--asphalt);color:var(--marble)}
+.who{display:flex;gap:10px;align-items:center}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--sans);color:var(--marble);flex:none}
+.who b{display:block;font-weight:600;font-size:14px}.who small{color:var(--steel);font-size:12px}
+.side nav{display:grid;gap:2px}
+.side nav a{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:3px;text-decoration:none;font-size:14px}
+.side nav a:hover{background:rgba(20,17,20,.05)}
+.side nav a.on{background:var(--asphalt);color:var(--marble)}
+.side nav i{font-style:normal;font-size:11px;font-weight:600;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;background:var(--taxi);color:var(--asphalt);padding:0 6px}
+.side .back{margin-top:auto;font-size:13px;text-decoration:none;color:var(--steel)}
+main{padding:26px clamp(16px,3vw,40px) 80px;display:grid;gap:22px;align-content:start}
+.view[hidden]{display:none}
+.view{display:grid;gap:22px}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.hd h1{font-size:clamp(32px,4vw,52px)}
+.hd .acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--asphalt);border-radius:2px;background:var(--asphalt);color:var(--marble);font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.btn.g{background:transparent;color:var(--asphalt)}
+.btn.s{min-height:32px;padding:0 11px;font-size:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:14px 16px;display:grid;gap:6px}
+.kpi b{font:500 30px/1 var(--serif)}
+.kpi.hot{border-color:var(--taxi);background:#f6ead3}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:18px;display:grid;gap:14px}
+.card h2{font-size:26px}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:2px;font:600 10px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--bone);white-space:nowrap}
+.chip.ok{background:#dfe3d6;color:var(--canopy)}.chip.wait{background:#f6ead3;color:#7a5410}.chip.now{background:var(--asphalt);color:var(--marble)}.chip.info{background:#dde6ec;color:#2f4652}.chip.red{background:#f1dcd4;color:#7b3a26}
+.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0}
+.track li{position:relative;padding:28px 6px 0;font-size:12.5px;text-align:center}
+.track li::before{content:"";position:absolute;top:8px;left:0;right:0;height:2px;background:var(--line)}
+.track li::after{content:"";position:absolute;top:2px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--card);border:2px solid var(--concrete)}
+.track li.d::before{background:var(--asphalt)}.track li.d::after{background:var(--asphalt);border-color:var(--asphalt)}
+.track li.n::before{background:linear-gradient(90deg,var(--asphalt) 50%,var(--line) 50%)}.track li.n::after{border-color:var(--taxi);background:var(--taxi);box-shadow:0 0 0 5px rgba(216,152,51,.25)}
+.track b{display:block;font-weight:600;font-size:12.5px}.track small{color:var(--steel);font-size:11.5px}
+.note{padding:10px 12px;border-left:3px solid var(--taxi);background:#f6ead3;font-size:13.5px}
+.note.info{border-color:var(--sky);background:#e7eef2}
+.items{display:grid;gap:8px}
+.it{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center}
+.it img{width:54px;height:54px;object-fit:cover;background:var(--bone)}
+.it b{font-weight:600}.it small{display:block;color:var(--steel);font-size:12.5px}
+.proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}
+.proof .pv{position:relative;background:var(--bone)}
+.proof .pv .ver{position:absolute;left:10px;top:10px}
+.vers{display:flex;gap:6px;margin-top:8px}
+.vers img{width:52px;height:52px;object-fit:cover;border:1px solid var(--line);opacity:.6}.vers img.on{opacity:1;border-color:var(--asphalt)}
+.thread{display:grid;gap:10px;align-content:start}
+.msg{display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px}
+.msg .av{width:30px;height:30px;font-size:11px}
+.msg p{margin:2px 0 0;font-size:13.5px}
+.msg small{color:var(--steel);font-size:11.5px}
+.loop{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--steel)}
+.cbox{display:grid;grid-template-columns:1fr auto;border:1px solid var(--line)}
+.cbox input{border:0;padding:0 12px;height:42px;background:#fff;font:inherit}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font:600 10px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--steel);padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}
+td{padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+td small{display:block;color:var(--steel);font-size:12px}
+.scroll{overflow-x:auto}
+.ch3{display:flex;gap:4px}
+.ch3 span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:700 9.5px/1 var(--sans);background:var(--bone);color:var(--steel)}
+.ch3 span.y{background:var(--canopy);color:var(--marble)}
+.ch3 span.s{border:1.5px dashed var(--concrete);background:transparent}
+.board{display:grid;grid-template-columns:repeat(7,minmax(170px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--bone);border-radius:3px;padding:10px;display:grid;gap:8px;align-content:start;min-height:220px}
+.col h3{font:600 10.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between}
+.tk{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:10px;display:grid;gap:4px;font-size:12.5px}
+.tk b{font-weight:600;font-size:13px}.tk small{color:var(--steel)}
+.tk.late{border-left:3px solid var(--brick)}
+.q{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q b{font-weight:600}.q p{margin:2px 0 0;font-size:13px;color:var(--steel)}
+.q .a{display:flex;gap:6px}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.feed li{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:start}
+.feed time{color:var(--steel);font-size:12px}
+.feed .to{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.feed .to span{font-size:10.5px;padding:2px 6px;background:var(--bone);border-radius:2px}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.flow div{background:var(--card);border:1px solid var(--line);padding:12px;display:grid;gap:6px;font-size:12.5px;position:relative}
+.flow div b{font-weight:600;font-size:13px}
+.flow div.now{border-color:var(--asphalt);box-shadow:inset 0 3px 0 var(--taxi)}
+.saved{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sv{display:grid;gap:8px}.sv img{aspect-ratio:1;object-fit:cover;background:var(--bone)}
+.sv b{font-weight:600;font-size:14px}.sv small{color:var(--steel);font-size:12px;display:block}
+.sv .r{display:flex;gap:6px}
+.stock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stock div{padding:10px;border:1px solid var(--line);background:var(--card)}
+.stock b{display:block;font:500 22px/1.1 var(--serif)}
+.stock .low{border-color:var(--brick)}
+@media(max-width:1100px){.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px;border-right:0;border-bottom:1px solid var(--line)}.side nav{display:flex;overflow-x:auto;width:100%;gap:4px}.side nav a{white-space:nowrap;flex:none;gap:6px}.side .who,.side .back{display:none}.role{margin-left:auto}
+ .track{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}.proof{grid-template-columns:1fr}.saved{grid-template-columns:repeat(2,minmax(0,1fr))}.stock{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.q{grid-template-columns:1fr}.feed li{grid-template-columns:50px minmax(0,1fr)}.feed li .ch3{grid-column:2}}
+</style>
+</head>
+<body>
+<div class="banner">Portal preview: a visual mockup with sample data. <b>Sign-in, payments and messages aren’t live yet.</b></div>
+<div class="app">
+<aside class="side">
+  <a href="index.html" aria-label="sohomerch. home"><svg class="wm" viewBox="0 0 363.6 40.0" aria-hidden="true"><use href="#wm"/></svg></a>
+  <div class="role" role="group" aria-label="Portal"><button data-role="client" aria-pressed="true">Client</button><button data-role="team" aria-pressed="false">Team</button></div>
+  <div class="who" id="whoC"><span class="av" style="background:var(--brick)">SA</span><div><b>Sara Ahmed</b><small>Atlas Studio · client</small></div></div>
+  <div class="who" id="whoT" hidden><span class="av" style="background:var(--canopy)">MI</span><div><b>Michael</b><small>Founder · Soho Merch</small></div></div>
+  <nav id="navC" aria-label="Client portal">
+    <a href="#c-home" class="on">Overview</a><a href="#c-orders">Orders <i>2</i></a><a href="#c-proofs">Proofs &amp; comments <i>1</i></a><a href="#c-quotes">Quotes</a><a href="#c-designs">Saved designs</a><a href="#c-samples">Samples</a><a href="#c-docs">Invoices</a><a href="#c-notes">Notifications</a>
+  </nav>
+  <nav id="navT" aria-label="Team portal" hidden>
+    <a href="#t-home" class="on">Today</a><a href="#t-queue">Approval queue <i>4</i></a><a href="#t-board">Pipeline</a><a href="#t-samples">Samples <i>2</i></a><a href="#t-printer">Printer jobs</a><a href="#t-warehouse">Warehouse</a><a href="#t-pack">Packing &amp; dispatch</a><a href="#t-stock">Inventory</a><a href="#t-auto">Automation log</a>
+  </nav>
+  <a class="back" href="index.html">← Back to the website</a>
+</aside>
+<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wm" viewBox="0 0 363.6 40.0"><path fill="currentColor" d="M 1.82,34.31 L 1.82,31.04 L 6.64,32.45 C 9.96,33.40 13.92,34.01 18.09,34.01 C 23.72,34.01 27.08,32.95 27.08,30.54 C 27.08,28.83 25.48,27.88 20.46,27.18 L 11.26,25.87 C 4.99,24.97 2.48,23.01 2.48,19.85 C 2.48,15.98 6.34,13.87 13.53,13.87 C 17.59,13.87 21.46,14.42 27.73,16.18 L 27.73,19.44 L 23.72,18.29 C 20.41,17.33 16.94,16.83 13.53,16.83 C 8.25,16.83 5.59,17.88 5.59,19.85 C 5.59,21.45 7.40,22.45 12.22,23.16 L 21.41,24.46 C 27.58,25.32 30.19,27.02 30.19,30.49 C 30.19,34.96 25.68,36.97 18.09,36.97 C 12.52,36.97 7.45,36.06 1.82,34.31 M 63.89,25.42 C 63.89,19.74 59.37,16.83 50.88,16.83 C 42.39,16.83 37.87,19.74 37.87,25.42 C 37.87,31.04 42.39,34.01 50.88,34.01 C 59.37,34.01 63.89,31.04 63.89,25.42 M 34.71,25.42 C 34.71,18.14 40.39,13.87 50.88,13.87 C 61.38,13.87 67.05,18.14 67.05,25.42 C 67.05,32.70 61.38,36.97 50.88,36.97 C 40.39,36.97 34.71,32.70 34.71,25.42 M 73.42,36.47 L 73.42,2.32 L 76.54,2.32 L 76.54,21.40 C 87.24,15.93 91.71,13.87 95.67,13.87 C 100.34,13.87 102.75,16.38 102.75,22.45 L 102.75,36.47 L 99.64,36.47 L 99.64,22.45 C 99.64,18.79 98.18,16.93 95.32,16.93 C 92.51,16.93 88.24,18.74 84.22,20.75 L 76.54,24.56 L 76.54,36.47 Z M 73.42,36.47 M 138.05,25.42 C 138.05,19.74 133.53,16.83 125.05,16.83 C 116.56,16.83 112.04,19.74 112.04,25.42 C 112.04,31.04 116.56,34.01 125.05,34.01 C 133.53,34.01 138.05,31.04 138.05,25.42 M 108.87,25.42 C 108.87,18.14 114.55,13.87 125.05,13.87 C 135.54,13.87 141.21,18.14 141.21,25.42 C 141.21,32.70 135.54,36.97 125.05,36.97 C 114.55,36.97 108.87,32.70 108.87,25.42 M 146.35,36.48 L 146.35,14.29 L 153.67,14.29 C 153.67,16.51 153.67,17.49 153.52,19.33 C 161.96,15.06 166.12,13.80 169.42,13.80 C 173.39,13.80 175.96,15.84 177.03,19.47 C 185.56,15.01 189.73,13.80 193.07,13.80 C 197.87,13.80 201.51,16.61 201.51,23.01 L 201.51,36.48 L 193.94,36.48 L 193.94,23.40 C 193.94,20.93 192.59,19.76 190.07,19.76 C 187.98,19.76 185.95,20.54 183.28,21.94 L 177.71,24.66 L 177.71,36.48 L 170.10,36.48 L 170.10,23.30 C 170.10,20.88 168.84,19.76 166.22,19.76 C 164.14,19.76 162.10,20.54 159.48,21.94 L 153.91,24.66 L 153.91,36.48 Z M 146.35,36.48 M 233.49,22.38 C 232.86,20.39 229.61,18.99 223.55,18.99 C 218.41,18.99 214.97,20.39 213.57,22.38 Z M 240.66,26.6 L 212.99,26.6 C 213.71,29.70 217.5,31.30 224.28,31.30 C 227.77,31.30 230.73,30.81 235.04,29.85 L 240.13,28.63 L 240.13,34.69 C 234.85,36.00 229.46,36.97 223.94,36.97 C 213.57,36.97 205.67,33.52 205.67,25.38 C 205.67,17.53 213.47,13.80 223.65,13.80 C 233.97,13.80 240.76,17.87 240.76,24.27 C 240.76,25.1 240.71,25.77 240.66,26.6 M 245.70,36.48 L 245.70,14.29 L 253.02,14.29 C 253.02,16.76 252.97,18.45 252.87,20.88 C 259.90,15.64 262.91,13.80 267.12,13.80 C 268.91,13.80 270.51,14.19 271.68,14.58 L 271.68,21.94 L 269.93,21.26 C 268.77,20.83 267.41,20.54 265.71,20.54 C 263.53,20.54 261.26,20.97 258.06,23.20 L 253.26,26.55 L 253.26,36.48 Z M 245.70,36.48 M 274.19,25.38 C 274.19,17.58 280.45,13.80 290.19,13.80 C 295.33,13.80 300.03,14.72 305.31,16.13 L 305.31,22.72 L 300.56,21.51 C 297.51,20.73 294.11,19.95 290.33,19.95 C 284.62,19.95 281.76,21.80 281.76,25.38 C 281.76,28.87 284.57,30.81 290.33,30.81 C 294.16,30.81 297.22,30.28 300.03,29.55 L 305.31,28.20 L 305.31,34.84 C 300.03,36.14 295.62,36.97 290.53,36.97 C 280.35,36.97 274.19,33.19 274.19,25.38 M 310.54,36.48 L 310.54,2.32 L 318.10,2.32 L 318.10,19.47 C 326.68,15.79 331.53,13.80 336.23,13.80 C 342.58,13.80 345.29,17.29 345.29,23.74 L 345.29,36.48 L 337.73,36.48 L 337.73,24.12 C 337.73,21.07 336.47,19.76 333.61,19.76 C 330.85,19.76 327.46,21.02 324.02,22.47 L 318.10,25.04 L 318.10,36.48 Z M 310.54,36.48 M 355.51,25.86 C 354.75,28.73 352.51,30.97 349.64,31.73 C 352.51,32.50 354.75,34.74 355.51,37.61 C 356.28,34.74 358.52,32.50 361.39,31.73 C 358.52,30.97 356.28,28.73 355.51,25.86"/></symbol></svg>
+
+<!-- ======================= CLIENT ======================= -->
+<section class="view" id="vClient">
+  <div class="hd" id="c-home"><div><span class="lab muted">Client portal · Atlas Studio</span><h1>Welcome back, Sara.</h1></div><div class="acts"><a class="btn g" href="index.html#studio">New design</a><a class="btn" href="index.html#studio">Get a quote</a></div></div>
+  <div class="kpis">
+    <div class="kpi"><span class="lab muted">Active orders</span><b>2</b><small class="muted">One at the printer, one in proof</small></div>
+    <div class="kpi hot"><span class="lab muted">Waiting for you</span><b>1 proof</b><small class="muted">Mockup v3, Hoodie refresh</small></div>
+    <div class="kpi"><span class="lab muted">Deposit due</span><b>AED 425</b><small class="muted">10% on quote Q-2051</small></div>
+    <div class="kpi"><span class="lab muted">Next delivery</span><b>21–24 Dec</b><small class="muted">7–10 working days from printing</small></div>
+  </div>
+
+  <div class="card" id="c-orders">
+    <div class="ch"><div><span class="lab muted">Order SM-1042 · Team hoodies</span><h2>At the printer</h2></div><span class="chip now">Printing · day 3 of 10</span></div>
+    <ol class="track">
+      <li class="d"><b>Quote approved</b><small>2 Dec</small></li>
+      <li class="d"><b>10% deposit paid</b><small>3 Dec · AED 1,207</small></li>
+      <li class="d"><b>Mockup signed off</b><small>4 Dec · v2</small></li>
+      <li class="d"><b>Blanks picked</b><small>5 Dec · warehouse</small></li>
+      <li class="n"><b>Printing</b><small>Started 8 Dec</small></li>
+      <li><b>QC &amp; pack</b><small>Due 17 Dec</small></li>
+      <li><b>Delivered</b><small>21–24 Dec</small></li>
+    </ol>
+    <div class="items">
+      <div class="it"><img src="img/portal/hood-atlas.webp" alt=""><div><b>60 × The Hood</b><small>Black · screen print, front + left sleeve</small></div><b>AED 7,260</b></div>
+      <div class="it"><img src="img/portal/cap-atlas.webp" alt=""><div><b>40 × Soho Snapback</b><small>Black · embroidery, front</small></div><b>AED 2,360</b></div>
+    </div>
+    <div class="note info">Printing is under way. We’ll update you on day 3 and day 5, and you’ll receive your order between 21 and 24 Dec. Balance of AED 10,860 is due when you accept the goods.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card" id="c-proofs">
+      <div class="ch"><div><span class="lab muted">Order SM-1051 · Hoodie refresh</span><h2>Proof v3 is ready</h2></div><span class="chip wait">Your approval</span></div>
+      <div class="proof">
+        <div><div class="pv"><img src="img/portal/hood-atlas-v2.webp" alt="Mockup v3"><span class="chip now ver">v3</span></div>
+          <div class="vers"><img src="img/portal/hood-atlas.webp" alt="v1"><img src="img/portal/hood-atlas.webp" alt="v2"><img class="on" src="img/portal/hood-atlas-v2.webp" alt="v3"></div></div>
+        <div class="thread">
+          <div class="msg"><span class="av" style="background:var(--brick)">SA</span><div><b>Sara</b> <small>· you · Mon 10:14</small><p>Can we drop the sleeve star and make ATLAS STUDIO a bit larger?</p></div></div>
+          <div class="msg"><span class="av" style="background:var(--sky);color:var(--asphalt)">LN</span><div><b>Lina</b> <small>· designer · Mon 12:02</small><p>Done in v3: star removed, front lettering up 25%. Same placement.</p></div></div>
+          <div class="loop"><span class="chip">Founders in the loop</span> Justin and Michael see every comment</div>
+          <div class="cbox"><input aria-label="Comment on this proof" placeholder="Comment goes straight to the designer"><button class="btn s" style="border-radius:0">Send</button></div>
+          <div style="display:flex;gap:8px"><button class="btn">Approve v3</button><button class="btn g">Request changes</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="c-quotes">
+      <div class="ch"><h2>Quotes</h2><a class="btn s g" href="index.html#studio">New quote</a></div>
+      <table><thead><tr><th>Quote</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>
+        <tr><td><b>Q-2051</b><small>24 × Soho Club, embroidery</small></td><td>AED 4,250</td><td><span class="chip wait">Deposit due</span></td><td><button class="btn s">Pay 10%</button></td></tr>
+        <tr><td><b>Q-2047</b><small>60 × The Hood, 40 × Snapback</small></td><td>AED 12,067</td><td><span class="chip ok">Accepted</span></td><td></td></tr>
+        <tr><td><b>Q-2032</b><small>100 × Soho All Day</small></td><td>AED 6,930</td><td><span class="chip">Expired</span></td><td><button class="btn s g">Re-quote</button></td></tr>
+      </tbody></table>
+      <p class="muted" style="font-size:12.5px;margin:0">We accept an order once its 10% deposit is paid. The balance is due on delivery.</p>
+    </div>
+  </div>
+
+  <div class="card" id="c-designs">
+    <div class="ch"><h2>Saved designs</h2><span class="muted" style="font-size:13px">Reorder copies the signed-off file and spec exactly</span></div>
+    <div class="saved">
+      <div class="sv"><img src="img/portal/hood-atlas-v2.webp" alt=""><div><b>Team hoodies</b><small>The Hood · black · signed off 4 Dec</small></div><div class="r"><button class="btn s">Reorder</button><a class="btn s g" href="index.html#studio">Edit</a></div></div>
+      <div class="sv"><img src="img/portal/cap-atlas.webp" alt=""><div><b>Studio caps</b><small>Soho Snapback · black · signed off 4 Dec</small></div><div class="r"><button class="btn s">Reorder</button><a class="btn s g" href="index.html#studio">Edit</a></div></div>
+      <div class="sv"><img src="img/portal/crew-pulse.webp" alt=""><div><b>Offsite crews</b><small>The Clique · heather grey · draft</small></div><div class="r"><a class="btn s g" href="index.html#studio">Edit</a></div></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card" id="c-samples">
+      <div class="ch"><h2>Samples</h2><span class="chip info">After 10% deposit</span></div>
+      <table><thead><tr><th>Sample</th><th>Status</th><th>Expected</th></tr></thead><tbody>
+        <tr><td><b>The Hood, black, M</b><small>Quality check of the blank · SM-1042</small></td><td><span class="chip ok">Delivered</span></td><td>6 Dec</td></tr>
+        <tr><td><b>Soho Club, navy, L</b><small>Quality check of the blank · Q-2051</small></td><td><span class="chip wait">Awaiting deposit</span></td><td>3 days after deposit</td></tr>
+      </tbody></table>
+      <p class="muted" style="font-size:12.5px;margin:0">We aren’t printing physical samples for now; quality-check samples of the blank go out once the deposit is paid.</p>
+    </div>
+    <div class="card" id="c-docs">
+      <h2>Invoices &amp; documents</h2>
+      <table><tbody>
+        <tr><td><b>Deposit receipt · SM-1042</b><small>3 Dec · AED 1,207</small></td><td style="text-align:right"><button class="btn s g">PDF</button></td></tr>
+        <tr><td><b>Signed mockup v2 · SM-1042</b><small>4 Dec · timestamped</small></td><td style="text-align:right"><button class="btn s g">PDF</button></td></tr>
+        <tr><td><b>Quote Q-2051</b><small>8 Dec</small></td><td style="text-align:right"><button class="btn s g">PDF</button></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="card" id="c-notes">
+    <div class="ch"><h2>Notifications</h2><span class="muted" style="font-size:13px">Portal · WhatsApp · email</span></div>
+    <ul class="feed">
+      <li><time>Today 09:00</time><div>Printing update, day 3: on schedule. Delivery 21–24 Dec.</div><div class="ch3"><span class="y" title="Portal">P</span><span class="y" title="WhatsApp">W</span><span class="y" title="Email">E</span></div></li>
+      <li><time>Mon 12:02</time><div>Lina uploaded proof v3 for Hoodie refresh.</div><div class="ch3"><span class="y">P</span><span class="y">W</span><span>E</span></div></li>
+      <li><time>8 Dec</time><div>Your blanks reached the printer. Printing takes 7–10 working days.</div><div class="ch3"><span class="y">P</span><span class="y">W</span><span class="y">E</span></div></li>
+      <li><time>3 Dec</time><div>Deposit received. Order SM-1042 is accepted and your blanks are reserved.</div><div class="ch3"><span class="y">P</span><span>W</span><span class="y">E</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================= TEAM ======================= -->
+<section class="view" id="vTeam" hidden>
+  <div class="hd" id="t-home"><div><span class="lab muted">Team portal · Thursday 10 Dec</span><h1>Good morning, Michael.</h1></div><div class="acts"><a class="btn g" href="charts.html">Service blueprint</a></div></div>
+  <div class="kpis">
+    <div class="kpi hot"><span class="lab muted">Approvals waiting</span><b>4</b><small class="muted">2 quotes, 1 mockup, 1 job sheet</small></div>
+    <div class="kpi hot"><span class="lab muted">Samples to send</span><b>2</b><small class="muted">1 due tomorrow</small></div>
+    <div class="kpi"><span class="lab muted">At the printer</span><b>3 jobs</b><small class="muted">1 due in 2 days</small></div>
+    <div class="kpi"><span class="lab muted">To pack today</span><b>2</b><small class="muted">1 delivery, 1 pickup</small></div>
+  </div>
+
+  <div class="card"><div class="ch"><h2>How an order moves</h2><span class="muted" style="font-size:13px">Every handover notifies the next person and keeps the founders in the loop</span></div>
+    <div class="flow">
+      <div><span class="lab muted">1 · Client</span><b>Pays 10% deposit</b><small class="muted">Order accepted, blanks reserved</small></div>
+      <div><span class="lab muted">2 · Designer</span><b>Proof and comments</b><small class="muted">Client comments go straight to the designer</small></div>
+      <div class="now"><span class="lab muted">3 · Client signs off</span><b>Auto handoff</b><small class="muted">Warehouse and printer notified at once</small></div>
+      <div><span class="lab muted">4 · Warehouse</span><b>Picks, sends to printer</b><small class="muted">Pick list on WhatsApp and in the portal</small></div>
+      <div><span class="lab muted">5 · Printer</span><b>Prints in 7–10 days</b><small class="muted">Reminded on day 3 and day 5</small></div>
+      <div><span class="lab muted">6 · Pack</span><b>Deliver or pickup</b><small class="muted">Client told which, and when</small></div>
+    </div>
+  </div>
+
+  <div class="card" id="t-queue">
+    <div class="ch"><h2>Approval queue</h2><span class="muted" style="font-size:13px">Agents draft; a founder approves before anything goes out</span></div>
+    <div class="q"><span class="chip">Quote</span><div><b>Q-2051 · Atlas Studio · 24 × Soho Club</b><p>Embroidery, left chest. 10% deposit link attached. Margin 52%.</p></div><div class="a"><button class="btn s g">Edit</button><button class="btn s">Approve</button></div></div>
+    <div class="q"><span class="chip">Quote</span><div><b>Q-2054 · Pulse Fitness · 12 × The Hood</b><p>Below target margin at the 10–19 tier (31%). Suggest 20 pieces or DTF.</p></div><div class="a"><button class="btn s g">Edit</button><button class="btn s">Approve</button></div></div>
+    <div class="q"><span class="chip">Mockup</span><div><b>SM-1051 · Hoodie refresh · v3</b><p>Lina’s revision after Sara’s comment. Round 3 of 3 included.</p></div><div class="a"><button class="btn s g">Comment</button><button class="btn s">Send to client</button></div></div>
+    <div class="q"><span class="chip">Job sheet</span><div><b>SM-1049 · Karak Landing · 120 × Soho All Day</b><p>Screen print, 2 colours. Warehouse pick and printer booking go out on approval.</p></div><div class="a"><button class="btn s g">Edit</button><button class="btn s">Approve</button></div></div>
+  </div>
+
+  <div class="card" id="t-board">
+    <div class="ch"><h2>Pipeline</h2><span class="muted" style="font-size:13px">9 live orders</span></div>
+    <div class="board">
+      <div class="col"><h3>Quote <span>2</span></h3><div class="tk"><b>Q-2051 Atlas</b><small>24 polos · AED 4,250</small></div><div class="tk"><b>Q-2054 Pulse</b><small>12 hoodies</small></div></div>
+      <div class="col"><h3>Deposit <span>1</span></h3><div class="tk late"><b>Q-2049 Marina café</b><small>Reminder sent twice · 4 days</small></div></div>
+      <div class="col"><h3>Proof <span>1</span></h3><div class="tk"><b>SM-1051 Atlas</b><small>v3 with client</small></div></div>
+      <div class="col"><h3>Warehouse <span>1</span></h3><div class="tk"><b>SM-1049 Chaiwala</b><small>Pick list sent 09:12</small></div></div>
+      <div class="col"><h3>Printer <span>3</span></h3><div class="tk"><b>SM-1042 Atlas</b><small>Day 3 of 10</small></div><div class="tk"><b>SM-1044 HCT</b><small>Day 6 of 10</small></div><div class="tk late"><b>SM-1039 Habanero</b><small>Due in 2 days</small></div></div>
+      <div class="col"><h3>QC &amp; pack <span>2</span></h3><div class="tk"><b>SM-1037 Saathi</b><small>Delivery Fri</small></div><div class="tk"><b>SM-1036 Oatly</b><small>Pickup today 4pm</small></div></div>
+      <div class="col"><h3>Done <span>12</span></h3><div class="tk"><b>SM-1030 Alserkal</b><small>Accepted · balance paid</small></div></div>
+    </div>
+  </div>
+
+  <div class="card" id="t-samples">
+    <div class="ch"><h2>Samples</h2><span class="muted" style="font-size:13px">Tracked in inventory · reminders 3 days and 1 day before send-by</span></div>
+    <div class="scroll"><table><thead><tr><th>Sample</th><th>Client</th><th>Status</th><th>Send by</th><th>3 days before</th><th>1 day before</th></tr></thead><tbody>
+      <tr><td><b>Soho Club, navy, L</b><small>QC of blank · from stock</small></td><td>Atlas Studio</td><td><span class="chip wait">Awaiting deposit</span></td><td>—</td><td class="muted">Starts after deposit</td><td></td></tr>
+      <tr><td><b>Soho All Day, white, M</b><small>QC of blank</small></td><td>Project Chaiwala</td><td><span class="chip red">Send tomorrow</span></td><td>Fri 11 Dec</td><td><div class="ch3"><span class="y" title="Portal">P</span><span class="y" title="WhatsApp">W</span><span class="y" title="Email">E</span></div></td><td><div class="ch3"><span class="s" title="Scheduled">P</span><span class="s">W</span><span class="s">E</span></div></td></tr>
+      <tr><td><b>The Clique, grey, L</b><small>QC of blank</small></td><td>HCT</td><td><span class="chip wait">To send</span></td><td>Mon 14 Dec</td><td><div class="ch3"><span class="s">P</span><span class="s">W</span><span class="s">E</span></div></td><td><div class="ch3"><span class="s">P</span><span class="s">W</span><span class="s">E</span></div></td></tr>
+      <tr><td><b>The Hood, black, M</b><small>QC of blank</small></td><td>Atlas Studio</td><td><span class="chip ok">Delivered 6 Dec</span></td><td>4 Dec</td><td><div class="ch3"><span class="y">P</span><span class="y">W</span><span class="y">E</span></div></td><td><div class="ch3"><span class="y">P</span><span class="y">W</span><span class="y">E</span></div></td></tr>
+    </tbody></table></div>
+    <div class="note">Open question for the founders: should samples go out before the deposit or only after? Today the portal holds them until the 10% deposit lands.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card" id="t-printer">
+      <div class="ch"><h2>Printer jobs</h2><span class="muted" style="font-size:13px">Printer reminded on day 3 and day 5 · client kept in the loop</span></div>
+      <table><thead><tr><th>Job</th><th>Due</th><th>Day 3</th><th>Day 5</th><th>Client told</th></tr></thead><tbody>
+        <tr><td><b>SM-1042 Atlas</b><small>60 hoodies + 40 caps · started 8 Dec</small></td><td>17 Dec</td><td><div class="ch3"><span class="y">W</span><span class="y">E</span></div></td><td><div class="ch3"><span class="s">W</span><span class="s">E</span></div></td><td><span class="chip ok">7–10 days</span></td></tr>
+        <tr><td><b>SM-1044 HCT</b><small>Heritage range · started 3 Dec</small></td><td>14 Dec</td><td><div class="ch3"><span class="y">W</span><span class="y">E</span></div></td><td><div class="ch3"><span class="y">W</span><span class="y">E</span></div></td><td><span class="chip ok">Updated</span></td></tr>
+        <tr><td><b>SM-1039 Habanero</b><small>Market tees · started 30 Nov</small></td><td>12 Dec</td><td><div class="ch3"><span class="y">W</span><span class="y">E</span></div></td><td><div class="ch3"><span class="y">W</span><span class="y">E</span></div></td><td><span class="chip wait">Due in 2 days</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="card" id="t-warehouse">
+      <div class="ch"><h2>Warehouse pick list</h2><span class="chip info">Auto on client sign-off</span></div>
+      <div class="items">
+        <div class="it"><img src="img/portal/tee-karak.webp" alt=""><div><b>SM-1049 · 120 × Soho All Day, white</b><small>S 18 · M 36 · L 36 · XL 20 · XXL 10 → to the printer today</small></div><span class="chip wait">To pick</span></div>
+        <div class="it"><img src="img/portal/polo-marina.webp" alt=""><div><b>SM-1050 · 30 × Soho Club, navy</b><small>Picked 08:40 by Ali · courier to printer 11:00</small></div><span class="chip ok">Picked</span></div>
+      </div>
+      <p class="muted" style="font-size:12.5px;margin:0">Ali (warehouse) gets each pick list on WhatsApp and here the moment a client signs off. Founders see every step.</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card" id="t-pack">
+      <div class="ch"><h2>Packing &amp; dispatch</h2></div>
+      <table><thead><tr><th>Order</th><th>How</th><th>When</th><th>Client</th></tr></thead><tbody>
+        <tr><td><b>SM-1036 Oatly</b><small>80 tees · packed</small></td><td><span class="chip">Pickup</span></td><td>Today 4pm</td><td><span class="chip ok">Notified</span></td></tr>
+        <tr><td><b>SM-1037 Saathi</b><small>45 tees · QC done</small></td><td><span class="chip info">Delivery</span></td><td>Fri 11 Dec</td><td><span class="chip ok">Courier booked</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="card" id="t-stock">
+      <div class="ch"><h2>Inventory</h2><span class="muted" style="font-size:13px">Reserved on deposit</span></div>
+      <div class="stock">
+        <div><span class="lab muted">The Hood · black</span><b>212</b><small class="muted">60 reserved</small></div>
+        <div class="low"><span class="lab muted">Soho Club · navy</span><b>18</b><small class="muted">Reorder point 40</small></div>
+        <div><span class="lab muted">Soho All Day · white</span><b>540</b><small class="muted">120 to pick</small></div>
+        <div><span class="lab muted">QC samples</span><b>6</b><small class="muted">2 out · 4 on shelf</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="t-auto">
+    <div class="ch"><h2>Automation log</h2><span class="muted" style="font-size:13px">Who was told what, and where</span></div>
+    <ul class="feed">
+      <li><time>09:12</time><div>Sara signed off SM-1049 mockup → <b>pick list</b> to warehouse, <b>job booking</b> to printer.<div class="to"><span>Warehouse</span><span>Printer</span><span>Founders</span></div></div><div class="ch3"><span class="y" title="Portal">P</span><span class="y" title="WhatsApp">W</span><span class="y" title="Email">E</span></div></li>
+      <li><time>09:00</time><div>Day-3 reminder to printer for SM-1042; client update “on schedule, 21–24 Dec”.<div class="to"><span>Printer</span><span>Client</span><span>Founders</span></div></div><div class="ch3"><span class="y">P</span><span class="y">W</span><span class="y">E</span></div></li>
+      <li><time>08:30</time><div>Sample reminder (3 days before): send Soho All Day QC sample to Project Chaiwala by Fri.<div class="to"><span>Founders</span></div></div><div class="ch3"><span class="y">P</span><span class="y">W</span><span class="y">E</span></div></li>
+      <li><time>Yesterday</time><div>Sara commented on proof v2 → sent to Lina (designer); v3 posted back to the client.<div class="to"><span>Designer</span><span>Client</span><span>Founders</span></div></div><div class="ch3"><span class="y">P</span><span>W</span><span class="y">E</span></div></li>
+      <li><time>Yesterday</time><div>Deposit reminder 2 of 3 for Q-2049 Marina café.<div class="to"><span>Client</span><span>Founders</span></div></div><div class="ch3"><span class="y">P</span><span class="y">W</span><span class="y">E</span></div></li>
+    </ul>
+  </div>
+</section>
+</main>
+</div>
+<script>
+const R=r=>{const c=r==='client';document.getElementById('vClient').hidden=!c;document.getElementById('vTeam').hidden=c;document.getElementById('navC').hidden=!c;document.getElementById('navT').hidden=c;document.getElementById('whoC').hidden=!c;document.getElementById('whoT').hidden=c;document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));scrollTo(0,0);history.replaceState(null,'',c?'#client':'#team')};
+document.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>R(b.dataset.role));
+document.querySelectorAll('.side nav a').forEach(a=>a.addEventListener('click',()=>{a.parentElement.querySelectorAll('a').forEach(x=>x.classList.toggle('on',x===a))}));
+if(location.hash==='#team')R('team');
+</script>
+</body>
+</html>

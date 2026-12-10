@@ -67,9 +67,9 @@ body.in-studio #navCta{display:none}
 <header class="nav" id="nav">
   <button class="logo" data-go="home" aria-label="SohoMerch home"><svg class="smlogo" viewBox="0 0 363.6 40.0" aria-hidden="true"><use href="#lg-soho"/></svg></button>
   <nav class="links lab" aria-label="Main">
-    <button data-sec="products">Shop blanks</button><button data-sec="wholesale">Wholesale</button><button data-sec="how">How it works</button><button data-sec="automation">AI studio</button><button data-sec="portfolio">Portfolio</button><button data-sec="pricing">Pricing</button><button data-sec="contact">Contact</button>
+    <button data-sec="products">Shop blanks</button><button data-go="wholesale">Wholesale</button><button data-sec="process">How it works</button><a href="portfolio/index.html">Portfolio</a><a href="charts.html">Blueprint</a><button data-sec="contact">Contact</button>
   </nav>
-  <button class="btn bone" data-go="studio" id="navCta"><span class="r"><span>Open the Studio</span><span>Open the Studio</span></span></button>
+  <button class="qpill" data-qopen data-qwrap hidden>Quote <b data-qcount>0</b></button><a class="login" href="portal.html">Log in</a><button class="btn bone" data-go="studio" id="navCta"><span class="r"><span>Open the Studio</span><span>Open the Studio</span></span></button>
 </header>
 
 <main id="view-home">
@@ -135,9 +135,9 @@ body.in-studio #navCta{display:none}
     <div class="row"><button class="btn bone" data-go="studio"><span class="r"><span>Design in the Studio</span><span>Design in the Studio</span></span></button><button class="btn ghost" data-sec="products" style="color:#f1ede6"><span class="r"><span>Shop blanks</span><span>Shop blanks</span></span></button></div>
   </div>
   <div class="try">
-    <label class="lab" for="heroBrand">Type your brand</label>
-    <input id="heroBrand" maxlength="22" value="SOHO STUDIO" autocomplete="off">
-    <p>Every piece in the stack updates with your name.</p>
+    <label class="lab" for="heroBrand">Start with your brand name</label>
+    <div class="bin"><input id="heroBrand" maxlength="22" placeholder="Type your brand" autocomplete="off"><button id="heroGo" type="button" aria-label="Design with this brand in the Studio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div>
+    <p>We carry it into the Studio, ready to print on any blank.</p>
   </div>
   <div class="ptag" aria-live="polite">
     <div class="lab" id="heroTagLab">50 pieces</div>
@@ -323,12 +323,13 @@ body.media-on .pc .mt{display:block}
   <div class="wrap">
     <div class="head"><h2 data-idx="05/Process" data-split>From blank apparel to finished merch.</h2><p class="muted rv">Your merchandise partner from start to finish. Whether you need premium blanks or a fully managed programme, we help brands create collections people genuinely want to wear.</p></div>
     <div class="proc">
-      <div class="pr4 rv"><span class="n">Source</span><h3>Premium blank apparel</h3><p class="muted">A curated range of blanks, selected for modern fits, quality fabrics and decoration-ready finishes.</p></div>
+      <div class="pr4 rv"><span class="n">Source</span><h3>Premium blank apparel</h3><p class="muted">A curated range of blanks, selected for modern fits, quality fabrics and print-ready finishes.</p></div>
       <div class="pr4 rv"><span class="n">Create</span><h3>Design &amp; collection development</h3><p class="muted">We help turn ideas into apparel collections, from one logo to a full capsule.</p></div>
-      <div class="pr4 rv"><span class="n">Produce</span><h3>Manufacturing &amp; decoration</h3><p class="muted">Our creative team develops custom apparel and graphics that reflect your identity, community and culture.</p></div>
+      <div class="pr4 rv"><span class="n">Produce</span><h3>Manufacturing &amp; printing</h3><p class="muted">Our creative team develops custom apparel and graphics that reflect your identity, community and culture.</p></div>
       <div class="pr4 rv"><span class="n">Deliver</span><h3>Fulfilment &amp; logistics</h3><p class="muted">From design and production to final delivery, we handle everything in between.</p></div>
     </div>
-    <div class="steps4 rv"><div class="s4"><b>1</b><span>Brief us in the portal or on WhatsApp</span></div><div class="s4"><b>2</b><span>Accept an itemised quote</span></div><div class="s4"><b>3</b><span>Sign off your mockup, and a sample if you want one</span></div><div class="s4"><b>4</b><span>Track delivery, then reorder in one tap</span></div></div>
+    <ol class="steps5 rv"><li><b>1</b><span>Design it in the Studio, or brief us on WhatsApp</span></li><li><b>2</b><span>Get your itemised quote</span></li><li><b>3</b><span>Pay a 10% deposit to confirm</span></li><li><b>4</b><span>Approve your mockup</span></li><li><b>5</b><span>We print and deliver in 7–10 working days</span></li></ol>
+    <p class="rv" style="margin-top:26px"><a class="more" href="charts.html">See the full service blueprint <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></p>
   </div>
 </section>
 
@@ -391,19 +392,6 @@ body.media-on .pc .mt{display:block}
 @media(max-width:520px){.k6{grid-template-columns:1fr}.fp{padding:18px}}
 @media(prefers-reduced-motion:reduce){.nd.loop .ic::after{animation:none}}
 </style>
-<section class="band flow" id="how">
-  <div class="wrap">
-    <div class="head"><h2 data-idx="06/Blueprint" data-split>Every touchpoint, first message to reorder</h2><p class="muted rv">A custom order runs ten stages with two loops; a wholesale order runs six with none. Each stage shows what the client does and sees above the line of visibility, and the work below it, where AI agents draft and a founder approves.</p></div>
-    <div class="ftop rv"><div class="tabs2" role="group" aria-label="Order type"><button data-flow="custom" aria-pressed="true">Custom order</button><button data-flow="whole" aria-pressed="false">Wholesale</button></div><div class="lgd"><span><i></i>Moment of truth</span><span><i class="lp"></i>Loop</span></div></div>
-    <div class="scroll rv"><div class="rail" id="rail"><svg id="railSvg" aria-hidden="true"></svg></div></div>
-    <div class="fp rv" id="fp" aria-live="polite">
-      <div class="k1"><span class="lab muted" id="fpN">Stage 1 of 10</span><h3 id="fpT"></h3><span class="badge" id="fpM" hidden>Moment of truth</span><p class="muted" id="fpMt" style="font-size:14.5px"></p><div class="ctrl"><button id="fpP" aria-label="Previous stage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><div class="segs" id="segs"></div><button id="fpX" aria-label="Next stage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div></div>
-      <div class="k6" id="fpK"></div>
-    </div>
-    <p class="loops muted" id="loops"></p>
-    <p style="margin-top:18px"><a class="btn bone" href="charts.html" style="margin-left:0"><span class="r"><span>See the full blueprint and automation map</span><span>See the full blueprint and automation map</span></span></a></p>
-  </div>
-</section>
 
 <style>
 .osb{display:grid;gap:0;max-width:1080px;margin:0 auto}
@@ -443,29 +431,6 @@ body.media-on .pc .mt{display:block}
 @media(max-width:1000px){.ag,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.rules{grid-template-columns:1fr}.pipe span{margin-left:0}}
 @media(max-width:520px){.ag,.g4,.g5{grid-template-columns:1fr}}
 </style>
-<section class="band dark" id="automation">
-  <div class="wrap">
-    <div class="head"><h2 data-idx="07/AI studio" data-split>Every agent drafts. A founder approves.</h2><p class="muted rv">The AI operating system behind the portal. Messages from every channel land on one order; agents turn them into drafts; nothing reaches a client, the books or a decorator until Justin or Michael approves it.</p></div>
-    <div class="osb rv">
-      <div class="lyr"><span class="lab">Customer touchpoints</span><div class="g g4"><div class="tp"><b>WhatsApp</b><span>Briefs, approvals, status</span></div><div class="tp"><b>Email</b><span>Quotes, POs, invoices</span></div><div class="tp"><b>Client portal</b><span>Brief to reorder</span></div><div class="tp"><b>Wholesale store</b><span>Stock and tier price</span></div></div></div>
-      <div class="pipe" aria-hidden="true"><i></i><i></i><span>Every message linked to an order</span></div>
-      <div class="lyr"><span class="lab">AI agents</span><div class="ag" id="agents"></div></div>
-      <div class="pipe" aria-hidden="true"><i></i><i></i><span>Drafts: quotes, mockups, job sheets, replies</span></div>
-      <div class="gatebar"><span class="lab" style="color:#55575c">Founder's home screen</span><b>Approval queue: approve, edit or reject each draft</b><span>Each draft shows its margin and the source conversation beside it.</span></div>
-      <div class="pipe" aria-hidden="true"><i></i><i></i><span>Approved: sent, invoiced, booked</span></div>
-      <div class="lyr"><span class="lab">Systems and partners</span><div class="g g5"><div class="tp"><b>Accounting, VAT</b><span>Zoho Books, Xero or QuickBooks</span></div><div class="tp"><b>Payments</b><span>Stripe, Tap or Telr</span></div><div class="tp"><b>Shopify + stock</b><span>SKU, size, colour</span></div><div class="tp"><b>Decorators</b><span>Screen, embroidery, DTF</span></div><div class="tp"><b>Inbox</b><span>SleekFlow, Zoho Desk, Freshdesk or Gallabox</span></div></div></div>
-    </div>
-    <div class="rules rv">
-      <div><b>1</b><span>No quote leaves without a margin check; below-target lines are flagged for founder override.</span></div>
-      <div><b>2</b><span>No production without a signed mockup, and a signed sample when the order requires one.</span></div>
-      <div><b>3</b><span>Client type sets the payment rule: deposit for SMEs; PO and credit terms for corporates and government.</span></div>
-      <div><b>4</b><span>Blanks are reserved at confirmation, not at production, so nothing runs out after approval.</span></div>
-      <div><b>5</b><span>Every approval is explicit, timestamped and tied to a file version.</span></div>
-      <div><b>6</b><span>A reorder copies the signed design asset and spec, never a reconstructed one.</span></div>
-    </div>
-    <div class="road rv"><span>Prove</span>→<span>Codify</span>→<span>Automate</span>→<span>Negotiate</span><em style="font-style:normal;margin-left:8px">12-month roadmap: log everything first, automate only what's been codified.</em></div>
-  </div>
-</section>
 
 <style>
 .wh{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:48px;align-items:center}
@@ -503,24 +468,6 @@ body.media-on .pc .mt{display:block}
 @media(max-width:900px){.wh{grid-template-columns:1fr}}
 @media(max-width:560px){.qi{grid-template-columns:1fr}.pipe2 span{font-size:9.5px}}
 </style>
-<section class="band" id="cockpit">
-  <div class="wrap wh">
-    <div>
-      <h2 data-idx="08/Cockpit" data-split>The founder's home screen is an approval queue</h2>
-      <p class="muted rv" style="margin-top:16px">Behind the portal sits a small internal cockpit for two founders and one designer. Every agent drafts and waits; each draft arrives with its margin and the conversation it came from.</p>
-      <ul class="rv">
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3 2 20h20L12 3zM12 10v4M12 17v.5"/></svg><span><b>Margin leakage blocked.</b> Hoodie and sweatshirt lines below target at low tiers are flagged before a quote goes out.</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M18 6v12M20 6v12"/></svg><span><b>Stock reserved at confirmation,</b> by SKU, colour and size, so no size runs out after the client approves.</span></li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v10l4 2M21 12a9 9 0 1 1-9-9"/></svg><span><b>Decorator delays caught early.</b> Job sheets carry a due date and partner confirmation; slips surface in the pipeline.</span></li>
-      </ul>
-    </div>
-    <div class="cp rv" aria-label="Founder cockpit preview">
-      <div class="cpt"><h3 id="cpH">Approval queue</h3><div class="cptabs" role="group" aria-label="Cockpit view"><button data-cp="queue" aria-pressed="true">Queue</button><button data-cp="pipe" aria-pressed="false">Pipeline</button><button data-cp="stock" aria-pressed="false">Stock</button></div></div>
-      <div id="cpBody"></div>
-      <p class="muted" id="cpLog" style="margin-top:10px;font-size:13.5px" aria-live="polite">Sample drafts. Approve, edit or reject one.</p>
-    </div>
-  </div>
-</section>
 
 <style>
 .logos-w{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-bottom:48px}
@@ -544,7 +491,7 @@ body.media-on .pc .mt{display:block}
 </style>
 <section class="band" id="portfolio">
   <div class="wrap">
-    <div class="head"><h2 data-idx="09/Portfolio" data-split>Real projects. Real impact.</h2><p class="muted rv">A curated showcase of collaborations that blend creativity and brand storytelling, for clients across F&amp;B, education, culture and events.</p></div>
+    <div class="head"><h2 data-idx="06/Portfolio" data-split>Real projects. Real impact.</h2><p class="muted rv">A curated showcase of collaborations that blend creativity and brand storytelling, for clients across F&amp;B, education, culture and events.</p></div>
     <div class="logos-w rv" aria-label="Clients">
       <div title="Higher Colleges of Technology"><svg viewBox="0 0 177 64" role="img" aria-label="Higher Colleges of Technology"><use href="#lg-hct"/></svg></div>
       <div title="Oatly" data-logo="oatly.svg|https://www.sohomerch.com/wp-content/uploads/2026/07/Oatly_Logo_quer-1.svg"><span class="nm">Oatly</span></div>
@@ -554,11 +501,12 @@ body.media-on .pc .mt{display:block}
     </div>
     <div class="pj needs-media" id="pj"></div>
     <div class="pf rv no-media-only">
-      <a href="https://www.sohomerch.com/portfolio/"><b>House of Habanero</b><span class="lab">View collaboration<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
-      <a href="https://www.sohomerch.com/portfolio/"><b>Saathi</b><span class="lab">View collaboration<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
-      <a href="https://www.sohomerch.com/portfolio/"><b>Project Chaiwala</b><span class="lab">View collaboration<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
-      <a href="https://www.sohomerch.com/portfolio/"><b>Higher Colleges of Technology</b><span class="lab">View collaboration<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
+      <a href="portfolio/house-of-habanero.html"><b>House of Habanero</b><span class="lab">View collaboration<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
+      <a href="portfolio/saathi.html"><b>Saathi</b><span class="lab">View collaboration<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
+      <a href="portfolio/project-chaiwala.html"><b>Project Chaiwala</b><span class="lab">View collaboration<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
+      <a href="portfolio/higher-colleges-of-technology.html"><b>Higher Colleges of Technology</b><span class="lab">View collaboration<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
     </div>
+    <p class="rv" style="margin-top:26px"><a class="more" href="portfolio/index.html">All projects <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></p>
   </div>
 </section>
 
@@ -594,14 +542,6 @@ body.media-on .pc .mt{display:block}
 @media(max-width:900px){.dec{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.pt .r{grid-template-columns:repeat(4,minmax(0,1fr));padding:12px}.pt .r.h{display:none}.pt .r .who{grid-column:1/-1}.pt .r>div{padding:6px 4px}.pt .v{text-align:center}.pt .v.best span{align-items:center}.pt .v small{display:block}.pt .v::before{content:attr(data-l);display:block;font:500 10px/1.2 var(--sans);letter-spacing:.06em;color:var(--muted);margin-bottom:3px}.pt .go{grid-column:1/-1;text-align:left}.pt .go button{width:100%;justify-content:center}}
 </style>
-<section class="band" id="pricing">
-  <div class="wrap">
-    <div class="head"><h2 id="prTitle" data-idx="10/Pricing">Blank prices drop at every tier</h2><p class="muted">Price per piece in AED for blanks, from sohomerch.com. Mix sizes freely; the tier counts the whole order of one style.</p></div>
-    <div class="pt rv" id="pt" role="table" aria-label="Blank prices by quantity"></div>
-    <div class="dec rv" id="dec"></div>
-    <p class="lab muted" style="margin-top:12px">Decoration prices are sample figures for this prototype. VAT 5% added at checkout.</p>
-  </div>
-</section>
 
 <style>
 .wsg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr);gap:20px;align-items:start}
@@ -635,15 +575,6 @@ body.media-on .pc .mt{display:block}
 .wsr .btn{padding:0 12px}
 @media(max-width:960px){.wsg{grid-template-columns:1fr}.wsr{position:relative;top:0}}
 </style>
-<section class="band" id="wholesale" style="background:var(--bone)">
-  <div class="wrap">
-    <div class="head"><h2 data-idx="11/Wholesale" data-split>Wholesale blanks, size by colour</h2><p class="muted rv">For print shops, agencies and brands that decorate themselves. Live stock, the tier price applied as you type, card checkout or PO for approved trade accounts.</p></div>
-    <div class="wsg rv">
-      <div class="wsl"><div class="wsp" id="wsP" role="group" aria-label="Blank"></div><div class="scroll"><table class="mx" id="wsM"></table></div><p class="lab muted" style="margin-top:8px">Sample stock levels for the prototype</p></div>
-      <aside class="wsr" aria-live="polite"><img id="wsImg" alt=""><div><span class="lab muted" id="wsK"></span><h3 style="font-size:28px" id="wsN"></h3></div><div class="tl4" id="wsT"></div><div id="wsNote" class="muted" style="font-size:13.5px"></div><div class="tot"><span><span class="lab">Total incl. VAT</span><br><span class="muted" style="font-size:13px" id="wsPer"></span></span><strong id="wsTot">AED 0</strong></div><label class="tr"><input type="checkbox" id="wsTrade"> Trade account: pay by PO</label><div class="row"><button class="btn" id="wsBuy"><span class="r"><span>Checkout</span><span>Checkout</span></span></button><button class="btn ghost" id="wsDec"><span class="r"><span>Add decoration</span><span>Add decoration</span></span></button></div><p class="muted" id="wsMsg" style="font-size:13px"></p></aside>
-    </div>
-  </div>
-</section>
 
 
 
@@ -661,13 +592,15 @@ details p{padding:0 0 20px;max-width:60ch;color:var(--muted)}
 </style>
 <section class="band faq" id="faq">
   <div class="wrap">
-    <h2 data-idx="12/FAQ" data-split>Good questions</h2>
+    <h2 data-idx="07/FAQ" data-split>Good questions</h2>
     <div class="rv">
       <details open><summary>Can I order blanks without printing?</summary><p>Yes. Every blank can be ordered plain from one piece, with lower prices at 10, 20 and 50 pieces of a style.</p></details>
-      <details><summary>Do I see a sample before production?</summary><p>You always sign off a digital mockup, and that exact file goes to production. A physical sample is available on request, which we recommend for large orders or new designs.</p></details>
+      <details><summary>How do I pay?</summary><p>A 10% deposit confirms your order, and we accept it once that’s paid. The balance is due when you accept the goods. Prices exclude 5% VAT.</p></details>
+      <details><summary>Do I see a sample before printing?</summary><p>You always sign off a digital mockup, and that exact file goes to the printer. We aren’t printing physical samples for now; a quality-check sample of the blank can be arranged once the 10% deposit is paid.</p></details>
       <details><summary>What files should I send?</summary><p>Vector files (SVG, PDF or AI) give the sharpest result. PNGs work too at print size. If you don't have artwork, ask for a custom design.</p></details>
-      <details><summary>Can you manage a whole merch programme?</summary><p>Yes. From blank sourcing and design to production, decoration and final delivery, we can run it end to end.</p></details>
-      <details><summary>Are the Studio mockups accurate?</summary><p>They're photoreal previews for placement and colour. Your sample is the final check before production.</p></details>
+      <details><summary>Can you manage a whole merch programme?</summary><p>Yes. From blank sourcing and design to production, printing and final delivery, we can run it end to end.</p></details>
+      <details><summary>Are the Studio mockups accurate?</summary><p>They're photoreal previews for placement and colour. The mockup you sign off is the file we print.</p></details>
+      <details><summary>How do I reorder?</summary><p>Log in to your client portal: your past orders and saved designs are there, and a reorder copies the signed-off file and spec exactly.</p></details>
     </div>
   </div>
 </section>
@@ -691,12 +624,14 @@ details p{padding:0 0 20px;max-width:60ch;color:var(--muted)}
     <p class="muted">Ready to drop your collection? From premium blanks and custom design to production and delivery, we'll bring your merchandise to life.</p>
     <button class="btn bone" data-go="studio"><span class="r"><span>Start in the Studio</span><span>Start in the Studio</span></span></button>
     <footer class="foot">
-      <div><svg class="lock" viewBox="0 0 364.0 63.1" role="img" aria-label="sohomerch. Curated apparel"><use href="#lg-lock"/></svg><p class="muted" style="margin-top:14px;max-width:34ch">Premium blanks and custom merch for brands, communities and events.</p><p class="lab muted" style="margin-top:18px">Prototype: Studio garment photos are generated blanks; lifestyle photos are the brand guide's reference images. Decoration prices, design tiers, stock, cockpit drafts and SKU codes (other than SM-S001, SM-H001, SM-H002) are sample content.</p></div>
-      <div><h4 class="lab">Shop</h4><button data-go="studio">Design Studio</button><button data-sec="products">Blanks</button><button data-sec="pricing">Pricing</button></div>
-      <div><h4 class="lab">Company</h4><button data-sec="process">How we work</button><button data-sec="portfolio">Portfolio</button><a href="https://www.sohomerch.com/about/">About</a></div>
+      <div><svg class="lock" viewBox="0 0 364.0 63.1" role="img" aria-label="sohomerch. Curated apparel"><use href="#lg-lock"/></svg><p class="muted" style="margin-top:14px;max-width:34ch">Premium blanks and custom merch for brands, communities and events.</p><p class="lab muted" style="margin-top:18px">Prototype: Studio garment photos are generated blanks; lifestyle photos are the brand guide's reference images. Printing prices, design tiers, stock, cockpit drafts and SKU codes (other than SM-S001, SM-H001, SM-H002) are sample content.</p></div>
+      <div><h4 class="lab">Shop</h4><button data-go="studio">Design Studio</button><button data-sec="products">Blanks</button><button data-go="wholesale">Wholesale</button><a href="portal.html">Client portal</a></div>
+      <div><h4 class="lab">Company</h4><button data-sec="process">How we work</button><a href="portfolio/index.html">Portfolio</a><a href="charts.html">Service blueprint</a><a href="https://www.sohomerch.com/about/">About</a></div>
       <div><h4 class="lab">Contact</h4><span class="muted" style="display:block;padding:4px 0">Dubai, UAE</span><a href="mailto:GetMerched@sohomerch.com">GetMerched@sohomerch.com</a><a href="https://wa.me/971556699113">WhatsApp +971 55 669 9113</a></div>
     </footer>
   </div>
+  <div class="bigmark" aria-hidden="true"><svg viewBox="0 0 363.6 40.0"><use href="#lg-soho"/></svg></div>
+  <p class="legal">© 2026 Soho Merch · Curated apparel · Dubai, UAE</p>
 </section>
 </main>
 
@@ -777,9 +712,9 @@ body.c-open .cfoot{display:block}
 </style>
 <div class="cveil" id="cveil"></div>
 <div class="cpan" id="cpan" role="dialog" aria-labelledby="cTitle">
-  <div class="ctop"><div class="chd"><span class="orb" aria-hidden="true"></span><div><b id="cTitle">Soho Merch assistant</b><small id="cMode">Questions, design changes and quotes</small></div><button class="x" id="cX" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="cst" id="cSt" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+  <div class="ctop"><div class="chd"><span class="orb" aria-hidden="true"></span><div><b id="cTitle">Soho Merch assistant</b><small id="cMode">Ask anything · products, prices, quotes</small></div><button class="x" id="cX" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="cst" id="cSt" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
   <div class="cmsg" id="cMsg" aria-live="polite"></div>
-  <div><form class="cin" id="cIn"><span class="orb" aria-hidden="true"></span><textarea id="cT" rows="1" placeholder="Ask anything about your merch" aria-label="Ask the Soho Merch assistant"></textarea><button type="submit" id="cSend" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></form><p class="cfoot">Prices are estimates until a founder confirms the quote. Your details are only used to reply to you.</p></div>
+  <div><form class="cin" id="cIn"><span class="orb" aria-hidden="true"></span><span class="cask">Ask anything</span><textarea id="cT" rows="1" placeholder="Products, prices…" aria-label="Ask the Soho Merch assistant"></textarea><button type="submit" id="cSend" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></form><p class="cfoot">Prices are estimates until a founder confirms the quote. Your details are only used to reply to you.</p></div>
 </div>
 
 <style>
@@ -882,14 +817,15 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 <main id="view-studio" class="studio" hidden>
   <div class="sbar">
     <button class="tb" data-go="home">Back to site</button>
-    <input id="dname" value="Team hoodie drop" aria-label="Design name">
-    <div class="acts"><button class="tb" id="undoB">Undo</button><button class="tb" id="redoB">Redo</button><button class="tb" id="resetB">Reset</button><button class="tb" id="saveB">Save design</button></div>
+    <input id="dname" value="My merch" aria-label="Design name">
+    <div class="acts"><button class="tb" id="undoB">Undo</button><button class="tb" id="redoB">Redo</button><button class="tb" id="resetB">Start over</button><button class="tb" id="saveB">Save design</button><button class="tb qbtn" id="qOpen" aria-label="Open your quote">Quote <b id="qN">0</b></button></div>
   </div>
   <div class="sgrid">
     <aside class="panel controls" aria-label="Design controls">
-      <div class="ctl"><h3>Blank <span id="pName"></span></h3><div class="pgrid" id="pGrid"></div></div>
+      <div class="ctl pick"><button class="pickT" id="pickT" type="button" aria-expanded="false" aria-controls="pGrid"><img id="pThumb" alt=""><span class="pt2"><span class="lab muted">Product</span><b id="pName"></b></span><span class="chev"><span id="pickL">All products</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="pgrid" id="pGrid" hidden></div></div>
       <div class="ctl"><h3>Colour <span id="cName"></span></h3><div class="sws" id="cSw" role="group" aria-label="Garment colour"></div></div>
-      <div class="ctl"><h3>Print areas <span>tap to edit</span></h3><div class="chips" id="aChips"></div></div>
+      <div class="cust-only">
+      <div class="ctl"><h3>Where to print <span>tap an area</span></h3><div class="chips" id="aChips"></div></div>
       <div class="ctl"><h3>Artwork <span id="aName"></span></h3>
         <div class="seg" id="kSeg" role="group" aria-label="Artwork type"><button data-k="none">None</button><button data-k="text">Text</button><button data-k="logo">Logo</button><button data-k="upload">Upload</button></div>
         <div id="kText"><div class="fld"><label for="tTxt">Text (new line for a second line)</label><textarea id="tTxt" rows="2"></textarea></div><div class="fld"><label for="tFont">Typeface</label><select id="tFont"><option value="sans">Grotesk</option><option value="serif">Condensed serif</option><option value="block">Archivo Black</option><option value="script">Caveat script</option><option value="mono">Space Mono</option></select></div></div>
@@ -898,32 +834,48 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
         <div id="kInk"><div class="fld"><label>Ink colour</label><div class="sws" id="iSw" role="group" aria-label="Ink colour"></div></div></div>
         <div id="kAdj"><div class="rng"><label for="sz">Size</label><input type="range" id="sz" min="40" max="160" value="100"><span id="szV">100%</span></div><div class="rng"><label for="rt">Rotate</label><input type="range" id="rt" min="-30" max="30" value="0"><span id="rtV">0°</span></div><button class="tb" id="centreB" style="margin-top:6px">Reset position</button></div>
       </div>
-      <div class="ctl"><h3>Decoration</h3><div class="mth" id="mth"></div></div>
+      <div class="ctl"><h3>Print method <span id="mName"></span></h3><div class="mth" id="mth"></div></div>
+      </div>
+      <div class="whole-only ctl"><h3>Wholesale blanks</h3><p class="muted" style="font-size:14px">Plain blanks with no printing. Enter sizes and colours on the right; the price drops at 50, 150 and 300 pieces.</p></div>
     </aside>
     <section class="stagew" id="stage" aria-label="Photoreal preview">
       <div class="tilt" id="tilt"><canvas id="stCv" width="900" height="900" aria-label="Preview of your design"></canvas><div id="g3d" hidden></div></div>
-      <div class="shint"><span id="sHint">Drag the artwork to move it. Double-click to zoom into the fabric.</span><span class="lab">Live mockup</span></div>
+      <div class="shint"><span id="sHint">Pick an area and add artwork. Drag it to move; double-click to zoom into the fabric.</span><span class="lab">Live mockup</span></div>
       <div class="vtools" role="group" aria-label="View"><button data-v="front" aria-pressed="true">Front</button><button data-v="back">Back</button><button data-v="3d">3D spin</button><button data-v="zoom">Zoom</button></div>
     </section>
-    <aside class="panel summary sum" aria-label="Order summary">
-      <div><span class="lab muted">Your order</span><h2 id="sTitle">The Hood</h2><p class="muted" id="sSpec" style="font-size:14px;margin-top:4px"></p></div>
-      <div class="ctl onm needs-media"><h3>On model <span id="onmS"></span></h3><div class="row3" id="onmG"></div></div>
-      <div class="ctl"><h3>Quantities <span id="qTot"></span></h3><div class="sizes" id="sizes"></div><div class="tiers" id="tiers"></div></div>
-      <div id="tier"></div>
-      <div id="moq"></div>
-      <div class="ctl"><h3>Client type <span>sets payment terms</span></h3><div class="seg" id="ctSeg" role="group" aria-label="Client type" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div><p class="muted" id="ctPay" style="font-size:13.5px"></p></div>
-      <div class="ctl"><h3>Design path</h3><div class="mth" id="dpL"></div></div>
-      <label class="note" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="smpC" style="margin-top:3px;accent-color:#141114;width:18px;height:18px"><span><b style="font-weight:500">Physical sample first</b><br><span class="muted">On request. One piece made and photographed for your sign-off before the run.</span></span></label>
-      <div class="ctl"><h3>Delivery</h3><div class="ful" id="ful"></div></div>
-      <dl class="bd" id="bd"></dl>
-      <div class="tot"><div><span class="lab">Total incl. VAT</span><div class="muted" style="font-size:13px" id="per"></div></div><strong id="total">AED 0</strong></div>
-      <p class="note" id="eta"></p>
-      <button class="btn" id="proofB" style="width:100%"><span class="r"><span>Get my quote</span><span>Get my quote</span></span></button>
-      <div class="ctl"><h3>Saved designs <span>on this device</span></h3><ul class="saved" id="saved"></ul></div>
-      <p class="lab muted">Blank prices from sohomerch.com. Decoration, delivery, design tiers and dates are sample figures.</p>
+    <aside class="panel summary sum" aria-label="Your order">
+      <div class="seg otabs" id="oTabs" role="group" aria-label="Order type"><button data-o="custom" aria-pressed="true">Custom printed</button><button data-o="whole" aria-pressed="false">Wholesale blanks</button></div>
+      <div class="qbox" id="qbox" hidden></div>
+      <div id="oCustom" class="ost">
+        <div><span class="lab muted" id="sBrand"></span><h2 id="sTitle"></h2><p class="muted" id="sSpec" style="font-size:14px;margin-top:4px"></p></div>
+        <div class="ctl"><h3>How many? <span id="qTot"></span></h3>
+          <div class="qty"><button type="button" id="qMinus" aria-label="Ten fewer">−</button><input id="qAll" type="number" min="0" max="5000" inputmode="numeric" aria-label="Total pieces"><button type="button" id="qPlus" aria-label="Ten more">+</button></div>
+          <details class="szd" id="szd"><summary>Split by size</summary><div class="sizes" id="sizes"></div></details>
+        </div>
+        <div class="pbox" id="pbox" aria-live="polite"></div>
+        <div id="moq"></div>
+        <div class="ctl"><h3>Artwork help</h3><div class="mth" id="dpL"></div></div>
+        <div class="ctl"><h3>Delivery</h3><div class="ful" id="ful"></div></div>
+        <details class="bdd"><summary>Price breakdown</summary><dl class="bd" id="bd"></dl></details>
+        <p class="note" id="eta"></p>
+        <button class="btn" id="addQ" style="width:100%"><span class="r"><span>Add to quote</span><span>Add to quote</span></span></button>
+        <div class="ctl onm needs-media"><h3>On model <span id="onmS"></span></h3><div class="row3" id="onmG"></div></div>
+      </div>
+      <div id="oWhole" class="ost" hidden>
+        <div><span class="lab muted" id="wsK"></span><h2 id="wsN"></h2></div>
+        <div class="scroll"><table class="mx" id="wsM"></table></div>
+        <p class="lab muted">Sample stock levels for the prototype</p>
+        <div class="tl4" id="wsT"></div>
+        <div id="wsNote" class="muted" style="font-size:13.5px"></div>
+        <div class="tot"><span><span class="lab">Total incl. VAT</span><br><span class="muted" style="font-size:13px" id="wsPer"></span></span><strong id="wsTot">AED 0</strong></div>
+        <div class="dep" id="wsDep"></div>
+        <div class="row2"><button class="btn" id="wsBuy"><span class="r"><span>Add to quote</span><span>Add to quote</span></span></button><button class="btn ghost" id="wsDec"><span class="r"><span>Print on these</span><span>Print on these</span></span></button></div>
+        <p class="muted" id="wsMsg" style="font-size:13px"></p>
+      </div>
+      <p class="lab muted">Blank prices from sohomerch.com. Printing, delivery and dates are sample figures.</p>
     </aside>
   </div>
-  <div class="mbar"><div><span class="lab muted" id="mQty"></span><br><strong id="mTot">AED 0</strong></div><button class="btn" id="mProof"><span class="r"><span>Get quote</span><span>Get quote</span></span></button></div>
+  <div class="mbar"><div><span class="lab muted" id="mQty"></span><br><strong id="mTot">AED 0</strong></div><button class="btn" id="mProof"><span class="r"><span>Add to quote</span><span>Add to quote</span></span></button></div>
 </main>
 
 <style>
@@ -949,16 +901,25 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 </style>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="sheet">
-    <div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><span class="lab muted" id="mVer">Quote v1 · draft</span><h2 id="mTitle">Your quote, and what happens next</h2></div><button class="tb" id="mClose">Close</button></div>
-    <div class="mgrid"><div style="display:grid;gap:10px"><img id="mImg" alt="Snapshot of your mockup"><div class="sgn" id="mSign"></div></div><div><p id="mSum" style="font-size:15px"></p><dl class="bd" id="mBd" style="margin-top:14px"></dl><p class="note" id="mPay" style="margin-top:12px"></p><ol class="tl" id="mTl" style="margin-top:18px"></ol></div></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" id="mConfirm"><span class="r"><span>Send brief for quote</span><span>Send brief for quote</span></span></button><span class="muted" id="mMsg" style="font-size:14px"></span></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><span class="lab muted" id="mVer">Quote request · draft</span><h2 id="mTitle">Your quote</h2></div><button class="tb" id="mClose">Close</button></div>
+    <div class="mgrid"><div><ul class="qitems" id="mItems"></ul><button class="tb" id="mMore" style="margin-top:10px">+ Add another item</button><div class="sgn" id="mSign" style="margin-top:14px"></div></div><div><dl class="bd" id="mBd"></dl><div class="dep big" id="mDep"></div><ol class="tl" id="mTl" style="margin-top:18px"></ol></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" id="mConfirm"><span class="r"><span>Request my quote</span><span>Request my quote</span></span></button><span class="muted" id="mMsg" style="font-size:14px"></span></div>
+  </div>
+</div>
+<div class="modal" id="sModal" hidden role="dialog" aria-modal="true" aria-labelledby="suTitle">
+  <div class="sheet su">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><span class="lab muted">Your Soho Merch account</span><h2 id="suTitle">Sign up to save your design</h2></div><button class="tb" id="suX">Close</button></div>
+    <p class="muted">Saved designs live in your client portal, with your quotes, proofs and orders. Reorders happen there too.</p>
+    <form id="suF" class="suf"><label>Name<input required autocomplete="name"></label><label>Work email<input type="email" required autocomplete="email"></label><label>Company or brand<input id="suB" autocomplete="organization"></label><button class="btn" type="submit"><span class="r"><span>Create account and save</span><span>Create account and save</span></span></button></form>
+    <p class="muted" id="suMsg" style="font-size:13.5px"></p>
+    <p style="font-size:14px">Already have an account? <a href="portal.html">Log in to your portal</a></p>
   </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 {
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s)||document.createElement('div'),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -977,8 +938,10 @@ const P={
  zip:{name:'Zip Code',kind:'Zip hoodie',gsm:250,fit:'Regular',t:[105,100,95,89],cols:['black','navy blue'],v:{front:'zip_f'},m:['emb','dtf','dtg','screen'],a:{chest:['front',.61,.37,.09],side:['front',.39,.37,.09]}},
  snap:{name:'Soho Snapback',kind:'Structured snapback cap',gsm:0,fit:'One size',t:[39,37,35,33],cols:['dark green','black','beige','pink'],v:{front:'snap_f'},m:['emb','puff','dtf'],one:true,a:{front:['front',.5,.33,.27]}}
 };
-const AREA_N={front:'Front',chest:'Left chest',back:'Back',side:'Right chest'};
-const AREA_F={front:1,chest:.6,back:1.1,side:.6};
+const AREA_N={front:'Front',chest:'Left chest',back:'Back',side:'Right chest',lsl:'Left sleeve',rsl:'Right sleeve'};
+const AREA_F={front:1,chest:.6,back:1.1,side:.6,lsl:.5,rsl:.5};
+const SLV={tee_f:[.165,.385,.075,.45],crop_f:[.15,.5,.075,.35],longsleeve_f:[.175,.4,.075,.1],polo_f:[.16,.37,.075,.45],crew_f:[.165,.42,.075,.1],hoodie_f:[.19,.47,.08,.1],zip_f:[.19,.47,.08,.1]};
+for(const p of Object.values(P)){const v=SLV[p.v.front];if(v){p.a.rsl=['front',v[0],v[1],v[2],v[3]];p.a.lsl=['front',1-v[0],v[1],v[2],-v[3]]}}
 const INKS=[['Marble','#f1ede6'],['Black','#111111'],['White','#ffffff'],['Signal red','#e0402b'],['Cobalt','#2f45ff'],['Gold','#c9a24a']];
 const M={
  screen:{name:'Screen print',unit:9,setup:180,moq:25,days:7,best:'Bold logos in solid colours',look:'Crisp, opaque ink'},
@@ -990,16 +953,16 @@ const M={
 const TB=[1,10,20,50];const SIZES=['S','M','L','XL','XXL'];
 const FUL={one:{n:'Delivery in Dubai',d:'Booked courier, acceptance confirmed on arrival'},pick:{n:'Collect from the studio',d:'Pick up from Soho Merch in Dubai'}};
 const CT={sme:{n:'SME / creator',pay:'A deposit by payment link confirms the order; the balance is paid when you accept the goods.',docs:'Quote PDF, payment link, VAT invoice'},corp:{n:'Corporate',pay:'Raise a PO; we acknowledge it and invoice on credit terms once you accept delivery.',docs:'Formal quote, PO match, VAT invoice, delivery note'},gov:{n:'Government',pay:'PO with compliant documents, invoiced on credit terms after acceptance.',docs:'Formal quote, PO match, VAT invoice, delivery note'}};
-const DP={visual:{n:'Visualizer',d:'Your artwork as is. We generate the print-ready file and a founder checks it.',tier:''},adapt:{n:'Designer: adaptation',d:'Our designer adapts your artwork. Adaptation design tier (2.25×).',tier:'Adaptation'},new:{n:'Designer: new artwork',d:'New artwork or a campaign from our designer. New design tier (3×).',tier:'New'},reorder:{n:'Reorder',d:'Same signed artwork and spec as before. Nominal reorder fee.',tier:'Reorder'}};
+const DP={visual:{n:'Use my artwork',d:'We prepare the print-ready file from your artwork; a founder checks it.',tier:''},adapt:{n:'Adapt my logo',d:'Our designer adapts your artwork (Adaptation tier).',tier:'Adaptation'},new:{n:'Design it for me',d:'New artwork from our designer (New design tier).',tier:'New'}};
+const DEPOSIT=.1;
 const art=o=>Object.assign({kind:'none',logo:'badge',text:'SOHO',font:'sans',ink:'#f1ede6',scale:1,rot:0,pos:null,img:null},o);
-const DEF=()=>({product:'sohood',colour:'black',method:'screen',area:'front',brand:'SOHO STUDIO',fulfil:'one',view:'front',ctype:'sme',path:'visual',sample:false,
- areas:{front:art({kind:'logo',logo:'badge'}),chest:art({text:'SOHO',font:'serif'}),back:art({kind:'text',text:'MADE IN SOHO\nWORN EVERYWHERE'}),side:art({text:'S',font:'serif'})},
- sizes:{S:8,M:14,L:14,XL:8,XXL:2},one:40});
+const blankAreas=()=>({front:art(),chest:art(),back:art(),side:art(),lsl:art(),rsl:art()});
+const DEF=()=>({product:'sohood',colour:'black',method:'screen',area:'front',brand:'YOUR BRAND',fulfil:'one',view:'front',path:'visual',areas:blankAreas(),sizes:{S:4,M:8,L:8,XL:4,XXL:1},one:25});
 let S=DEF();
 
 /* ---------- pricing ---------- */
 const qtyOf=s=>P[s.product].one?(+s.one||0):SIZES.reduce((a,k)=>a+(+s.sizes[k]||0),0);
-const printed=s=>Object.keys(P[s.product].a).filter(a=>{const x=s.areas[a];return x.kind!=='none'&&!(x.kind==='upload'&&!x.img)});
+const printed=s=>Object.keys(P[s.product].a).filter(a=>{const x=s.areas[a];return x&&x.kind!=='none'&&!(x.kind==='upload'&&!x.img)});
 const tierIdx=q=>q>=50?3:q>=20?2:q>=10?1:0;
 function price(s,qo){const p=P[s.product],m=M[s.method],q=qo??qtyOf(s),areas=printed(s),ti=tierIdx(q),blank=p.t[ti];
  const deco=areas.reduce((a,k)=>a+m.unit*AREA_F[k],0),unit=blank+deco,setup=m.setup*areas.length,goods=unit*q+setup;
@@ -1062,7 +1025,7 @@ function loadG(k){if(G[k])return G[k];return G[k]=(async()=>{
  if(!im)throw new Error('image unavailable');const r=cutRaw(im);return fromCut(r.cv,r.med)})()}
 const hexLin=h=>{const n=parseInt(h.slice(1),16);return[toLin[n>>16],toLin[n>>8&255],toLin[n&255]]};
 const layer=document.createElement('canvas');layer.width=layer.height=N;const lx=layer.getContext('2d',{willReadFrequently:true});
-function areaRect(st,ak){const p=P[st.product],d=p.a[ak],a=st.areas[ak],art1=drawArt(a,st.method,st.brand);if(!art1)return null;const w=d[3]*N*a.scale,h=w*art1.height/art1.width;const pos=a.pos||[d[1],d[2]];return{cx:pos[0]*N,cy:pos[1]*N,w,h,rot:a.rot,art:art1,view:d[0]}}
+function areaRect(st,ak){const p=P[st.product],d=p.a[ak],a=st.areas[ak],art1=drawArt(a,st.method,st.brand);if(!art1)return null;const w=d[3]*N*a.scale,h=w*art1.height/art1.width;const pos=a.pos||[d[1],d[2]];return{cx:pos[0]*N,cy:pos[1]*N,w,h,rot:a.rot+(d[4]||0),art:art1,view:d[0]}}
 async function render(st,view,cv){
  const p=P[st.product],k=p.v[view]||p.v.front;let g;try{g=await loadG(k)}catch(e){return false}
  const x=cv.getContext('2d'),out=x.createImageData(N,N),d=out.data,C=hexLin(COL[st.colour]||'#ffffff');
@@ -1086,7 +1049,8 @@ async function render(st,view,cv){
 
 /* ---------- history ---------- */
 let hist=[],fut=[];
-function commit(){hist.push(JSON.stringify(S));if(hist.length>40)hist.shift();fut=[];$('#undoB').disabled=hist.length<2;$('#redoB').disabled=true}
+function fixAreas(st){const b=blankAreas();for(const k in b)if(!st.areas[k])st.areas[k]=b[k];return st}
+function commit(){fixAreas(S);hist.push(JSON.stringify(S));if(hist.length>40)hist.shift();fut=[];$('#undoB').disabled=hist.length<2;$('#redoB').disabled=true}
 function undo(){if(hist.length<2)return;fut.push(hist.pop());S=JSON.parse(hist[hist.length-1]);full();$('#redoB').disabled=!fut.length;$('#undoB').disabled=hist.length<2}
 function redo(){if(!fut.length)return;const s=fut.pop();hist.push(s);S=JSON.parse(s);full();$('#redoB').disabled=!fut.length;$('#undoB').disabled=hist.length<2}
 
@@ -1097,58 +1061,64 @@ const lumH=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&25
 function renderSw(host,list,cur,on){host.innerHTML=list.map(([n,h])=>`<button class="sw" style="background:${h}" title="${esc(n)}" aria-label="${esc(n)}" data-n="${esc(n)}" aria-pressed="${n===cur}"></button>`).join('');host.onclick=e=>{const b=e.target.closest('.sw');if(b)on(b.dataset.n)}}
 function setColour(n){if(S.colour===n)return;S.colour=n;const dk=lumH(COL[n])<.45;for(const k in S.areas){const a=S.areas[k];if(dk&&a.ink==='#111111')a.ink='#f1ede6';if(!dk&&(a.ink==='#f1ede6'||a.ink==='#ffffff'))a.ink='#111111'}commit();full()}
 function setProduct(k){if(k===S.product)return;S.product=k;const p=P[k];if(!p.cols.includes(S.colour)){S.colour=p.cols[0]}const dk=lumH(COL[S.colour])<.45;for(const a in S.areas){S.areas[a].pos=null;const x=S.areas[a];if(dk&&x.ink==='#111111')x.ink='#f1ede6';if(!dk&&(x.ink==='#f1ede6'||x.ink==='#ffffff'))x.ink='#111111'}if(!p.m.includes(S.method))S.method=p.m[0];if(!p.a[S.area])S.area=Object.keys(p.a)[0];if(S.view!=='3d'&&!p.v[S.view])S.view='front';if(p.one&&!S.one)S.one=40;commit();full()}
-function ui(){const p=P[S.product],a=S.areas[S.area];
- $('#pName').textContent=p.name;
+let OM='custom';
+const curS=()=>OM==='whole'?{...S,areas:blankAreas()}:S;
+function ui(){const p=P[S.product],a=S.areas[S.area]||art();
+ $('#pName').textContent=p.name;if(thumbs[S.product])$('#pThumb').src=thumbs[S.product];
  $('#pGrid').innerHTML=Object.entries(P).map(([k,v])=>`<button data-p="${k}" aria-pressed="${k===S.product}">${thumbs[k]?`<img src="${thumbs[k]}" alt="">`:'<span style="aspect-ratio:1;width:100%"></span>'}${esc(v.name)}</button>`).join('');
  $('#cName').textContent=S.colour.replace(/^./,c=>c.toUpperCase());renderSw($('#cSw'),p.cols.map(n=>[n,COL[n]]),S.colour,setColour);
- $('#aChips').innerHTML=Object.keys(p.a).map(k=>{const x=S.areas[k],has=x.kind!=='none'&&!(x.kind==='upload'&&!x.img);return`<button class="chip" data-a="${k}" aria-pressed="${k===S.area}">${has?'<span class="dot"></span>':''}${AREA_N[k]}</button>`}).join('');
+ $('#aChips').innerHTML=Object.keys(p.a).map(k=>{const x=S.areas[k],has=x&&x.kind!=='none'&&!(x.kind==='upload'&&!x.img);return`<button class="chip" data-a="${k}" aria-pressed="${k===S.area}">${has?'<span class="dot"></span>':''}${AREA_N[k]}</button>`}).join('');
  $('#aName').textContent=AREA_N[S.area];
  $$('#kSeg button').forEach(b=>pressed(b,b.dataset.k===a.kind));
  $('#kText').hidden=a.kind!=='text';$('#kLogo').hidden=a.kind!=='logo';$('#kUp').hidden=a.kind!=='upload';$('#kInk').hidden=!(a.kind==='text'||a.kind==='logo');$('#kAdj').hidden=a.kind==='none';
  if(document.activeElement!==$('#tTxt'))$('#tTxt').value=a.text;$('#tFont').value=a.font;$('#lBrand').textContent=S.brand;
- $('#lGrid').innerHTML=['badge','stack','star','script'].map(k=>`<button data-l="${k}" aria-pressed="${a.logo===k}" aria-label="${k} logo"><canvas width="160" height="160"></canvas></button>`).join('');
- $$('#lGrid button').forEach(b=>{const c=b.querySelector('canvas').getContext('2d');c.scale(160/1024,160/1024);drawLogo(c,b.dataset.l,getComputedStyle(document.body).color,S.brand)});
+ if(a.kind==='logo'){$('#lGrid').innerHTML=['badge','stack','star','script'].map(k=>`<button data-l="${k}" aria-pressed="${a.logo===k}" aria-label="${k} logo"><canvas width="160" height="160"></canvas></button>`).join('');
+ $$('#lGrid button').forEach(b=>{const c=b.querySelector('canvas').getContext('2d');c.scale(160/1024,160/1024);drawLogo(c,b.dataset.l,getComputedStyle(document.body).color,S.brand)})}
  renderSw($('#iSw'),INKS,(INKS.find(i=>i[1]===a.ink)||[''])[0],n=>{a.ink=INKS.find(i=>i[0]===n)[1];commit();full()});
  $('#sz').value=Math.round(a.scale*100);$('#szV').textContent=Math.round(a.scale*100)+'%';$('#rt').value=Math.round(a.rot*57.3);$('#rtV').textContent=Math.round(a.rot*57.3)+'°';
- $('#mth').innerHTML=Object.entries(M).map(([k,m])=>{const ok=p.m.includes(k);return`<button data-m="${k}" aria-pressed="${k===S.method}" ${ok?'':'disabled'}><b style="font-weight:500">${m.name}</b><span class="muted" style="font-size:13px;white-space:nowrap">${m.moq>1?'Min '+m.moq:'No minimum'}</span><small>${ok?m.best:'Not offered on '+esc(p.name)}</small></button>`}).join('');
+ $('#mName').textContent=M[S.method].name;
+ $('#mth').innerHTML=Object.entries(M).filter(([k])=>p.m.includes(k)).map(([k,m])=>`<button data-m="${k}" aria-pressed="${k===S.method}"><b style="font-weight:500">${m.name}</b><span class="muted" style="font-size:13px;white-space:nowrap">${m.moq>1?'Min '+m.moq:'No minimum'}</span><small>${m.best}</small></button>`).join('');
  $$('.vtools [data-v]').forEach(b=>{if(b.dataset.v==='back')b.hidden=!p.v.back;if(b.dataset.v!=='zoom')pressed(b,b.dataset.v===S.view)});if(S.view==='back'&&!p.v.back)S.view='front';
- summary();hero()}
-function summary(){if(!FUL[S.fulfil])S.fulfil='one';if(!CT[S.ctype])S.ctype='sme';if(!DP[S.path])S.path='visual';const p=P[S.product],r=price(S),m=M[S.method];
- $('#sTitle').textContent=p.name;$('#sSpec').textContent=`${p.kind}${p.gsm?', '+p.gsm+' GSM':''}, ${S.colour}. ${r.areas.length?m.name+' on '+r.areas.map(a=>AREA_N[a].toLowerCase()).join(' + '):'Blank, no decoration'}.`;
+ $$('#oTabs button').forEach(b=>pressed(b,b.dataset.o===OM));
+ summary();hero();if(OM==='whole'&&typeof wsRender==='function'&&wk!==S.product){wk=S.product;wCol=S.colour;wsRender()}}
+function summary(){if(!FUL[S.fulfil])S.fulfil='one';if(!DP[S.path])S.path='visual';const p=P[S.product],r=price(S),m=M[S.method],dp=DP[S.path];
+ $('#sBrand').textContent=S.brand&&S.brand!=='YOUR BRAND'?S.brand+' · custom printed':'Custom printed';
+ $('#sTitle').textContent=p.name;$('#sSpec').textContent=`${p.kind}${p.gsm?', '+p.gsm+' GSM':''}, ${S.colour}. ${r.areas.length?m.name+' on '+r.areas.map(a=>AREA_N[a].toLowerCase()).join(' + '):'Blank so far: pick an area and add artwork'}.`;
  const sz=$('#sizes'),keys=p.one?['One size']:SIZES;if(sz.dataset.k!==String(!!p.one)){sz.dataset.k=String(!!p.one);sz.innerHTML=keys.map(k=>`<label>${k}<input type="number" min="0" max="5000" inputmode="numeric" data-s="${k}" id="q-${k.replace(' ','')}"></label>`).join('')}
- keys.forEach(k=>{const i=sz.querySelector(`[data-s="${k}"]`);if(document.activeElement!==i)i.value=p.one?S.one:S.sizes[k]});
- $('#qTot').textContent=r.q+' pieces';
- $('#tiers').innerHTML=p.t.map((v,i)=>`<div class="${i===r.ti?'on':''}"><b>${v}</b>${['1–9','10–19','20–49','50+'][i]}</div>`).join('');
- $('#tier').innerHTML=r.next?`<div class="note">Add <b>${r.next.need}</b> more to reach ${r.next.at}+ and save <b>AED ${r.next.save}</b> per blank. <button id="bump">Add ${r.next.need}</button></div>`:r.q?'<div class="note">Best blank price unlocked at 50+.</div>':'';
+ keys.forEach(k=>{const i=sz.querySelector(`[data-s="${k}"]`);if(document.activeElement!==i)i.value=p.one?S.one:S.sizes[k]});$('#szd').hidden=!!p.one;
+ if(document.activeElement!==$('#qAll'))$('#qAll').value=r.q;
+ $('#qTot').textContent=p.one?'one size':'sizes '+SIZES.filter(z=>S.sizes[z]).map(z=>S.sizes[z]+' '+z).join(' · ');
+ const nx=r.next?`<p class="hint">Order <b>${r.next.at}+</b> and the blank drops to AED ${p.t[r.ti+1]}. <button id="bump">Add ${r.next.need}</button></p>`:'';
+ $('#pbox').innerHTML=r.q?`<div class="pp"><div><span class="lab muted">Per piece</span><strong>${aed(r.per)}</strong></div><div><span class="lab muted">Total incl. VAT</span><strong>${aed(r.total,0)}${dp.tier?'+':''}</strong></div></div><div class="dep">Pay a <b>10% deposit of ${aed(r.total*DEPOSIT,0)}</b> to confirm. The balance is due when you accept the goods.</div>${nx}`:'<p class="muted">Enter how many pieces you need.</p>';
  $('#moq').innerHTML=r.moq?`<div class="note warn">${m.name} starts at ${m.moq} pieces. <button id="toMoq">Make it ${m.moq}</button> or <button id="toAlt">switch to ${p.m.includes('dtf')?'DTF':'embroidery'}</button>.</div>`:'';
  $('#ful').innerHTML=Object.entries(FUL).map(([k,f])=>`<label><input type="radio" name="ful" value="${k}" ${S.fulfil===k?'checked':''}><span>${f.n}<small>${f.d}</small></span><b>${k==='one'?(r.goods>=2500?'Free':'AED 45'):'Free'}</b></label>`).join('');
- const rows=[[`Blank × ${r.q} at AED ${r.blank}`,r.blank*r.q],...(r.areas.length?[[`${m.name}, ${r.areas.length} area${r.areas.length>1?'s':''}`,r.deco*r.q]]:[]),...(r.setup?[[`Setup (${m.setup} × ${r.areas.length})`,r.setup]]:[]),[FUL[S.fulfil].n,r.ful],['VAT 5%',r.vat]];if(DP[S.path].tier)rows.splice(rows.length-2,0,[`Design fee, ${DP[S.path].tier} tier`,null]);
+ const rows=[[`Blank × ${r.q} at AED ${r.blank}`,r.blank*r.q],...(r.areas.length?[[`${m.name}, ${r.areas.length} area${r.areas.length>1?'s':''}`,r.deco*r.q]]:[]),...(r.setup?[[`Print setup (${m.setup} × ${r.areas.length})`,r.setup]]:[]),...(dp.tier?[[`Design fee, ${dp.tier} tier`,null]]:[]),[FUL[S.fulfil].n,r.ful],['VAT 5%',r.vat],['10% deposit to confirm',r.total*DEPOSIT]];
  $('#bd').innerHTML=rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${v==null?'Quoted':aed(v)}</dd></div>`).join('');
- $('#ctSeg').innerHTML=Object.entries(CT).map(([k,c])=>`<button data-ct="${k}" aria-pressed="${S.ctype===k}">${c.n}</button>`).join('');$('#ctPay').textContent=CT[S.ctype].pay;
- $('#dpL').innerHTML=Object.entries(DP).map(([k,d])=>`<button data-dp="${k}" aria-pressed="${S.path===k}"><b style="font-weight:500">${d.n}</b><span class="muted" style="font-size:13px;white-space:nowrap">${d.tier?'Design fee':'No design fee'}</span><small>${d.d}</small></button>`).join('');$('#smpC').checked=!!S.sample;
- $('#total').textContent=aed(r.total,0)+(DP[S.path].tier?'+':'');$('#per').textContent=r.q?`${aed(r.per)} per piece${DP[S.path].tier?', plus design fee':''}`:'Add quantities';
- const mk=addBiz(new Date(),S.path==='visual'||S.path==='reorder'?1:3),smp=addBiz(mk,S.sample?3:0),ready=addBiz(smp,1+r.days),arr=addBiz(ready,r.ship);
- $('#eta').innerHTML=r.q?`Mockup sign-off around <b>${fmtD(mk)}</b>${S.sample?`, sample by <b>${fmtD(smp)}</b>`:''}. Your run is ready <b>${fmtD(ready)}</b>${S.fulfil==='pick'?' to collect':`, delivered by <b>${fmtD(arr)}</b>`}.`:'Enter quantities to see dates.';
+ $('#dpL').innerHTML=Object.entries(DP).map(([k,d])=>`<button data-dp="${k}" aria-pressed="${S.path===k}"><b style="font-weight:500">${d.n}</b><span class="muted" style="font-size:13px;white-space:nowrap">${d.tier?'Design fee':'Included'}</span><small>${d.d}</small></button>`).join('');
+ const mk=addBiz(new Date(),S.path==='visual'?1:3),ready=addBiz(mk,1+r.days),arr=addBiz(ready,r.ship);
+ $('#eta').innerHTML=r.q?`Mockup to sign off around <b>${fmtD(mk)}</b>. Printing takes 7–10 working days after sign-off${S.fulfil==='pick'?'; we tell you when it’s ready to collect':', then we deliver'}.`:'Enter quantities to see dates.';
  $('#mQty').textContent=`${r.q} pcs · ${aed(r.per)} each`;$('#mTot').textContent=aed(r.total,0)}
 let heroK='sohood';
-function heroSt(k){const p=P[k];return{...S,product:k,method:p.m.includes(S.method)?S.method:p.m[0]}}
-function hero(){const p=P[heroK],st=heroSt(heroK),r=price(st,50);$('#heroTagLab').textContent=`${p.name}, 50 pieces${r.areas.length?', '+M[st.method].name.toLowerCase():''}`;$('#heroPrice').textContent=aed(r.unit+r.setup/50);$('#heroEta').textContent=`per piece incl. decoration. Blank alone AED ${p.t[3]}.`;
- if(document.activeElement!==$('#heroBrand'))$('#heroBrand').value=S.brand}
+function heroSt(k){const p=P[k];return{...S,product:k,areas:blankAreas(),method:p.m.includes(S.method)?S.method:p.m[0]}}
+function hero(){const p=P[heroK],st=heroSt(heroK),r=price(st,50);$('#heroTagLab').textContent=`${p.name}, 50 pieces${r.areas.length?', '+M[st.method].name.toLowerCase():''}`;$('#heroPrice').textContent=aed(r.unit+r.setup/50);$('#heroEta').textContent=`per piece for the blank. Printing from AED 9 per area.`;
+ if(document.activeElement!==$('#heroBrand'))$('#heroBrand').value=S.brand==='YOUR BRAND'?'':S.brand}
 let rq=0,busy=false,again=false;
 const fcv=document.createElement('canvas'),bcv=document.createElement('canvas'),tmpc=document.createElement('canvas');[fcv,bcv,tmpc].forEach(c=>{c.width=c.height=N});
 async function render3d(){const p=P[S.product];const g=await loadG(p.v.front).catch(()=>null);if(!g||!window.SM3D)return;const gb=p.v.back?await loadG(p.v.back).catch(()=>null):null;
- await render(S,'front',fcv);
+ const S0=curS();await render(S0,'front',fcv);
  const bx=bcv.getContext('2d'),tx=tmpc.getContext('2d');bx.clearRect(0,0,N,N);
- if(gb){await render(S,'back',bcv)}else{tx.clearRect(0,0,N,N);const st={...S,areas:{front:art(),chest:art(),back:art(),side:art()}};await render(st,'front',tmpc);bx.save();bx.scale(-1,1);bx.filter='brightness(.9)';bx.drawImage(tmpc,-N,0);bx.restore();bx.filter='none'}
+ if(gb){await render(S0,'back',bcv)}else{tx.clearRect(0,0,N,N);const st={...S,areas:blankAreas()};await render(st,'front',tmpc);bx.save();bx.scale(-1,1);bx.filter='brightness(.9)';bx.drawImage(tmpc,-N,0);bx.restore();bx.filter='none'}
  window.SM3D.update(p.v.front,fcv,bcv,g,gb)}
 function refresh(){if(rq)return;rq=requestAnimationFrame(async()=>{rq=0;if(busy){again=true;return}busy=true;
- try{if(!$('#view-studio').hidden){if(S.view==='3d')await render3d();else await render(S,S.view,$('#stCv'))}else heroLater()}finally{busy=false}if(again){again=false;refresh()}})}
+ try{if(!$('#view-studio').hidden){if(S.view==='3d')await render3d();else await render(curS(),S.view,$('#stCv'))}else heroLater()}finally{busy=false}if(again){again=false;refresh()}})}
 function full(){ui();refresh()}
 
 // events
-$('#pGrid').onclick=e=>{const b=e.target.closest('[data-p]');if(b)setProduct(b.dataset.p)};
+const pickOpen=o=>{$('#pGrid').hidden=!o;$('#pickT').setAttribute('aria-expanded',o);$('#pickL').textContent=o?'Hide products':'All products';$('.pick').classList.toggle('open',o)};
+$('#pickT').onclick=()=>pickOpen($('#pGrid').hidden);
+$('#pGrid').onclick=e=>{const b=e.target.closest('[data-p]');if(b){setProduct(b.dataset.p);pickOpen(false)}};
 $('#aChips').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;S.area=b.dataset.a;const v=P[S.product].a[S.area][0];if(S.view!=='3d'&&v!==S.view)setView(v);ui()};
-$('#kSeg').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;S.areas[S.area].kind=b.dataset.k;if(b.dataset.k==='upload'&&!S.areas[S.area].img)setTimeout(()=>$('#file').click(),0);const v=P[S.product].a[S.area][0];if(S.view!=='3d'&&v!==S.view)setView(v);commit();full()};
+$('#kSeg').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;S.areas[S.area].kind=b.dataset.k;if(b.dataset.k==='text'&&(!S.areas[S.area].text||S.areas[S.area].text==='SOHO'))S.areas[S.area].text=S.brand;if(b.dataset.k==='upload'&&!S.areas[S.area].img)setTimeout(()=>$('#file').click(),0);const v=P[S.product].a[S.area][0];if(S.view!=='3d'&&v!==S.view)setView(v);commit();full()};
 let tT;$('#tTxt').oninput=e=>{S.areas[S.area].text=e.target.value.slice(0,60);clearTimeout(tT);tT=setTimeout(()=>{refresh();ui()},120)};$('#tTxt').onchange=commit;
 $('#tFont').onchange=e=>{S.areas[S.area].font=e.target.value;commit();full()};
 $('#lGrid').onclick=e=>{const b=e.target.closest('[data-l]');if(b){S.areas[S.area].logo=b.dataset.l;commit();full()}};
@@ -1159,19 +1129,25 @@ $('#mth').onclick=e=>{const b=e.target.closest('[data-m]');if(b&&!b.disabled){S.
 $('#sizes').oninput=e=>{const i=e.target.closest('input');if(!i)return;const v=Math.max(0,Math.min(5000,parseInt(i.value)||0));if(P[S.product].one)S.one=v;else S.sizes[i.dataset.s]=v;summary();hero()};
 $('#sizes').addEventListener('change',commit);
 $('#ful').onchange=e=>{S.fulfil=e.target.value;commit();summary()};
-$('#ctSeg').onclick=e=>{const b=e.target.closest('[data-ct]');if(b){S.ctype=b.dataset.ct;commit();summary()}};
 $('#dpL').onclick=e=>{const b=e.target.closest('[data-dp]');if(b){S.path=b.dataset.dp;commit();summary()}};
-$('#smpC').onchange=e=>{S.sample=e.target.checked;commit();summary()};
+const splitQ=q=>{const w=[.15,.3,.3,.17,.08],o={};SIZES.forEach((z,i)=>o[z]=Math.floor(q*w[i]));let r=q-Object.values(o).reduce((a,b)=>a+b,0);for(const z of['M','L','S','XL','XXL']){if(r<=0)break;o[z]++;r--}return o};
+const setTotal=n=>{n=Math.max(0,Math.min(5000,n|0));if(P[S.product].one)S.one=n;else S.sizes=splitQ(n);commit();summary();hero()};
+$('#qAll').oninput=e=>{const n=Math.min(5000,parseInt(e.target.value)||0);if(P[S.product].one)S.one=n;else S.sizes=splitQ(n);summary();hero()};$('#qAll').onchange=()=>commit();
+$('#qMinus').onclick=()=>setTotal(qtyOf(S)-10);$('#qPlus').onclick=()=>setTotal(qtyOf(S)+10);
+function setMode(o){OM=o;document.body.classList.toggle('o-whole',o==='whole');$('#sHint').textContent=o==='whole'?'Plain blank, no printing. Enter sizes and colours on the right.':'Pick an area and add artwork. Drag it to move; double-click to zoom into the fabric.';$('#oCustom').hidden=o==='whole';$('#oWhole').hidden=o!=='whole';if(o==='whole'){if(S.view==='3d')setView('front');wk=S.product;wCol=S.colour;wsRender()}ui();refresh()}
+$('#oTabs').onclick=e=>{const b=e.target.closest('[data-o]');if(b)setMode(b.dataset.o)};
 document.addEventListener('click',e=>{const id=e.target.id;
- if(id==='bump'){const r=price(S);if(P[S.product].one)S.one+=r.next.need;else S.sizes.M+=r.next.need;commit();summary()}
+ if(id==='bump'){const r=price(S);setTotal(r.next.at);return}
  if(id==='toMoq'){const need=M[S.method].moq-qtyOf(S);if(P[S.product].one)S.one+=need;else S.sizes.M+=need;commit();summary()}
  if(id==='toAlt'){S.method=P[S.product].m.includes('dtf')?'dtf':'emb';commit();full()}});
 const readFile=f=>{if(!f||!/^image\//.test(f.type))return;if(f.size>6e6){$('#sHint').textContent='That file is over 6 MB. Try a smaller PNG or an SVG.';return}const r=new FileReader();r.onload=()=>{S.areas[S.area].img=r.result;S.areas[S.area].kind='upload';commit();full()};r.readAsDataURL(f)};
 $('#file').onchange=e=>readFile(e.target.files[0]);
 const dz=$('#drop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));dz.addEventListener('drop',e=>readFile(e.dataTransfer.files[0]));
-$('#heroBrand').oninput=e=>{S.brand=e.target.value.toUpperCase();const f=S.areas.front;if(f.kind==='text')f.text=S.brand;heroLater(260)};
+$('#heroBrand').oninput=e=>{S.brand=(e.target.value||'YOUR BRAND').toUpperCase();const f=S.areas.front;if(f.kind==='text')f.text=S.brand};
 $('#heroBrand').onchange=()=>{commit();ui()};
-$('#undoB').onclick=undo;$('#redoB').onclick=redo;$('#resetB').onclick=()=>{S=DEF();commit();full()};
+$('#heroGo').onclick=()=>{S.brand=($('#heroBrand').value||'YOUR BRAND').toUpperCase();$('#dname').value=S.brand.replace(/\b\w/g,c=>c).slice(0,30)+' merch';commit();go('studio');full()};
+$('#heroBrand').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#heroGo').click()}});
+$('#undoB').onclick=undo;$('#redoB').onclick=redo;$('#resetB').onclick=()=>{const b=S.brand;S=DEF();S.brand=b;commit();full()};
 document.addEventListener('keydown',e=>{if($('#view-studio').hidden||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo()}});
 
 // stage: views, drag, zoom, tilt
@@ -1184,7 +1160,7 @@ function setView(v){if(v===S.view||(v!=='3d'&&!P[S.product].v[v]))return;const t
 addEventListener('sm3d-ready',()=>{if(S.view==='3d'){window.SM3D.show();refresh()}});
 $$('.vtools button').forEach(b=>b.onclick=()=>{if(b.dataset.v==='zoom'){if(S.view==='3d'){window.SM3D&&window.SM3D.zoom();return}const z=stg.classList.toggle('zoom');pressed(b,z);if(z)cv.style.transformOrigin='50% 40%'}else setView(b.dataset.v)});
 const cpos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*N,(e.clientY-r.top)/r.height*N]};
-function hit(px,py){for(const ak of printed(S).reverse()){const r=areaRect(S,ak);if(!r)continue;const pv=P[S.product].a[ak][0];if(pv!==S.view)continue;const dx=px-r.cx,dy=py-r.cy,c=Math.cos(-r.rot),s=Math.sin(-r.rot),u=dx*c-dy*s,v=dx*s+dy*c;if(Math.abs(u)<=r.w/2+8&&Math.abs(v)<=r.h/2+8)return{ak,ox:dx,oy:dy}}return null}
+function hit(px,py){if(OM==='whole')return null;for(const ak of printed(S).reverse()){const r=areaRect(S,ak);if(!r)continue;const pv=P[S.product].a[ak][0];if(pv!==S.view)continue;const dx=px-r.cx,dy=py-r.cy,c=Math.cos(-r.rot),s=Math.sin(-r.rot),u=dx*c-dy*s,v=dx*s+dy*c;if(Math.abs(u)<=r.w/2+8&&Math.abs(v)<=r.h/2+8)return{ak,ox:dx,oy:dy}}return null}
 let drag=null;
 cv.addEventListener('pointerdown',e=>{if(stg.classList.contains('zoom'))return;const [px,py]=cpos(e);const h=hit(px,py);if(!h)return;drag=h;S.area=h.ak;ui();cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';tilt.style.transform='none'});
 cv.addEventListener('pointermove',e=>{const [px,py]=cpos(e);if(!drag){if(!stg.classList.contains('zoom'))cv.style.cursor=hit(px,py)?'grab':'';return}const d=P[S.product].a[drag.ak];const a=S.areas[drag.ak];const nx=Math.max(.12,Math.min(.88,(px-drag.ox)/N)),ny=Math.max(.08,Math.min(.92,(py-drag.oy)/N));a.pos=[nx,ny];refresh()});
@@ -1193,36 +1169,55 @@ cv.addEventListener('dblclick',e=>{const z=stg.classList.toggle('zoom');const r=
 stg.addEventListener('pointermove',e=>{if(S.view==='3d')return;if(stg.classList.contains('zoom')){const r=cv.getBoundingClientRect();cv.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`;return}if(drag||RM||e.pointerType!=='mouse')return;const r=stg.getBoundingClientRect();const fx=(e.clientX-r.left)/r.width-.5,fy=(e.clientY-r.top)/r.height-.5;tilt.style.transform=`rotateY(${fx*8}deg) rotateX(${-fy*6}deg)`});
 stg.addEventListener('pointerleave',()=>{tilt.style.transform='none'});
 
-// saved designs
-const LS='sohomerch-designs';const loadSaved=()=>{try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch{return[]}};
+// save = sign up (accounts live in the client portal)
 const shot=(px)=>{const c=document.createElement('canvas');c.width=c.height=px;const x=c.getContext('2d');x.fillStyle='#e4ddd1';x.fillRect(0,0,px,px);x.drawImage(cv,0,0,px,px);return c.toDataURL('image/jpeg',.85)};
-function renderSaved(){const L=loadSaved(),ul=$('#saved');ul.innerHTML=L.length?L.map((d,i)=>`<li><img alt=""><span><span class="nm"></span><small>${esc(P[d.s.product]?.name||'')} · ${esc(d.date)}</small></span><span style="display:flex;gap:4px"><button class="tb" data-load="${i}">Open</button><button class="tb" data-re="${i}">Reorder</button><button class="tb" data-del="${i}" aria-label="Delete">×</button></span></li>`).join(''):'<li style="grid-template-columns:1fr;padding:12px" class="muted">Nothing saved yet. Save a design to come back to it.</li>';ul.querySelectorAll('li').forEach((li,i)=>{if(!L[i])return;li.querySelector('.nm').textContent=L[i].name;li.querySelector('img').src=L[i].thumb||''})}
-$('#saveB').onclick=()=>{const L=loadSaved();const d={name:$('#dname').value.slice(0,40)||'Untitled design',s:S,date:fmtD(new Date()),thumb:shot(140)};L.unshift(d);try{localStorage.setItem(LS,JSON.stringify(L.slice(0,12)));$('#saveB').textContent='Saved'}catch{try{d.s=JSON.parse(JSON.stringify(S));for(const a in d.s.areas)d.s.areas[a].img=null;localStorage.setItem(LS,JSON.stringify(L.slice(0,12)));$('#saveB').textContent='Saved without upload'}catch{$('#saveB').textContent='Storage full'}}setTimeout(()=>$('#saveB').textContent='Save design',1600);renderSaved()};
-$('#saved').onclick=e=>{const L=loadSaved(),lo=e.target.closest('[data-load]'),de=e.target.closest('[data-del]');if(lo){const d=L[+lo.dataset.load];S=Object.assign(DEF(),JSON.parse(JSON.stringify(d.s)));$('#dname').value=d.name;commit();full()}const re=e.target.closest('[data-re]');if(re){const d=L[+re.dataset.re];S=Object.assign(DEF(),JSON.parse(JSON.stringify(d.s)));S.path='reorder';$('#dname').value=d.name;commit();full();setTimeout(openProof,RM?0:350)}if(de){L.splice(+de.dataset.del,1);try{localStorage.setItem(LS,JSON.stringify(L))}catch{}renderSaved()}};
+function renderSaved(){}
+$('#saveB').onclick=()=>{$('#suB').value=S.brand==='YOUR BRAND'?'':S.brand;$('#suMsg').textContent='';$('#sModal').hidden=false};
+$('#suX').onclick=()=>$('#sModal').hidden=true;$('#sModal').onclick=e=>{if(e.target.id==='sModal')$('#sModal').hidden=true};
+$('#suF').onsubmit=e=>{e.preventDefault();$('#suMsg').textContent='Prototype: live, this creates your account and saves “'+($('#dname').value||'My merch')+'” to your client portal, where you can reorder it later.'};
 
-// brief → quote → sign-off modal
+// quote basket: every designed item, custom or wholesale, lands here
+const QK='sohomerch-quote';let QB=[];try{QB=JSON.parse(localStorage.getItem(QK)||'[]')}catch{}
+const qSave=()=>{try{localStorage.setItem(QK,JSON.stringify(QB))}catch{try{localStorage.setItem(QK,JSON.stringify(QB.map(i=>({...i,thumb:''}))))}catch{}}};
+function qTotals(){const goods=QB.reduce((a,i)=>a+i.goods,0),del=QB.length&&QB.some(i=>i.fulfil!=='pick')?(goods>=2500?0:45):0,sub=goods+del,vat=sub*.05,total=sub+vat;return{goods,del,vat,total,dep:total*DEPOSIT,q:QB.reduce((a,i)=>a+i.q,0)}}
+function qRender(){const t=qTotals();$('#qN').textContent=QB.length;$('#qOpen').classList.toggle('has',QB.length>0);$$('[data-qcount]').forEach(e=>{e.textContent=QB.length;e.closest('[data-qwrap]')&&(e.closest('[data-qwrap]').hidden=!QB.length)});
+ const b=$('#qbox');b.hidden=!QB.length;if(!QB.length)return;
+ b.innerHTML=`<div class="qh"><span class="lab">Your quote · ${QB.length} item${QB.length>1?'s':''}</span><b>${aed(t.total,0)}</b></div><ul>${QB.map((i,n)=>`<li><img alt="" src="${i.thumb||''}"><span><b>${i.q} × ${esc(i.name)}</b><small>${esc(i.desc)}</small></span><button class="x" data-qdel="${n}" aria-label="Remove ${esc(i.name)}">×</button></li>`).join('')}</ul><button class="btn" id="qGo" style="width:100%"><span class="r"><span>Review and request quote</span><span>Review and request quote</span></span></button>`}
+function addCustom(){const r=price(S),p=P[S.product],m=M[S.method];if(!r.q){$('#qAll').focus();return false}
+ QB.push({kind:'custom',name:p.name,q:r.q,goods:r.goods,fulfil:S.fulfil,per:r.per,tier:DP[S.path].tier,desc:`${S.colour} · ${r.areas.length?m.name.toLowerCase()+' on '+r.areas.map(a=>AREA_N[a].toLowerCase()).join(', '):'blank'} · ${aed(r.goods/r.q)} each`,thumb:shot(120),s:JSON.parse(JSON.stringify({...S,areas:Object.fromEntries(Object.entries(S.areas).map(([k,v])=>[k,{...v,img:v.img&&v.img.length<200000?v.img:null}]))}))});
+ qSave();qRender();return true}
+function flash(el,t){const o=el.innerHTML;el.innerHTML=`<span class="r"><span>${t}</span><span>${t}</span></span>`;el.disabled=true;setTimeout(()=>{el.innerHTML=o;el.disabled=false},1400)}
+$('#addQ').onclick=()=>{if(addCustom())flash($('#addQ'),'Added to your quote')};
+$('#mProof').onclick=()=>{if(OM==='whole'){$('#wsBuy').click();return}if(addCustom())openProof()};
+$('#qbox').onclick=e=>{const d=e.target.closest('[data-qdel]');if(d){QB.splice(+d.dataset.qdel,1);qSave();qRender()}if(e.target.closest('#qGo'))openProof()};
+$('#qOpen').onclick=()=>{if(!QB.length){if(OM==='whole')$('#wsBuy').click();else addCustom()}if(QB.length)openProof()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-qopen]')){e.preventDefault();go('studio');setTimeout(()=>{if(QB.length)openProof()},300)}});
+qRender();
+
+// quote request → sign-off modal
 let signed=null;
-function openProof(){const r=price(S);if(!r.q){$('#sizes input').focus();return}
- const m=M[S.method],dp=DP[S.path],ct=CT[S.ctype];signed=null;
- $('#mImg').src=shot(400);$('#mMsg').textContent='';$('#mVer').textContent=`Quote v1 · ${ct.n} · draft`;
- $('#mSum').innerHTML=`<b>${r.q} × ${esc(P[S.product].name)}</b> (${SKU[S.product]}) in ${esc(S.colour)}${r.areas.length?`, ${esc(m.name.toLowerCase())} on ${r.areas.map(a=>AREA_N[a].toLowerCase()).join(', ')}`:', blank'}. Design path: ${esc(dp.n.toLowerCase())}.`;
- const rows=[[`Blank × ${r.q} at AED ${r.blank} (${['1–9','10–19','20–49','50+'][r.ti]} tier)`,r.blank*r.q],...(r.areas.length?[[`${m.name}, ${r.areas.length} area${r.areas.length>1?'s':''}`,r.deco*r.q]]:[]),...(r.setup?[['Setup',r.setup]]:[]),...(dp.tier?[[`Design fee, ${dp.tier} tier`,null]]:[]),...(S.sample?[['Physical sample',null]]:[]),[FUL[S.fulfil].n,r.ful],['VAT 5%',r.vat]];
- $('#mBd').innerHTML=rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${v==null?'Quoted':aed(v)}</dd></div>`).join('')+`<div style="border-top:1px solid var(--line);padding-top:8px"><dt style="color:inherit"><b style="font-weight:500">Total incl. VAT</b></dt><dd><b style="font-weight:500">${aed(r.total,0)}${dp.tier||S.sample?' + quoted items':''}</b></dd></div>`;
- $('#mPay').innerHTML=`<b style="font-weight:500">${esc(ct.n)} terms.</b> ${esc(ct.pay)} Documents: ${esc(ct.docs)}.`;
- const t0=new Date(),q=addBiz(t0,1),pay=addBiz(q,1),mk=addBiz(pay,S.path==='visual'||S.path==='reorder'?1:3),smp=addBiz(mk,3),start=addBiz(S.sample?smp:mk,1),qc=addBiz(start,Math.max(1,r.days-1)),land=addBiz(qc,1+r.ship);
- const L=[[t0,'you','Brief received','Sizes, artwork and client type saved; every WhatsApp and email links to this order'],[q,'','Quote approved and sent','Drafted by the quote agent, margin-checked and approved by a founder'],[pay,'you',S.ctype==='sme'?'Deposit paid':'PO acknowledged','Blanks reserved by size the moment you confirm'],[mk,'you','Mockup signed off',dp.tier?'Designer versions with your comments; each round counts against the tier':'Print-ready file from your artwork, checked by a founder'],...(S.sample?[[smp,'you','Sample approved','One piece made, photographed and signed off; a rejected sample goes back to design']]:[]),[start,'','Production','Job sheet with your signed file goes to the decoration partner'],[qc,'','QC & pack','Counted and checked against your signed mockup'],[land,'you',S.fulfil==='pick'?'Collected and invoiced':'Delivered and invoiced',S.ctype==='sme'?'You accept the goods and pay the balance':'You accept the goods and credit terms start']];
- $('#mTl').innerHTML=L.map(([d,c,t,s2])=>`<li class="${c}"><time>${fmtD(d)}</time><i></i><span><b>${t}</b><small>${s2}</small></span></li>`).join('');
+function openProof(){if(!QB.length)return;const t=qTotals();signed=null;
+ $('#mVer').textContent=`Quote request · ${QB.length} item${QB.length>1?'s':''} · ${t.q} pieces`;$('#mMsg').textContent='';
+ $('#mItems').innerHTML=QB.map((i,n)=>`<li><img alt="" src="${i.thumb||''}"><span><b>${i.q} × ${esc(i.name)}</b><small>${esc(i.desc)}</small><em>${aed(i.goods,0)}</em></span><button class="x" data-mdel="${n}" aria-label="Remove">×</button></li>`).join('');
+ const rows=[['Items',t.goods],...(QB.some(i=>i.tier)?[['Design fee','Quoted']]:[]),['Delivery in Dubai',t.del?t.del:'Free'],['VAT 5%',t.vat]];
+ $('#mBd').innerHTML=rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${typeof v==='string'?v:aed(v)}</dd></div>`).join('')+`<div style="border-top:1px solid var(--line);padding-top:8px"><dt style="color:inherit"><b style="font-weight:500">Total incl. VAT</b></dt><dd><b style="font-weight:500">${aed(t.total,0)}</b></dd></div>`;
+ $('#mDep').innerHTML=`<span class="lab">To confirm your order</span><b>10% deposit: ${aed(t.dep,0)}</b><span>We accept the order once the deposit is paid. The balance of ${aed(t.total-t.dep,0)} is due when you accept the goods.</span>`;
+ const t0=new Date(),q=addBiz(t0,1),pay=addBiz(q,1),mk=addBiz(pay,1),pick=addBiz(mk,1),done=addBiz(pick,8),land=addBiz(done,1);
+ const L=[[t0,'you','Quote requested','Every WhatsApp and email links to this request'],[q,'','Quote approved and sent','Checked by a founder before it reaches you'],[pay,'you','10% deposit paid','Your order is accepted and the blanks are reserved'],[mk,'you','Mockup signed off','Comments go straight to the designer; the founders stay in the loop'],[pick,'','Warehouse picks your blanks','Sent to the printer automatically'],[done,'','Printing done','You get updates while it prints; usually 7–10 working days'],[land,'you','Packed: delivered or ready to collect','You accept the goods and pay the balance']];
+ $('#mTl').innerHTML=L.map(([d,c,tt,s2])=>`<li class="${c}"><time>${fmtD(d)}</time><i></i><span><b>${tt}</b><small>${s2}</small></span></li>`).join('');
  paintSign();$('#modal').hidden=false;$('#mClose').focus()}
-function paintSign(){const el=$('#mSign');el.classList.toggle('ok',!!signed);el.innerHTML=signed?`<b style="font-weight:500">Mockup v1 signed off</b><span class="muted">By you, ${esc(signed)}. This exact file goes to production, and a reorder copies it.</span>`:`<span><b style="font-weight:500">Mockup v1</b><br><span class="muted">Approvals are explicit, timestamped and tied to this version.</span></span><button class="btn" id="signB"><span class="r"><span>Sign off v1</span><span>Sign off v1</span></span></button>`}
+$('#mItems').onclick=e=>{const d=e.target.closest('[data-mdel]');if(d){QB.splice(+d.dataset.mdel,1);qSave();qRender();if(QB.length)openProof();else $('#modal').hidden=true}};
+$('#mMore').onclick=()=>{$('#modal').hidden=true;go('studio');const b=S.brand;S=DEF();S.brand=b;commit();full();pickOpen(true)};
+function paintSign(){const el=$('#mSign');el.classList.toggle('ok',!!signed);el.innerHTML=signed?`<b style="font-weight:500">Mockup v1 signed off</b><span class="muted">By you, ${esc(signed)}. This exact file goes to the printer.</span>`:`<span><b style="font-weight:500">Mockups v1</b><br><span class="muted">Approvals are explicit, timestamped and tied to this version.</span></span><button class="btn" id="signB"><span class="r"><span>Sign off v1</span><span>Sign off v1</span></span></button>`}
 document.addEventListener('click',e=>{if(e.target.closest('#signB')){signed=new Date().toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});paintSign()}});
-$('#proofB').onclick=openProof;$('#mProof').onclick=openProof;
 $('#mClose').onclick=()=>$('#modal').hidden=true;$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').hidden=true};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').hidden=true});
-$('#mConfirm').onclick=()=>{$('#mMsg').textContent='This prototype doesn’t send anything. Live, the quote agent drafts quote v1 into the founders’ approval queue, and you get it once approved.'};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#modal').hidden=true;$('#sModal').hidden=true}});
+$('#mConfirm').onclick=()=>{$('#mMsg').textContent='Prototype: nothing is sent. Live, this lands in the founders’ approval queue; once approved you get the quote and a link to pay the 10% deposit.'};
 
 /* ---------- home content ---------- */
 $('#marq').innerHTML=(t=>t+t)(['F&B','Startups','Events','Universities','Health & Fitness','Lifestyle Communities','Oatly','Higher Colleges of Technology','Alserkal'].map(x=>`<span>${esc(x)}</span>`).join(''));
-function cards(){$('#cards').innerHTML=Object.entries(P).map(([k,v])=>`<button class="pc rv in" data-open="${k}"><div class="img">${thumbs[k]?`<img src="${thumbs[k]}" alt="Mockup of the ${esc(v.name)}">`:'<span class="ph lab">Rendering…</span>'}</div><div class="meta"><span class="lab muted">${esc(v.kind)}${v.gsm?' · '+v.gsm+' GSM':''} · ${esc(v.fit)}</span><h3>${esc(v.name)}</h3><span class="price"><span>From <b style="font-weight:500">AED ${v.t[0]}</b> <span class="muted" style="font-size:13px">· AED ${v.t[3]} at 50+</span></span><span class="dots">${v.cols.map(c=>`<i style="background:${COL[c]}" title="${esc(c)}"></i>`).join('')}</span></span></div></button>`).join('')}
+const LIFE={allday:'rug',ohso:'bike',crop:'crossing',long:'backdrop',club:'stool',clique:'jacket-back',sohood:'chair',zip:'subway',snap:'car-cap'};
+function cards(){$('#cards').innerHTML=Object.entries(P).map(([k,v])=>`<button class="pc rv in" data-open="${k}"><div class="img"><span class="ap">${thumbs[k]?`<img src="${thumbs[k]}" alt="The ${esc(v.name)}, blank">`:'<span class="ph lab">Rendering…</span>'}</span><img class="mdl" src="img/life/${LIFE[k]}.webp" alt="" loading="lazy"><span class="mt">${esc(v.name)} · hover for the blank</span></div><div class="meta"><span class="lab muted">${esc(v.kind)}${v.gsm?' · '+v.gsm+' GSM':''} · ${esc(v.fit)}</span><h3>${esc(v.name)}</h3><span class="price"><span>From <b style="font-weight:500">AED ${v.t[0]}</b> <span class="muted" style="font-size:13px">· AED ${v.t[3]} at 50+</span></span><span class="dots">${v.cols.map(c=>`<i style="background:${COL[c]}" title="${esc(c)}"></i>`).join('')}</span></span></div></button>`).join('')}
 cards();
 $('#cards').onclick=e=>{const b=e.target.closest('[data-open]');if(b){setProduct(b.dataset.open);go('studio')}};
 const TL=['1–9','10–19','20–49','50+'];
@@ -1230,28 +1225,28 @@ function ptab(){$('#pt').innerHTML=`<div class="r h" role="row"><div role="colum
 ptab();
 $('#pt').onclick=e=>{const b=e.target.closest('[data-open]');if(b){setProduct(b.dataset.open);go('studio')}};
 (()=>{const d=Object.values(P).map(v=>1-v.t[3]/v.t[0]);$('#prTitle').textContent=`Order 50+ and blanks cost ${Math.round(Math.min(...d)*100)}–${Math.round(Math.max(...d)*100)}% less per piece`})();
-$('#dec').innerHTML=Object.values(M).map(m=>`<div><span class="lab muted">Decoration</span><b>${m.name}</b><span class="p">+AED ${m.unit}</span><span class="muted">per print · ${m.setup?'setup AED '+m.setup:'no setup'} · ${m.moq>1?'min '+m.moq:'no minimum'}</span></div>`).join('');
+$('#dec').innerHTML=Object.values(M).map(m=>`<div><span class="lab muted">Printing</span><b>${m.name}</b><span class="p">+AED ${m.unit}</span><span class="muted">per print · ${m.setup?'setup AED '+m.setup:'no setup'} · ${m.moq>1?'min '+m.moq:'no minimum'}</span></div>`).join('');
 /* ---------- service blueprint (from the client's AI OS brief, 3 Nov 2026) ---------- */
 const IC=['<path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 21l2.2-5.2A8.4 8.4 0 1 1 21 11.5z"/>','<path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h6M9 17h6"/>','<path d="M3 12V3h9l9 9-9 9zM7.5 7.5h.01"/>','<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>','<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>','<path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3a4 4 0 0 1-8 0z"/>','<path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/>','<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11l2 2 4-4"/>','<path d="M3 7h12v9H3zM15 10h4l2 3v3h-6M7 18.5a1.5 1.5 0 1 0 0 .01M17 18.5a1.5 1.5 0 1 0 0 .01"/>','<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>','<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>','<path d="M3 4h18v16H3zM3 9h18M3 14h18M9 4v16M15 4v16"/>','<path d="M3 4h2l2.5 11h11L21 7H6.2M9 20h.01M18 20h.01"/>','<path d="M21 8 12 3 3 8v13h18zM3 8l9 5 9-5M12 13v8"/>'];
 const FL={
  custom:{n:'Custom order',loops:'Two loops. Design and mockup repeats until the client signs off, and every round counts against the design tier. The physical sample runs only on request, mostly for large or new-design orders; a rejected sample goes back to design.',S:[
   {t:'Enquire',ch:'WhatsApp · LinkedIn',ic:0,cu:'Gets in touch on WhatsApp, LinkedIn, Instagram, email, the site, or through a referral.',fr:'A fast first reply, the lookbook and a brand profile.',bk:'Lead logged and tagged with client type, segment and source.',ai:'Brief-to-Quote links every message to one order, whatever the channel.',sy:'Shared inbox, LinkedIn',ev:'Lookbook PDF'},
-  {t:'Brief',ch:'Guided brief',ic:1,cu:'Fills in the guided brief, or answers a few questions on WhatsApp.',fr:'Guided brief: SKU, colour, decoration, placement and deadline.',bk:'Feasibility checked against stock and decorator lead times.',ai:'Brief-to-Quote extracts the brief and asks only for what is missing.',sy:'Catalogue, size guide, live stock',ev:'Completed brief'},
-  {t:'Quote',ch:'Portal · email',ic:2,mot:'First-quote speed is the client’s first proof of competence.',cu:'Reviews the quote and accepts it.',fr:'Itemised quote: blank, decoration and design tier, with volume discounts.',bk:'Priced from landed cost, method markup and design fee, with a margin check on every line.',ai:'Brief-to-Quote drafts it and flags under-margin lines. A founder approves before it is sent.',sy:'Pricing model for nine SKUs, decoration rate card',ev:'Quote PDF'},
+  {t:'Brief',ch:'Guided brief',ic:1,cu:'Fills in the guided brief, or answers a few questions on WhatsApp.',fr:'Guided brief: SKU, colour, printing, placement and deadline.',bk:'Feasibility checked against stock and printer lead times.',ai:'Brief-to-Quote extracts the brief and asks only for what is missing.',sy:'Catalogue, size guide, live stock',ev:'Completed brief'},
+  {t:'Quote',ch:'Portal · email',ic:2,mot:'First-quote speed is the client’s first proof of competence.',cu:'Reviews the quote and accepts it.',fr:'Itemised quote: blank, printing and design tier, with volume discounts.',bk:'Priced from landed cost, method markup and design fee, with a margin check on every line.',ai:'Brief-to-Quote drafts it and flags under-margin lines. A founder approves before it is sent.',sy:'Pricing model for nine SKUs, print rate card',ev:'Quote PDF'},
   {t:'Confirm & pay',ch:'Deposit or PO',ic:3,cu:'Pays a deposit (SMEs, creators) or raises a PO (corporate, government).',fr:'A payment link, or a PO acknowledgement.',bk:'Payment rule applied by client type; blanks reserved the moment it confirms.',ai:'No agent. The client-type rule decides deposit or credit terms.',sy:'Payment gateway, accounting',ev:'Payment or PO record'},
   {t:'Design & mockup',ch:'Visualizer',ic:4,mot:'The client has to know exactly what they approved.',loop:1,cu:'Comments on each version, then signs off.',fr:'Visualizer self-serve, or designer mockups, versioned with comments.',bk:'Routed by design path: an automatic print-ready file, or a designer brief with revisions.',ai:'Mockup agent renders and versions; Approval keeper timestamps the sign-off and counts revisions.',sy:'Design tools, file storage',ev:'Signed-off final mockup'},
-  {t:'Sample',ch:'On request',ic:5,cu:'Sees the physical piece, then approves or rejects it.',fr:'Sample photos, then pickup or delivery.',bk:'One-off run with the decorator, photographed, approval recorded.',ai:'Approval keeper records the sample sign-off against the file version.',sy:'Decoration partner',ev:'Sample sign-off record'},
-  {t:'Production',ch:'Decorators',ic:6,cu:'Follows progress without having to chase.',fr:'Status updates with dates.',bk:'Blanks pulled from Dubai stock, job sheet issued to the decorator, progress chased.',ai:'Job sheet agent drafts the sheet and reserves blanks. A founder approves before the partner gets it.',sy:'Decoration partners',ev:'Job sheet, partner confirmation'},
+  {t:'Sample',ch:'On request',ic:5,cu:'Sees the physical piece, then approves or rejects it.',fr:'Sample photos, then pickup or delivery.',bk:'One-off run with the printer, photographed, approval recorded.',ai:'Approval keeper records the sample sign-off against the file version.',sy:'Printer',ev:'Sample sign-off record'},
+  {t:'Production',ch:'Printers',ic:6,cu:'Follows progress without having to chase.',fr:'Status updates with dates.',bk:'Blanks pulled from Dubai stock, job sheet issued to the printer, progress chased.',ai:'Job sheet agent drafts the sheet and reserves blanks. A founder approves before the partner gets it.',sy:'Printers',ev:'Job sheet, partner confirmation'},
   {t:'QC & pack',ch:'Dubai studio',ic:7,cu:'Nothing to do.',fr:'Status stays current.',bk:'Counted, inspected against the signed mockup, packed.',ai:'Status agent (later phase) keeps the client posted.',sy:'QC checklist',ev:'QC report and photos'},
   {t:'Deliver & invoice',ch:'Courier',ic:8,mot:'Goods match the sign-off, on the date promised.',cu:'Accepts the goods and pays the balance.',fr:'Delivery booking and an acceptance confirmation.',bk:'Dispatched; balance collected, or the credit-term clock starts.',ai:'Approval keeper captures timestamped acceptance; Status agent drafts the updates.',sy:'Courier, accounting',ev:'Delivery note, VAT invoice, acceptance record'},
   {t:'Reorder',ch:'One tap',ic:9,cu:'Asks for the same again.',fr:'One-tap reorder from the saved spec and artwork.',bk:'Re-quoted at the reorder tier; stock checked.',ai:'Reorder agent copies the signed asset and drafts the quote for approval.',sy:'Order history',ev:'Reorder confirmation'}]},
- whole:{n:'Wholesale',loops:'No loops and no AI gate: catalogue, stock, payment and dispatch run on rules. Adding decoration turns the order into a custom order at the Brief stage.',S:[
-  {t:'Browse',ch:'Trade store',ic:10,cu:'Browses undecorated blanks by SKU.',fr:'Catalogue with live stock and tier pricing.',bk:'Stock synced by SKU, size and colour.',ai:'Wholesale checkout agent raises stock alerts only.',sy:'Shopify, stock',ev:'Catalogue'},
+ whole:{n:'Wholesale',loops:'No loops and no AI gate: catalogue, stock, payment and dispatch run on rules. Adding printing turns the order into a custom order at the Brief stage.',S:[
+  {t:'Browse',ch:'Trade store',ic:10,cu:'Browses plain blanks by SKU.',fr:'Catalogue with live stock and tier pricing.',bk:'Stock synced by SKU, size and colour.',ai:'Wholesale checkout agent raises stock alerts only.',sy:'Shopify, stock',ev:'Catalogue'},
   {t:'Price',ch:'Size matrix',ic:11,cu:'Fills a size-by-colour matrix.',fr:'Instant total with the 0, 5, 10 or 15% tier applied.',bk:'Tier applied; every line checked against stock.',ai:'',sy:'Pricing model',ev:'Basket'},
   {t:'Order & pay',ch:'Checkout · PO',ic:12,cu:'Checks out, or orders on PO with a trade account.',fr:'Checkout or a payment link.',bk:'Stock reserved as the order lands.',ai:'',sy:'Payment gateway, accounting',ev:'Order confirmation, VAT invoice'},
   {t:'Pick & pack',ch:'Dubai stock',ic:13,cu:'Nothing to do.',fr:'Status update.',bk:'Picked by SKU, size and colour, then packed.',ai:'',sy:'Stock',ev:'Packing list'},
   {t:'Dispatch',ch:'Courier · pickup',ic:8,cu:'Receives the delivery or collects it.',fr:'Courier or pickup, with tracking.',bk:'Booked and dispatched.',ai:'',sy:'Courier',ev:'Delivery note'},
-  {t:'Reorder',ch:'Saved matrix',ic:9,cu:'Reorders the saved matrix, or adds decoration.',fr:'Saved matrix and an “Add decoration” prompt.',bk:'Decoration converts the order into a custom order at Brief.',ai:'',sy:'Order history',ev:'Reorder confirmation'}]}};
+  {t:'Reorder',ch:'Saved matrix',ic:9,cu:'Reorders the saved matrix, or adds printing.',fr:'Saved matrix and an “Add printing” prompt.',bk:'Printing converts the order into a custom order at Brief.',ai:'',sy:'Order history',ev:'Reorder confirmation'}]}};
 let fk='custom',stOn=0,stHold=0,stT=0,segL=[];const DUR=5600;
 const svgI=i=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[i]}</svg>`;
 function buildRail(){const F=FL[fk],r=$('#rail');r.style.setProperty('--n',F.S.length);r.style.setProperty('--mw',(F.S.length*100)+'px');$('#segs').style.setProperty('--n',F.S.length);
@@ -1263,7 +1258,7 @@ function drawRail(){const r=$('#rail'),box=r.getBoundingClientRect(),svg=$('#rai
  const y=pts[0][1],G=40;svg.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);let h='<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1L9,5L1,9" fill="none" stroke="#aaa49a" stroke-width="1.5"/></marker><radialGradient id="pg"><stop offset="0" stop-color="#f1ede6" stop-opacity=".55"/><stop offset="1" stop-color="#f1ede6" stop-opacity="0"/></radialGradient></defs>';
  for(let i=1;i<pts.length;i++){const a=pts[i-1][0]+G,c=pts[i][0]-G;h+=`<path d="M${a},${y}H${c}" stroke="#f1ede6" stroke-opacity=".16" stroke-width="1.5"/><path class="sg" d="M${a},${y}H${c}" stroke="#f1ede6" stroke-width="1.5" stroke-linecap="round"/>`}
  if(fk==='custom'&&pts[5]){const x1=pts[5][0],x2=pts[4][0],yy=y-42,rx=(x1-x2)/2,ry=Math.min(rx,40);h+=`<path d="M${x1},${yy} A${rx} ${ry} 0 0 0 ${x2+6},${yy}" fill="none" stroke="#aaa49a" stroke-width="1.3" stroke-dasharray="3 5" marker-end="url(#ah)"/><text x="${(x1+x2)/2}" y="${yy-ry-8}" fill="#aaa49a" font-size="11" letter-spacing=".5" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif">Sample rejected</text>`}
- if(fk==='whole'){const[x]=pts[pts.length-1];h+=`<text x="${x}" y="${y-56}" fill="#aaa49a" font-size="11" letter-spacing=".5" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif">Add decoration → Custom · Brief</text>`}
+ if(fk==='whole'){const[x]=pts[pts.length-1];h+=`<text x="${x}" y="${y-56}" fill="#aaa49a" font-size="11" letter-spacing=".5" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif">Add printing → Custom · Brief</text>`}
  if(!RM){const x0=pts[0][0],x9=pts[pts.length-1][0],d=(pts.length*.75).toFixed(1);h+=`<g><circle r="14" fill="url(#pg)"/><circle r="2.6" fill="#f1ede6"/><animateMotion dur="${d}s" repeatCount="indefinite" path="M${x0},${y}H${x9}" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1"/></g>`}
  svg.innerHTML=h;segL=[...svg.querySelectorAll('.sg')].map(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;return p});paintRail(true)}
 function paintRail(inst){segL.forEach((p,i)=>{if(inst)p.style.transition='none';p.style.strokeDashoffset=i<stOn?0:p.getTotalLength();if(inst)requestAnimationFrame(()=>p.style.transition='stroke-dashoffset 1s cubic-bezier(.5,0,0,1)')})}
@@ -1281,7 +1276,7 @@ $('#rail').onclick=e=>{const b=e.target.closest('.nd');if(b)setSt(+b.dataset.i,t
 $('#fpP').onclick=()=>setSt(stOn-1,true);$('#fpX').onclick=()=>setSt(stOn+1,true);
 $$('[data-flow]').forEach(b=>b.onclick=()=>{if(fk===b.dataset.flow)return;fk=b.dataset.flow;$$('[data-flow]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));buildRail()});
 let rW=0;const rObs=new ResizeObserver(()=>{const w=$('#rail').clientWidth;if(w!==rW){rW=w;drawRail()}});rObs.observe($('#rail'));
-buildRail();
+if(document.getElementById('rail'))buildRail();
 
 /* ---------- AI OS: agents ---------- */
 const AG=[['Brief-to-Quote','Hero','Stages 1–3','Pulls the brief out of any channel, asks for what is missing, prices from landed cost, method markup, design tier and volume tier, and flags under-margin lines.','Founder approves before send'],
@@ -1324,24 +1319,27 @@ const WT=[[1,0],[50,5],[150,10],[300,15]];let wk='ohso',wCol='',wq={};
 const wTier=q=>WT.reduce((a,t,i)=>q>=t[0]?i:a,0);
 function wsQty(){let q=0;for(const[id,v]of Object.entries(wq))if(id.split('|')[0]===wk)q+=v;return q}
 const wtc=document.createElement('canvas');let wsTok=0;
-async function wsImg(){const tok=++wsTok;const st={...DEF(),product:wk,colour:wCol||P[wk].cols[0],areas:{front:art(),chest:art(),back:art(),side:art()}};wtc.width=wtc.height=N;if(await render(st,'front',wtc)&&tok===wsTok)$('#wsImg').src=wtc.toDataURL('image/webp',.88)}
+async function wsImg(){if(!$('#wsImg'))return;const tok=++wsTok;const st={...DEF(),product:wk,colour:wCol||P[wk].cols[0],areas:blankAreas()};wtc.width=wtc.height=N;if(await render(st,'front',wtc)&&tok===wsTok)$('#wsImg').src=wtc.toDataURL('image/webp',.88)}
 function wsRender(){const p=P[wk],zs=p.one?['One size']:SIZES;if(!p.cols.includes(wCol))wCol=p.cols[0];
- $('#wsP').innerHTML=Object.entries(P).map(([k,v])=>`<button data-w="${k}" aria-pressed="${k===wk}">${esc(v.name)}</button>`).join('');
+ $('#wsP')&&($('#wsP').innerHTML=Object.entries(P).map(([k,v])=>`<button data-w="${k}" aria-pressed="${k===wk}">${esc(v.name)}</button>`).join(''));
  $('#wsM').innerHTML=`<thead><tr><th>Colour</th>${zs.map(z=>`<th>${z}</th>`).join('')}<th>Total</th></tr></thead><tbody>${p.cols.map(c=>`<tr data-c="${esc(c)}"><td><span class="cn"><i style="background:${COL[c]}"></i>${esc(c)}</span></td>${zs.map(z=>{const s=stock(wk,c,z),v=wq[wk+'|'+c+'|'+z]||'';return`<td><input type="number" min="0" max="${s}" inputmode="numeric" data-z="${z}" value="${v}" ${s?'':'disabled'} aria-label="${esc(c)}, ${z}: ${s} in stock"><small class="${s<12?'z':''}">${s?s+' left':'Sold out'}</small></td>`}).join('')}<td class="rt">0</td></tr>`).join('')}</tbody>`;
  $('#wsK').textContent=`${SKU[wk]} · ${p.kind}${p.gsm?' · '+p.gsm+' GSM':''}`;$('#wsN').textContent=p.name;wsSum();wsImg()}
 function wsSum(){const p=P[wk],q=wsQty(),ti=wTier(q),base=p.t[0],unit=base*(1-WT[ti][1]/100),sub=unit*q,tot=sub*1.05;
  $$('#wsM tbody tr').forEach(tr=>{let s=0;tr.querySelectorAll('input').forEach(i=>s+=+i.value||0);tr.querySelector('.rt').textContent=s});
  $('#wsT').innerHTML=WT.map(([t,d],i)=>`<div class="${q&&i===ti?'on':''}"><b>${aed(base*(1-d/100))}</b>${i<3?`${t}–${WT[i+1][0]-1}`:t+'+'} · ${d}%</div>`).join('');
  const nx=ti<3?WT[ti+1]:null;$('#wsNote').textContent=q?(nx?`Add ${nx[0]-q} more pieces of ${p.name} for ${nx[1]}% off the whole order.`:'Top trade tier unlocked: 15% off.'):'Type quantities into the matrix. Stock is checked as you type.';
- $('#wsTot').textContent=aed(tot,0);$('#wsPer').textContent=q?`${q} pcs · ${aed(unit)} each + VAT`:'No pieces yet'}
-$('#wsP').onclick=e=>{const b=e.target.closest('[data-w]');if(b){wk=b.dataset.w;wCol='';$('#wsMsg').textContent='';wsRender()}};
+ $('#wsTot').textContent=aed(tot,0);$('#wsPer').textContent=q?`${q} pcs · ${aed(unit)} each + VAT`:'No pieces yet';$('#wsDep').innerHTML=q?`10% deposit to confirm: <b>${aed(tot*DEPOSIT,0)}</b>`:''}
+$('#wsP')&&($('#wsP').onclick=e=>{const b=e.target.closest('[data-w]');if(b){wk=b.dataset.w;wCol='';$('#wsMsg').textContent='';wsRender()}});
 $('#wsM').addEventListener('input',e=>{const i=e.target.closest('input');if(!i)return;const c=i.closest('tr').dataset.c,mx=+i.max;let v=Math.max(0,parseInt(i.value)||0);if(v>mx){v=mx;i.value=mx;$('#wsMsg').textContent=`Only ${mx} of ${c}, ${i.dataset.z} in stock, so the line is capped.`}wq[wk+'|'+c+'|'+i.dataset.z]=v;wsSum()});
-$('#wsM').addEventListener('focusin',e=>{const tr=e.target.closest('tr[data-c]');if(tr&&tr.dataset.c!==wCol){wCol=tr.dataset.c;wsImg()}});
-$('#wsBuy').onclick=()=>{const q=wsQty();$('#wsMsg').textContent=q?($('#wsTrade').checked?`PO order for ${q} pieces drafted. Live, the stock is reserved and the order confirmation and VAT invoice go out once the PO is matched.`:`Checkout for ${q} pieces. Live, this takes card payment or sends a payment link, reserves the stock and issues the order confirmation and VAT invoice.`):'Add some pieces first.'};
-$('#wsDec').onclick=()=>{const p=P[wk];const lines=Object.entries(wq).filter(([id,v])=>v&&id.split('|')[0]===wk);if(!lines.length){$('#wsMsg').textContent='Add some pieces first, then add decoration to them.';return}
+$('#wsM').addEventListener('focusin',e=>{const tr=e.target.closest('tr[data-c]');if(tr&&tr.dataset.c!==wCol){wCol=tr.dataset.c;if(P[S.product].cols.includes(wCol)){S.colour=wCol;ui();refresh()}}});
+$('#wsBuy').onclick=()=>{const q=wsQty();if(!q){$('#wsMsg').textContent='Type some quantities into the grid first.';return}const p=P[wk],ti=wTier(q),unit=p.t[0]*(1-WT[ti][1]/100);
+ const cols=[...new Set(Object.entries(wq).filter(([id,v])=>v&&id.split('|')[0]===wk).map(([id])=>id.split('|')[1]))];
+ QB.push({kind:'whole',name:p.name,q,goods:unit*q,fulfil:'one',per:unit,desc:`blank · ${cols.join(', ')} · ${aed(unit)} each (${WT[ti][1]}% trade tier)`,thumb:shot(120)});qSave();qRender();
+ Object.keys(wq).forEach(k=>{if(k.split('|')[0]===wk)delete wq[k]});wsRender();$('#wsMsg').textContent=`Added ${q} × ${p.name} to your quote.`};
+$('#wsDec').onclick=()=>{const p=P[wk];const lines=Object.entries(wq).filter(([id,v])=>v&&id.split('|')[0]===wk);if(!lines.length){$('#wsMsg').textContent='Add some pieces first, then choose where to print.';return}
  const byC={};lines.forEach(([id,v])=>{const[,c]=id.split('|');byC[c]=(byC[c]||0)+v});const col=Object.entries(byC).sort((a,b)=>b[1]-a[1])[0][0];
  S.colour=col;setProduct(wk);S.colour=col;S.path='visual';if(p.one)S.one=lines.reduce((a,[,v])=>a+v,0);else{S.sizes={S:0,M:0,L:0,XL:0,XXL:0};lines.forEach(([id,v])=>{const[,c,z]=id.split('|');if(c===col)S.sizes[z]=(S.sizes[z]||0)+v})}
- commit();full();go('studio')};
+ commit();setMode('custom');full()};
 wsRender();
 
 
@@ -1358,8 +1356,8 @@ const nav=$('#nav');
 function frame(t){lenis&&lenis.raf(t);nav.classList.toggle('solid',!$('#view-studio').hidden||scrollY>innerHeight*.6);requestAnimationFrame(frame)}requestAnimationFrame(frame);
 
 /* ---------- routing ---------- */
-function go(v){location.hash=v==='studio'?'studio':'home'}
-function route(){const st=location.hash==='#studio';$('#view-home').hidden=st;$('#view-studio').hidden=!st;document.body.classList.toggle('in-studio',st);if(st){scrollTo(0,0)}lenis&&lenis.start();lenis&&lenis.resize();refresh()}
+function go(v){location.hash=v==='studio'||v==='wholesale'?v:'home'}
+function route(){const st=location.hash==='#studio'||location.hash==='#wholesale';if(location.hash==='#wholesale'&&typeof setMode==='function'&&OM!=='whole')setTimeout(()=>setMode('whole'),0);$('#view-home').hidden=st;$('#view-studio').hidden=!st;document.body.classList.toggle('in-studio',st);if(st){scrollTo(0,0)}lenis&&lenis.start();lenis&&lenis.resize();refresh()}
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}const s=e.target.closest('[data-sec]');if(s){e.preventDefault();const t=document.getElementById(s.dataset.sec);if(!$('#view-home').hidden)lenis?lenis.scrollTo(t,{offset:-60}):t.scrollIntoView({behavior:'smooth'});else{go('home');setTimeout(()=>t.scrollIntoView(),80)}}});
 
@@ -1373,7 +1371,7 @@ const hst=$('#hstack'),hlab=$('#hlabel'),heroEl=$('#hero');
 hst.innerHTML=HS.map((h,i)=>`<button class="hi" data-i="${i}" style="--x:${h.x};--y:${h.y};--s:${h.s};--r:${h.r}deg;--z:${h.z};--sp:${h.sp}px;--dl:${h.dl}" aria-label="${esc(P[h.k].name)}, ${esc(h.c)}. Open in the Studio"><img alt=""></button>`).join('');
 const hc=document.createElement('canvas'),hsh=document.createElement('canvas');hc.width=hc.height=hsh.width=hsh.height=N;
 let hT=0;function heroLater(ms=0){clearTimeout(hT);hT=setTimeout(renderHero,ms)}
-async function renderHero(){const imgs=$$('.hi img');for(const i of [3,1,2,4,0]){const h=HS[i];const st={...DEF(),product:h.k,colour:h.c,brand:S.brand,method:h.m||'screen',areas:{front:art({kind:h.a[0],logo:h.a[1],ink:h.a[2],text:S.brand.split(' ').join('\n'),font:'serif'}),chest:art(),back:art(),side:art()}};
+async function renderHero(){const imgs=$$('.hi img');for(const i of [3,1,2,4,0]){const h=HS[i];const st={...DEF(),product:h.k,colour:h.c,brand:S.brand,method:h.m||'screen',areas:blankAreas()};
   if(!await render(st,'front',hc))continue;const x=hsh.getContext('2d');x.clearRect(0,0,N,N);x.globalCompositeOperation='source-over';x.filter='blur(26px)';x.globalAlpha=.5;x.drawImage(hc,14,40);x.filter='none';x.globalAlpha=1;x.globalCompositeOperation='source-in';x.fillStyle='#262820';x.fillRect(0,0,N,N);x.globalCompositeOperation='source-over';x.drawImage(hc,0,0);imgs[i].onload=function(){this.classList.add('ok')};imgs[i].src=hsh.toDataURL('image/webp',.9);await new Promise(r=>setTimeout(r,0))}}
 let hOn=-1;
 function hOnI(i){hOn=i;const items=$$('.hi');hst.classList.toggle('hov',i>=0);heroEl.classList.toggle('hov',i>=0);items.forEach((b,k)=>b.classList.toggle('on',k===i));if(i<0){hlab.classList.remove('on');return}
@@ -1410,14 +1408,14 @@ function stage(n){$$('#cSt i').forEach((x,i)=>x.classList.toggle('on',i<n))}
 /* parsing */
 function parse(t){const s=' '+t.toLowerCase()+' ';const hits=[];
  SYN.forEach(([re,k])=>{re.lastIndex=0;let m;while((m=re.exec(s))){const a=m.index,b=a+m[0].length;if(hits.some(h=>a<h.b&&b>h.a))continue;let kk=k;if(k==='allday'&&/oversized|heavy|boxy|street/.test(s.slice(Math.max(0,a-30),b)))kk='ohso';const nb=s.slice(Math.max(0,a-26),a).match(/(\d{1,5})\D{0,20}$/);hits.push({a,b,k:kk,q:nb?+nb[1]:0})}});
- const items=[];hits.sort((x,y)=>x.a-y.a).forEach(h=>{const ex=items.find(i=>i.k===h.k);if(ex)ex.q+=h.q;else items.push({k:h.k,q:h.q})});
+ const items=[];C.mergedNote='';hits.sort((x,y)=>x.a-y.a).forEach(h=>{const ex=items.find(i=>i.k===h.k);if(ex){if(h.q&&ex.q)C.mergedNote=`${P[h.k].name}: ${ex.q} + ${h.q} counted together; tell me if some of them are a different style.`;ex.q+=h.q}else items.push({k:h.k,q:h.q})});
  if(items.length)C.items=mergeItems(C.items,items);
  const qn=s.match(/(\d{1,5})\s*(?:pcs|pieces|units|people|staff|guests|attendees|employees|members|x\b)/)||(!items.length&&s.match(/\b(\d{2,5})\b/));if(qn&&!C.items.some(i=>i.q))C.qty=+qn[1];
  Object.keys(COL).forEach(c=>{if(s.includes(c))C.colour=c});
  if(/\bblanks?\b|undecorated|plain|print (?:them|it)? ?ourselves|decorate (?:them )?ourselves/.test(s)){C.blank=true;C.method='none'}
  else if(/embroider/.test(s))C.method='emb';else if(/screen/.test(s))C.method='screen';else if(/\bdtf\b|transfer/.test(s))C.method='dtf';else if(/\bdtg\b|digital|photo/.test(s))C.method='dtg';else if(/puff/.test(s))C.method='puff';
  if(/government|ministry|authority|municipal|\bgov\b|federal/.test(s))C.ctype='gov';else if(/\bcorporate\b|\bbank\b|enterprise|multinational/.test(s))C.ctype=C.ctype||'corp';else if(/caf[eé]|restaurant|\bgym\b|startup|creator|agency|small business|our brand/.test(s))C.ctype=C.ctype||'sme';
- if(/reorder|same as (?:last|before)|again/.test(s))C.path='reorder';else if(/adapt|tweak|refresh|update (?:our|the) logo/.test(s))C.path='adapt';else if(/new design|new artwork|need (?:a )?design|no logo|create (?:a )?design|design (?:it|something) for/.test(s))C.path='new';else if(/logo|artwork ready|vector|our design|have (?:a|the|our) design/.test(s)&&!C.path)C.path='visual';
+ if(/adapt|tweak|refresh|update (?:our|the) logo/.test(s))C.path='adapt';else if(/new design|new artwork|need (?:a )?design|no logo|create (?:a )?design|design (?:it|something) for/.test(s))C.path='new';else if(/logo|artwork ready|vector|our design|have (?:a|the|our) design/.test(s)&&!C.path)C.path='visual';
  if(/outside dubai|abu dhabi|sharjah|ajman|ras al|fujairah|umm al|oman|saudi|ksa|riyadh|qatar|bahrain|kuwait/.test(s))C.delivery='outside';else if(/collect|pick ?up/.test(s))C.delivery='pick';else if(/deliver/.test(s)&&/dubai/.test(s))C.delivery='one';
  if(/sample/.test(s))C.sample=!/no sample|without (?:a )?sample|don.?t need (?:a )?sample|skip (?:the )?sample/.test(s);
  const dl=parseDate(s);if(dl){C.deadline=dl;C.dlTxt=fmtD(dl)}
@@ -1436,17 +1434,17 @@ function parseDate(s){const now=new Date();let m;
 /* ---------- assistant knowledge + design commands (used with or without the AI backend) ---------- */
 const KB={
  contact:'You can reach the team at GetMerched@sohomerch.com or on WhatsApp at +971 55 669 9113. We’re based in Dubai, UAE.',
- payment:'It depends on who’s ordering. SMEs, startups and creators confirm with a deposit by payment link and pay the balance when they accept the goods. Corporates raise a PO and are invoiced on credit terms after acceptance. Government orders use a PO with compliant documents and credit terms. Prices exclude 5% VAT, which is added on the invoice.',
+ payment:'Every order is confirmed with a 10% deposit, and we accept the order once it’s paid. The balance is due when you accept the goods. Prices exclude 5% VAT, which is added on the invoice.',
  delivery:'Delivery anywhere in Dubai is AED 45 and free on orders over AED 2,500. You can also collect from our Dubai studio for free. Delivery outside Dubai is quoted separately.',
- sample:'Every order gets a digital mockup you sign off, and that exact file goes to production. A physical sample is available on request, which we recommend for large orders or new designs. It adds a few working days and is quoted separately.',
+ sample:'Every order gets a digital mockup you sign off, and that exact file goes to the printer. We aren’t printing physical samples for now. A quality-check sample of the blank can be arranged once your 10% deposit is paid, and the team tracks it to you.',
  files:'Vector files (SVG, PDF or AI) give the sharpest result. PNGs work too at print size. No artwork yet? Our designer can adapt your logo or create something new, priced at the Adaptation or New design tier.',
- reorder:'Reorders copy your signed-off design and spec exactly, so it’s a one-tap “same again”, re-quoted at the reorder tier.',
- process:'It runs in ten steps: you enquire and brief us, get an itemised quote, confirm with a deposit or PO, sign off your mockup (and a sample if you want one), then we produce, QC, pack and deliver, and you can reorder in one tap. You can see the whole flow in “How it works” on this page.',
- portfolio:'We’ve made merch for Higher Colleges of Technology, Oatly, Alserkal, Cinema Akil, Project Chaiwala, House of Habanero and Saathi, across F&B, education, culture and events. The Portfolio section on this page has the projects.',
- quality:'Our blanks are premium BCI cotton, from 200 to 280 GSM depending on the style, cut in modern fits: relaxed, oversized and regular.',
- mockup:'The Studio mockups are photoreal previews for placement and colour. Your signed-off mockup (and a sample, if you ask for one) is the final check before production.',
+ reorder:'Reorders happen in your client portal: log in, open a past order and tap Reorder. It copies the signed-off file and spec exactly.',
+ process:'Five steps: design in the Studio (or brief us), get your quote, pay a 10% deposit to confirm, approve your mockup, then we print and deliver in 7–10 working days. Your portal keeps you updated at every step.',
+ portfolio:'We’ve made merch for Higher Colleges of Technology, Oatly, Alserkal, Cinema Akil, Project Chaiwala, House of Habanero and Saathi, across F&B, education, culture and events. Each project has its own page in the Portfolio.',
+ quality:'Our blanks are premium, ethically sourced 100% cotton, from 200 to 350 GSM depending on the style, in regular, relaxed and oversized fits.',
+ mockup:'The Studio mockups are photoreal previews for placement and colour. The mockup you sign off is the file we print.',
  returns:'Every order is QC’d against your signed mockup before it leaves us, and you confirm acceptance on delivery. If anything isn’t right, tell the team straight away and a founder will sort it out with you.',
- programme:'Yes. From blank sourcing and design to production, decoration and delivery, we can run a merch programme end to end, and reorders are one tap.',
+ programme:'Yes. From blank sourcing and design to printing and delivery, we can run a merch programme end to end, and reorders are one tap in your portal.',
  me:'I’m the Soho Merch assistant. I can answer questions about our blanks, pricing and process, change your design in the Studio, and put together a plan with an estimated quote. A founder confirms every quote before it’s final.'};
 const INKW={white:'#ffffff',black:'#111111',bone:'#f1ede6',marble:'#f1ede6',cream:'#f1ede6',sand:'#c9bdab',sandstone:'#c9bdab',brick:'#a85840',taxi:'#d89833',red:'#e0402b',blue:'#2f45ff',cobalt:'#2f45ff',gold:'#c9a24a'};
 const findProducts=t=>{const s=' '+t.toLowerCase()+' ',out=[];SYN.forEach(([re,k])=>{re.lastIndex=0;let m;while((m=re.exec(s))){let kk=k;if(k==='allday'&&/oversized|heavy|boxy|street/.test(s))kk='ohso';if(!out.includes(kk))out.push(kk)}});
@@ -1454,7 +1452,7 @@ const findProducts=t=>{const s=' '+t.toLowerCase()+' ',out=[];SYN.forEach(([re,k
 const findColour=t=>{const s=t.toLowerCase().replace(/\bgray\b/g,'grey').replace(/\bnavy\b(?! blue)/,'navy blue').replace(/\bolive\b(?! green)/,'olive green');return Object.keys(COL).sort((a,b)=>b.length-a.length).find(c=>s.includes(c))};
 const findMethod=t=>{const s=t.toLowerCase();return /embroider|stitch/.test(s)?'emb':/screen/.test(s)?'screen':/\bdtf\b|transfer/.test(s)?'dtf':/\bdtg\b|direct to garment/.test(s)?'dtg':/puff/.test(s)?'puff':''};
 const tiers=k=>{const p=P[k];return `${p.name} (${p.kind.toLowerCase()}${p.gsm?', '+p.gsm+' GSM':''}): AED ${p.t[0]} each for 1–9, ${p.t[1]} for 10–19, ${p.t[2]} for 20–49 and ${p.t[3]} for 50+.`};
-function classify(t){const s=t.toLowerCase().trim();
+function classify(t){const s=t.toLowerCase().trim();if(/\b(quote|quotation|estimate|price for|cost for|how much for)\b/.test(s)&&findProducts(t).length&&/\d/.test(s))return'plan';
  const q=/\?\s*$/.test(s)||/^(what|what's|whats|how|do|does|can|could|is|are|which|when|where|why|who|price|prices|pricing|cost|tell me|any|should|would|will|explain)\b/.test(s);
  const cmd=/^(make|change|switch|set|add|put|use|try|show|print|embroider|write|turn|upload|move|place|remove|delete|go|open|swap|apply|give me|i want it|let'?s|bigger|smaller|larger|center|centre)\b/.test(s)||/\b(make it|change (it|the|to)|switch to|in (white|black|navy|sand|grey|gray|blush|pink|beige|burgundy|olive|green)|on the (back|front|chest|left chest)|bigger|smaller|in 3d|the back view)\b/.test(s);
  const plan=/\b(quote|quotation|plan (my|an|our)|place an order|we need|i need|looking for|order for)\b/.test(s);
@@ -1464,18 +1462,18 @@ function kbAnswer(t){const s=t.toLowerCase(),pr=findProducts(t),here=!$('#view-s
  else if(/thank/.test(s)&&s.length<40)a='You’re welcome. Anything else I can help with?';
  else if(/who are you|are you (a )?(bot|ai|human)|what can you do/.test(s))a=KB.me;
  else if(/contact|reach|phone|call|whats ?app|email|location|located|address|where are you|visit/.test(s))a=KB.contact;
- else if(/wholesale|trade|resell|bulk blanks|blanks only|undecorated|print (them )?ourselves/.test(s)){a='Wholesale blanks come at a trade discount on top of the list price: 5% from 50 pieces, 10% from 150 and 15% from 300 (sample tiers for this prototype). Approved trade accounts can pay by PO. Use the size-by-colour grid in the Wholesale section to build an order with live stock.';ch.push(['act:wholesale','Open wholesale'])}
+ else if(/wholesale|trade|resell|bulk blanks|blanks only|undecorated|print (them )?ourselves/.test(s)){a='Wholesale blanks come at a trade discount on top of the list price: 5% from 50 pieces, 10% from 150 and 15% from 300 (sample tiers for this prototype). Approved trade accounts can pay by PO. Open the Studio on the Wholesale tab to build an order by size and colour with live stock.';ch.push(['act:wholesale','Open wholesale'])}
  else if(/price|cost|how much|cheap|expensive|budget|tier|discount|rate/.test(s)&&!/deliver|shipping|sample/.test(s)){const n=(s.match(/(\d{1,5})\s*(?:pcs|pieces|units|x\b|of)?/)||[])[1];
-  if(k&&n){const q=+n,p=P[k],m=findMethod(t)||(['snap','club','zip'].includes(k)?'emb':q>=25&&p.m.includes('screen')?'screen':'dtf');const st={...JSON.parse(JSON.stringify(S)),product:k,method:p.m.includes(m)?m:p.m[0],colour:p.cols.includes(S.colour)?S.colour:p.cols[0]};const ak=Object.keys(p.a)[0];st.areas={front:art(),chest:art(),back:art(),side:art()};st.areas[ak]=art({kind:'logo'});if(p.one)st.one=q;else{st.sizes=split(q)}const r=price(st);
+  if(k&&n){const q=+n,p=P[k],m=findMethod(t)||(['snap','club','zip'].includes(k)?'emb':q>=25&&p.m.includes('screen')?'screen':'dtf');const st={...JSON.parse(JSON.stringify(S)),product:k,method:p.m.includes(m)?m:p.m[0],colour:p.cols.includes(S.colour)?S.colour:p.cols[0]};const ak=Object.keys(p.a)[0];st.areas=blankAreas();st.areas[ak]=art({kind:'logo'});if(p.one)st.one=q;else{st.sizes=split(q)}const r=price(st);
    a=`${q} × ${p.name} with ${M[st.method].name.toLowerCase()} on one area comes to about ${aed(r.total,0)} including VAT and Dubai delivery (${aed(r.per)} per piece). The blank alone is AED ${p.t[tierIdx(q)]} at that quantity. ${tiers(k)}`;ch.push(['act:studio:'+k,'Customise it'],['act:plan','Plan my order'])}
-  else if(k){a=tiers(k)+` Decoration adds per print area: screen print AED 9, DTF AED 11, puff AED 14, direct to garment AED 16, embroidery AED 21, plus a one-off setup for screen, puff and embroidery (sample decoration prices). Tell me a quantity and I’ll work out a total.`;ch.push(['act:studio:'+k,'Customise it'],['act:plan','Get a quote'])}
-  else{a='Blank prices drop at 10, 20 and 50 pieces. From the 50+ tier: '+Object.values(P).map(p=>`${p.name} AED ${p.t[3]}`).join(', ')+'. Decoration adds AED 9–21 per print area depending on the method. Tell me the item and quantity and I’ll give you a total.';ch.push(['act:pricing','See the price table'],['act:plan','Get a quote'])}}
+  else if(k){a=tiers(k)+` Printing adds per print area: screen print AED 9, DTF AED 11, puff AED 14, direct to garment AED 16, embroidery AED 21, plus a one-off setup for screen, puff and embroidery (sample printing prices). Tell me a quantity and I’ll work out a total.`;ch.push(['act:studio:'+k,'Customise it'],['act:plan','Get a quote'])}
+  else{a='Blank prices drop at 10, 20 and 50 pieces. From the 50+ tier: '+Object.values(P).map(p=>`${p.name} AED ${p.t[3]}`).join(', ')+'. Printing adds AED 9–21 per print area depending on the method. Tell me the item and quantity and I’ll give you a total.';ch.push(['act:pricing','See the price table'],['act:plan','Get a quote'])}}
  else if(/colou?rs?\b|shades?/.test(s)&&!findMethod(t)){if(k)a=`${P[k].name} comes in ${P[k].cols.join(', ')}.`;else a=Object.values(P).map(p=>`${p.name}: ${p.cols.join(', ')}`).join('. ')+'.';if(k)ch.push(['act:studio:'+k,'Try the colours'])}
  else if(/size|fit|measure|xxl|xl\b|small|large/.test(s)&&!/bigger|smaller/.test(s)){a=k?(P[k].one?`${P[k].name} is one size, with an adjustable snap back.`:`${P[k].name} is a ${P[k].fit.toLowerCase()} fit in S, M, L, XL and XXL. You can mix sizes freely; the price tier counts the whole order of that style.`):'All garments come in S to XXL (the snapback is one size), in relaxed, oversized and regular fits. You can mix sizes freely within a style.'}
  else if(/gsm|fabric|material|cotton|quality|weight|heavy|thick|bci|sustainab|organic|eco/.test(s))a=k?`${P[k].name} is a ${P[k].kind.toLowerCase()}${P[k].gsm?' in '+P[k].gsm+' GSM BCI cotton':''}, ${P[k].fit.toLowerCase()} fit. `+KB.quality:KB.quality;
  else if(findMethod(t)||/decorat|print|embroid|method|technique|which (one|method)|difference/.test(s)){const m=findMethod(t);a=m?`${M[m].name}: ${M[m].best.toLowerCase()}. ${M[m].look}. AED ${M[m].unit} per print area${M[m].setup?`, plus AED ${M[m].setup} setup per area`:''}; ${M[m].moq>1?'minimum '+M[m].moq+' pieces':'no minimum'}; about ${M[m].days} working days after sign-off.`:'We offer '+Object.values(M).map(m=>`${m.name.toLowerCase()} (${m.best.toLowerCase()}, ${m.moq>1?'from '+m.moq:'no minimum'})`).join('; ')+'. I can recommend one if you tell me the item and quantity.';ch.push(['act:method:'+(m||''),'Use it on my design'])}
- else if(/minimum|moq|min order|smallest|just one|single piece/.test(s))a='Blanks start from one piece. Decorated minimums depend on the method: no minimum for DTF and direct to garment, 6 for embroidery, 24 for puff print and 25 for screen print.';
- else if(/how long|lead ?time|turnaround|when (will|can|would)|ready|deadline|urgent|rush|days|weeks/.test(s)){const m=findMethod(t);a=(m?`${M[m].name} usually takes about ${M[m].days} working days after you sign off the mockup`:'Production usually takes 4 to 8 working days after mockup sign-off, depending on the method (DTF and direct to garment are fastest, embroidery and puff the longest)')+', plus delivery. A physical sample adds a few days. A founder confirms the dates on your quote, and rush jobs are possible case by case.'}
+ else if(/minimum|moq|min order|smallest|just one|single piece/.test(s))a='Blanks start from one piece. Printing minimums depend on the method: no minimum for DTF and direct to garment, 6 for embroidery, 24 for puff print and 25 for screen print.';
+ else if(/how long|lead ?time|turnaround|when (will|can|would)|ready|deadline|urgent|rush|days|weeks/.test(s)){const m=findMethod(t);a=(m?`${M[m].name} usually takes about ${M[m].days} working days after you sign off the mockup`:'Printing usually takes 7 to 10 working days after mockup sign-off, depending on the method (DTF and direct to garment are fastest, embroidery and puff the longest)')+', plus delivery. A founder confirms the dates on your quote, and rush jobs are possible case by case.'}
  else if(/pay|deposit|invoice|credit|\bpo\b|purchase order|vat|tax|terms/.test(s))a=KB.payment;
  else if(/deliver|shipping|ship|courier|collect|pick ?up|outside dubai|abu dhabi|sharjah|international/.test(s))a=KB.delivery;
  else if(/sample/.test(s))a=KB.sample;
@@ -1517,17 +1515,18 @@ function applyCmd(t){const s=t.toLowerCase(),did=[],no=[];
 const Q={
  items:async()=>{await say('Which pieces are you thinking of? Pick one or more, or let me suggest.');chips([...Object.entries(P).map(([k,v])=>[k,v.name+' · '+v.kind.replace(/ (sweatshirt|tee|cap|hoodie)$/,' $1')]),['suggest','Not sure, suggest something']],{multi:true})},
  qty:async()=>{await say(C.items.length>1?'Roughly how many pieces in total? I’ll split it across the items, and you can adjust later.':'Roughly how many pieces?');chips([['15','10–19'],['30','20–49'],['60','50–99'],['150','100–249'],['300','250+']])},
- ctype:async()=>{await say('Who is the order for? This decides how payment works.');chips([['sme','SME or startup'],['corp','Corporate'],['gov','Government'],['sme2','Creator or brand']])},
- path:async()=>{await say('What’s the artwork situation?');chips([['visual','Logo ready to use'],['adapt','Adapt our existing logo'],['new','We need new artwork'],['reorder','Reorder of a past design']])},
- method:async()=>{await say('Any decoration in mind? If not, I’ll recommend one per item.');chips([['auto','You recommend'],['emb','Embroidery'],['screen','Screen print'],['dtf','DTF transfer'],['dtg','Direct to garment'],['puff','Puff print'],['none','No decoration, blanks only']])},
+ path:async()=>{await say('What’s the artwork situation?');chips([['visual','Logo ready to use'],['adapt','Adapt our existing logo'],['new','We need new artwork']])},
+ method:async()=>{await say('Any print method in mind? If not, I’ll recommend one per item.');chips([['auto','You recommend'],['emb','Embroidery'],['screen','Screen print'],['dtf','DTF transfer'],['dtg','Direct to garment'],['puff','Puff print'],['none','No printing, blanks only']])},
  deadline:async()=>{await say('When do you need them in hand? Pick one or type a date.');chips([['14','Within 2 weeks'],['25','In 3–4 weeks'],['45','In 1–2 months'],['flex','Flexible']])},
  delivery:async()=>{await say('Where should they go?');chips([['one','Delivery in Dubai'],['pick','Collect from the studio'],['outside','Outside Dubai']])},
- sample:async()=>{const big=totalQty()>=100||C.path==='new';await say(big?'For an order this size, a physical sample first is worth it. Would you like one?':'Would you like a physical sample to approve before the run?');chips([['y','Yes, sample first'],['n','No, the mockup is enough']])}};
-const ORDER=['items','qty','ctype','path','method','deadline','delivery','sample'];
+};
+const ORDER=['items','qty','method','delivery'];
 function missing(){return ORDER.find(k=>{if(k==='items')return!C.items.length;if(k==='qty')return!totalQty();if(k==='ctype')return!C.ctype;if(k==='path')return!C.blank&&!C.path;if(k==='method')return!C.method;if(k==='deadline')return!C.deadline&&C.dlTxt!=='flexible';if(k==='delivery')return!C.delivery;if(k==='sample')return!C.blank&&C.sample===null})}
 const totalQty=()=>C.items.reduce((a,i)=>a+(i.q||0),0)||C.qty;
 function suggestItems(){const s=[];if(C.ctx==='staff')s.push('club','allday');else if(C.ctx==='event')s.push('allday','snap');else if(C.warm||C.ctx==='team')s.push('sohood','allday');else s.push('allday','sohood');return s.map(k=>({k,q:0}))}
 
+function quickParse(t){const keep=C.items;C.items=[];C.qty=0;parse(t);const its=C.items.filter(i=>i.q>0);if(!its.length){C.items=keep;return false}C.items=its;C.method=C.method||'auto';C.path=C.path||'visual';C.delivery=C.delivery||'one';return true}
+async function quick(t){stage(4);C.step='plan';await plan(true);if(!C.contact){await say('Want this sent to the team for a confirmed quote? Tell me your name and the best email or WhatsApp number.',200);C.step='name';C.wantPlan=true;C.quickDone=true}}
 async function next(){const k=missing();if(k){stage(k==='items'||k==='qty'?2:3);C.step=k;await Q[k]();return}stage(4);C.step='plan';await plan()}
 
 /* plan + quote, priced with the same model as the Studio */
@@ -1536,27 +1535,23 @@ const WHY={emb:'Embroidery: raised, premium and durable, the natural choice for 
 function split(q){const w=[.1,.3,.3,.2,.1],o={};SIZES.forEach((z,i)=>o[z]=Math.floor(q*w[i]));let r=q-Object.values(o).reduce((a,b)=>a+b,0);for(const z of['M','L','XL','S','XXL']){if(r<=0)break;o[z]++;r--}return o}
 function buildItems(){let its=C.items.map(i=>({...i}));const tq=C.qty;if(its.some(i=>!i.q)){const known=its.reduce((a,i)=>a+(i.q||0),0),blanks=its.filter(i=>!i.q);const rest=Math.max(blanks.length*10,(tq||blanks.length*25)-known);blanks.forEach((i,n)=>i.q=Math.round(rest/blanks.length)+(n===0?rest%blanks.length:0))}
  return its.map(i=>{const p=P[i.k],colour=p.cols.includes(C.colour)?C.colour:(p.cols.includes('black')?'black':p.cols[0]);const method=C.blank?p.m[0]:recMethod(i.k,i.q);const dk=lumH(COL[colour])<.45;const area=Object.keys(p.a)[0];
-  const areas={front:art(),chest:art(),back:art(),side:art()};if(!C.blank)areas[area]=art({kind:'logo',logo:area==='chest'||area==='side'?'star':'badge',ink:dk?'#f1ede6':'#111111'});
+  const areas=blankAreas();if(!C.blank)areas[area]=art({kind:'logo',logo:area==='chest'||area==='side'?'star':'badge',ink:dk?'#f1ede6':'#111111'});
   const st={...DEF(),product:i.k,colour,method,ctype:C.ctype||'sme',path:C.path||'visual',sample:!!C.sample,fulfil:C.delivery==='pick'?'pick':'one',brand:(C.company||'Your brand').toUpperCase().slice(0,22),areas,area,view:'front'};if(p.one)st.one=i.q;else st.sizes=split(i.q);return{...i,colour,method,st,r:price(st)}})}
-async function plan(){const its=buildItems();C.plan=its;const total=its.reduce((a,i)=>a+i.r.total,0),q=its.reduce((a,i)=>a+i.q,0);
- const dp=DP[C.path||'visual'],days=Math.max(...its.map(i=>i.r.days)),t0=new Date(),quote=addBiz(t0,1),mk=addBiz(quote,C.blank?0:(C.path==='new'||C.path==='adapt'?4:2)),smp=C.sample?addBiz(mk,3):mk,ready=addBiz(smp,1+days),land=addBiz(ready,C.delivery==='pick'?0:2);
- const late=C.deadline&&land>C.deadline;
- await say(`Thanks${C.name?', '+C.name.split(' ')[0]:''}. Here’s a suggested plan for ${C.company||'you'}. It uses our real blank prices; decoration and fees are estimates until a founder confirms the quote.`,500);
+async function plan(quick){const its=buildItems();C.plan=its;const goods=its.reduce((a,i)=>a+i.r.goods,0),q=its.reduce((a,i)=>a+i.q,0),del=C.delivery==='pick'||C.delivery==='outside'?0:(goods>=2500?0:45),sub=goods+del,vat=sub*.05,total=sub+vat;
+ const dp=DP[C.path||'visual'],merged=C.mergedNote||'';
+ await say(quick?`Here’s your estimate for ${q} pieces, using our real blank prices. Printing is estimated until a founder confirms the quote.`:`Thanks${C.name?', '+C.name.split(' ')[0]:''}. Here’s your estimate. It uses our real blank prices; printing is estimated until a founder confirms the quote.`,300);
  const el=document.createElement('div');el.className='plan';
- el.innerHTML=`<div class="ph"><div><span class="lab muted">Suggested plan · ${q} pieces</span><br><b>${esc(C.company||'Your merch')}</b></div><div style="text-align:right"><span class="lab muted">Estimate incl. VAT</span><br><strong>${aed(total,0)}${(dp.tier&&!C.blank)||C.delivery==='outside'||C.sample?'+':''}</strong></div></div>
- <div class="pb">${its.map((i,n)=>`<div class="it"><img alt="" data-n="${n}"><div><b style="font-weight:500">${i.q} × ${esc(P[i.k].name)}</b> <span class="muted">(${SKU[i.k]})</span><small>${esc(i.colour)} · ${C.blank?'blank, no decoration':esc(M[i.method].name)} · ${aed(i.r.per)} each</small></div><em>${aed(i.r.total,0)}</em></div>`).join('')}
- ${C.blank?'<p class="why">Blanks only: this can go straight through the wholesale store, with trade tiers of 5–15% off from 50 pieces.</p>':`<p class="why">${[...new Set(its.map(i=>i.method))].map(m=>WHY[m]).join(' ')}</p>`}
- <div class="tl3"><div><span class="muted">Quote approved</span><b>${fmtD(quote)}</b></div><div><span class="muted">${C.blank?'Order confirmed':C.sample?'Sample signed off':'Mockup signed off'}</span><b>${fmtD(C.blank?quote:smp)}</b></div><div><span class="muted">${C.delivery==='pick'?'Ready to collect':'Delivered'}</span><b>${fmtD(land)}</b></div></div>
- ${late?`<div class="warn">That’s after your date of ${esc(C.dlTxt)}. To make it, we’d suggest DTF instead of ${esc(M[its[0].method].name.toLowerCase())}${C.sample?', skipping the physical sample':''}, or a split delivery. A founder will confirm what’s possible.</div>`:''}
- <p class="why"><b style="font-weight:500;color:var(--ink)">${esc(CT[C.ctype||'sme'].n)} terms.</b> ${esc(CT[C.ctype||'sme'].pay)}${dp.tier&&!C.blank?` Design fee: ${esc(dp.tier)} tier, quoted separately.`:''}${C.sample?' Sample: quoted separately.':''}${C.delivery==='outside'?' Delivery outside Dubai: quoted separately.':''}</p></div>
- <div class="pa"><button class="pri" data-a="send">Send to the Soho Merch team</button><button data-a="studio">${C.blank?'Open wholesale':'Open in the Studio'}</button><button data-a="edit">Change something</button><button data-a="copy">Copy plan</button></div>`;
+ el.innerHTML=`<div class="ph"><div><span class="lab muted">Estimate · ${q} pieces</span><br><b>${esc(C.company||'Your merch')}</b></div><div style="text-align:right"><span class="lab muted">Total incl. VAT</span><br><strong>${aed(total,0)}${(dp.tier&&!C.blank)||C.delivery==='outside'?'+':''}</strong></div></div>
+ <table class="qt"><thead><tr><th>Item</th><th>Qty</th><th>Each</th><th>Total</th></tr></thead><tbody>${its.map(i=>`<tr><td><b>${esc(P[i.k].name)}</b><small>${esc(i.colour)} · ${C.blank?'blank':esc(M[i.method].name.toLowerCase())+', 1 area'}</small></td><td>${i.q}</td><td>${aed(i.r.goods/i.q)}</td><td>${aed(i.r.goods,0)}</td></tr>`).join('')}</tbody>
+ <tfoot><tr><td colspan="3">Delivery${C.delivery==='pick'?' (collect)':C.delivery==='outside'?' (outside Dubai, quoted)':' in Dubai'}</td><td>${aed(del,0)}</td></tr><tr><td colspan="3">VAT 5%</td><td>${aed(vat,0)}</td></tr><tr class="t"><td colspan="3">Total</td><td>${aed(total,0)}</td></tr><tr><td colspan="3">10% deposit to confirm</td><td>${aed(total*DEPOSIT,0)}</td></tr></tfoot></table>
+ <p class="why">${C.blank?'Blanks only, no printing.':'Assumes one printed area per piece: '+[...new Set(its.map(i=>M[i.method].name.toLowerCase()))].join(' and ')+'.'} Printing takes 7–10 working days after mockup sign-off.${merged?' '+esc(merged):''}${dp.tier&&!C.blank?' Design fee quoted separately.':''}</p></div>
+ <div class="pa"><button class="pri" data-a="send">Send to the Soho Merch team</button><button data-a="quote">Add to my quote</button><button data-a="edit">Change something</button><button data-a="copy">Copy</button></div>`;
  cm.appendChild(el);scrollEnd();
- const tc=document.createElement('canvas');tc.width=tc.height=N;for(let n=0;n<its.length;n++){if(await render(its[n].st,'front',tc)){const im=el.querySelector(`img[data-n="${n}"]`);if(im)im.src=tc.toDataURL('image/webp',.85)}}
- el.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
-  if(a==='send'){b.disabled=true;bubble('Send it to the team','me');await say(`Done. In the live system this creates your brief and a draft quote v1 in the founders’ approval queue, and the team replies to ${C.contact} once a founder approves it. (This is a prototype, so nothing has been sent yet.)`)}
-  if(a==='studio'){const i=its[0];if(C.blank){wk=i.k;wCol='';wsRender();close();document.getElementById('wholesale').scrollIntoView({behavior:RM?'auto':'smooth'});return}S=JSON.parse(JSON.stringify(i.st));$('#dname').value=(C.company||'My')+' merch';commit();full();close();go('studio')}
-  if(a==='edit'){await say('What would you like to change?');chips([['items','Items'],['qty','Quantity'],['method','Decoration'],['deadline','Date'],['delivery','Delivery'],['sample','Sample'],['ctype','Client type']]);C.step='edit'}
-  if(a==='copy'){const txt=`Soho Merch plan for ${C.company} (${C.name}, ${C.contact})\n`+its.map(i=>`${i.q} x ${P[i.k].name} (${SKU[i.k]}), ${i.colour}, ${C.blank?'blank':M[i.method].name}: ${aed(i.r.total,0)}`).join('\n')+`\nEstimate incl. VAT: ${aed(total,0)}\nDelivery by: ${fmtD(land)}\nTerms: ${CT[C.ctype||'sme'].pay}`;try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch{b.textContent='Copy not available'}}}}
+  el.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='send'){if(!C.contact){C.wantPlan=true;C.quickDone=true;C.step='name';await say('Sure. What’s your name?');return}b.disabled=true;bubble('Send it to the team','me');await say(`Done. In the live system this goes to the founders’ approval queue, and the team replies to ${C.contact} with the confirmed quote and a link to pay the 10% deposit. (This is a prototype, so nothing has been sent yet.)`)}
+  if(a==='quote'){const tc=document.createElement('canvas');tc.width=tc.height=N;for(const i of its){const r=i.r;let th='';if(await render(i.st,'front',tc))th=tc.toDataURL('image/webp',.7);QB.push({kind:C.blank?'whole':'custom',name:P[i.k].name,q:i.q,goods:r.goods,fulfil:i.st.fulfil,per:r.goods/i.q,desc:`${i.colour} · ${C.blank?'blank':M[i.method].name.toLowerCase()} · ${aed(r.goods/i.q)} each`,thumb:th,s:i.st})}qSave();qRender();b.textContent='Added';b.disabled=true;await say('Added to your quote. Open it from the Quote button at the top whenever you’re ready.')}
+  if(a==='edit'){await say('What would you like to change?');chips([['items','Items'],['qty','Quantity'],['method','Printing'],['delivery','Delivery']]);C.step='edit'}
+  if(a==='copy'){const txt=`Soho Merch estimate${C.company?' for '+C.company:''}\n`+its.map(i=>`${i.q} x ${P[i.k].name}, ${i.colour}, ${C.blank?'blank':M[i.method].name}: ${aed(i.r.goods,0)}`).join('\n')+`\nEstimate incl. VAT: ${aed(total,0)}\n10% deposit to confirm: ${aed(total*DEPOSIT,0)}`;try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch{b.textContent='Copy not available'}}}}
 
 /* the conversation */
 
@@ -1573,12 +1568,13 @@ function doAct(v,label){const [_,a,arg]=v.split(':');
  else if(a==='plan'){await startPlan()}
  else if(a==='planthis'){planThis();await startPlan()}
  else if(a==='studio'){if(arg&&P[arg])setProduct(arg);commit();full();if($('#view-studio').hidden)go('studio');await say(`Here’s the ${P[S.product].name} in the Studio. Tell me what to change, for example: “navy, embroidery, ‘TEAM 2027’ on the back, 60 pieces”.`);chips([['act:upload','Upload my logo'],['act:3d','Show it in 3D'],['act:planthis','Get a quote for this']])}
- else if(a==='method'){if(arg&&P[S.product].m.includes(arg)){S.method=arg;commit();full()}if($('#view-studio').hidden)go('studio');await say(arg?`Switched your design to ${M[S.method].name.toLowerCase()}.`:'Pick a decoration in the Studio, or tell me which one you’d like.')}
+ else if(a==='method'){if(arg&&P[S.product].m.includes(arg)){S.method=arg;commit();full()}if($('#view-studio').hidden)go('studio');await say(arg?`Switched your design to ${M[S.method].name.toLowerCase()}.`:'Pick a print method in the Studio, or tell me which one you’d like.')}
  else if(a==='3d'){if($('#view-studio').hidden)go('studio');setTimeout(()=>setView('3d'),300);await say('Here it is in 3D. Drag to turn it.')}
- else if(['pricing','portfolio','wholesale'].includes(a)){if(!$('#view-studio').hidden)go('home');close();setTimeout(()=>document.getElementById(a).scrollIntoView({behavior:RM?'auto':'smooth'}),120)}
+ else if(a==='portfolio'){location.href='portfolio/index.html'}
+ else if(a==='pricing'||a==='wholesale'){close();go('wholesale')}
  }finally{C.busy=false}})()}
 async function doCommand(text){const {did,no,r}=applyCmd(text);
- if(!did.length&&!no.length){await say('I can change the blank, colour, decoration, text, logo, placement, artwork size and quantity. For example: “switch to The Hood in black, embroidery, ‘TEAM 2027’ on the back, 60 pieces”.');chips([['act:upload','Upload my logo'],['act:3d','Show it in 3D'],['act:planthis','Get a quote for this']]);return}
+ if(!did.length&&!no.length){await say('I can change the blank, colour, printing, text, logo, placement, artwork size and quantity. For example: “switch to The Hood in black, embroidery, ‘TEAM 2027’ on the back, 60 pieces”.');chips([['act:upload','Upload my logo'],['act:3d','Show it in 3D'],['act:planthis','Get a quote for this']]);return}
  await say(`${did.length?'Done: '+did.join(', ')+'. ':''}${no.length?no.join('. ')+'. ':''}It’s now the ${P[S.product].name} in ${S.colour}${r.areas.length?' with '+M[S.method].name.toLowerCase():', blank'}: ${aed(r.per)} each for ${r.q} pieces, ${aed(r.total,0)} including VAT.`);
  chips([['act:3d','Show it in 3D'],['act:upload','Upload my logo'],['act:planthis','Get a quote for this']])}
 function execActions(list){let changed=false;for(const x of list||[]){const p=()=>P[S.product];const ar=x.area&&p().a[x.area]?x.area:S.area;
@@ -1598,19 +1594,21 @@ function execActions(list){let changed=false;for(const x of list||[]){const p=()
 
 async function handle(text,vals){if(C.busy)return;C.busy=true;clearChips();bubble(text,'me');C.hist.push({role:'user',content:text});const v=vals&&vals[0];
  try{
+ if(!vals&&classify(text)==='plan'&&(!['name','company','contact'].includes(C.step)||(C.step==='name'&&!C.name))&&quickParse(text)){C.hist.push({role:'user',content:text});await quick(text);return}
  if(!vals){const kind=classify(text),contactStep=['name','company','contact'].includes(C.step),slotStep=ORDER.includes(C.step)||['desc','ctx','edit'].includes(C.step),free=['free','plan','start'].includes(C.step);
   if((kind==='command'&&!slotStep)||(kind==='question'&&(!slotStep||/\?\s*$/.test(text)))||(free&&kind!=='plan')){
    if(C.ai&&!contactStep){await aiTurn(true);await reask();return}
    if(kind==='command'){await doCommand(text)}
    else{const r=kbAnswer(text);if(r){await say(r.a);if(r.ch.length)chips(r.ch)}
     else if(free&&(findProducts(text).length||/\d/.test(text))){C.desc=text;await startPlan();return}
-    else{await say('I don’t have that answer to hand. The team can help directly at GetMerched@sohomerch.com or on WhatsApp at +971 55 669 9113, or I can plan an order or change your design.');chips([['act:plan','Plan my order'],['act:studio:','Customise my design'],['act:pricing','See prices']])}}
+    else{await say('I don’t have that answer to hand. The team can help directly at GetMerched@sohomerch.com or on WhatsApp at +971 55 669 9113, or I can plan an order or change your design.');chips([['act:plan','Get a quote'],['act:studio:','Customise my design'],['act:wholesale','Wholesale prices']])}}
    await reask();return}
   if(kind==='plan'&&free){C.desc=text;await startPlan();return}}
  if(C.step==='name'&&(text.trim().split(/\s+/).length>4||/\d/.test(text))){C.desc=text;await say('Great, I’ll plan that with you. First, what’s your name?');return}
  if(C.step==='name'){C.name=text.replace(/^(hi|hello|hey)[,!.\s]*/i,'').replace(/^(i'?m|my name is|this is)\s+/i,'').split(/\s+/).slice(0,3).join(' ').replace(/[^\p{L}\s'.-]/gu,'').trim()||text.slice(0,30);C.step='company';await say(`Nice to meet you, ${C.name.split(' ')[0]}. Which company or brand is this for?`)}
  else if(C.step==='company'){C.company=text.trim().slice(0,40);parse(text);C.step='contact';await say('And the best email or WhatsApp number to send your plan to?')}
  else if(C.step==='contact'){const em=text.match(/[^\s@]+@[^\s@]+\.[^\s@]{2,}/),ph=text.replace(/[^\d+]/g,'');if(!em&&ph.replace(/\D/g,'').length<8){await say('That doesn’t look like an email address or phone number. Could you check it?');return}C.contact=em?em[0]:ph;stage(1);
+  if(C.quickDone){C.quickDone=false;C.step='free';await say(`Thanks${C.name?', '+C.name.split(' ')[0]:''}. I’ll send the estimate above to the team; a founder confirms it and replies to ${C.contact} with the quote and a 10% deposit link. (Prototype: nothing is sent yet.)`);return}
   if(C.desc){parse(C.desc);C.step='desc';await say('Thanks. I’ve got your request, so let me ask a few things to fill in the gaps.');await next()}else if(!C.wantPlan){C.step='free';await say(`Thanks${C.name?', '+C.name.split(' ')[0]:''}. What can I help with? Ask about blanks, prices or timing, tell me what to change in your design, or ask me to plan your order.`);chips([['act:plan','Plan my order'],['act:studio:','Customise my design'],['act:pricing','Prices']])}else{C.step='desc';stage(2);await say('Thanks. Now tell me about the merch: who it’s for, what you have in mind, and any dates. Whatever you know so far is fine.');chips([['eg1','60 embroidered polos for our café staff'],['eg2','Caps and tees for an event in 3 weeks'],['eg3','Blank hoodies to print ourselves'],['eg4','Not sure yet, help me choose']])}}
  else if(C.ai&&C.step!=='edit'&&!vals){await aiTurn()}
  else if(C.step==='desc'){if(v==='eg4'||/not sure|help me choose|no idea/i.test(text)){C.items=[];await say('No problem. What’s the occasion: staff wear, an event, a team gift, or merch to sell?');chips([['staff','Staff wear'],['event','An event'],['team','Team gift or offsite'],['sell','Merch to sell']]);C.step='ctx'}else{C.desc=text;parse(text);await next()}}
@@ -1639,20 +1637,20 @@ async function aiTurn(free){try{const r0=price(S);const ctx={page:$('#view-studi
  const m=t.match(/PLAN_JSON\s*:?\s*(\{[\s\S]*\})/);if(m){t=t.slice(0,m.index).trim();try{applyAI(JSON.parse(m[1]))}catch{}}
  if(t)await say(t,300);
  if(m||C.wantPlan&&!free){C.wantPlan=true;if(!C.contact){await startPlan();return}C.step='plan';stage(4);const k=missing();if(k){await next()}else await plan()}}
- catch{C.ai=false;$('#cMode').textContent='Questions, design changes and quotes';const last=C.hist.filter(h=>h.role==='user').slice(-1)[0]?.content||'';const kind=classify(last);if(kind==='command')await doCommand(last);else{const a=kbAnswer(last);if(a){await say(a.a);if(a.ch.length)chips(a.ch)}else{C.desc=last;await startPlan()}}}}
+ catch{C.ai=false;$('#cMode').textContent='Ask anything · products, prices, quotes';const last=C.hist.filter(h=>h.role==='user').slice(-1)[0]?.content||'';const kind=classify(last);if(kind==='command')await doCommand(last);else{const a=kbAnswer(last);if(a){await say(a.a);if(a.ch.length)chips(a.ch)}else{C.desc=last;await startPlan()}}}}
 function applyAI(p){if(Array.isArray(p.items))C.items=p.items.filter(i=>P[i.product]).map(i=>({k:i.product,q:+i.qty||0}));if(p.colour&&COL[p.colour])C.colour=p.colour;if(p.method){if(p.method==='none'){C.blank=true;C.method='none'}else C.method=p.method}if(CT[p.client_type])C.ctype=p.client_type;if(DP[p.design_path])C.path=p.design_path;if(p.deadline){const d=new Date(p.deadline);if(!isNaN(d)){C.deadline=d;C.dlTxt=fmtD(d)}}if(['one','pick','outside'].includes(p.delivery))C.delivery=p.delivery;if(typeof p.sample==='boolean')C.sample=p.sample}
 fetch('/api/concierge').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ai){C.ai=true;$('#cMode').textContent='AI assistant · a founder confirms every quote'}}).catch(()=>{});
 
 /* open, close, input */
 async function open(){if(document.body.classList.contains('c-open'))return;document.body.classList.add('c-open');ct.placeholder='Ask anything, or tell me what to change';if(!C.started){C.started=true;C.step='name';stage(0);await wait(350);await say(C.desc?'Hi, I’m the Soho Merch assistant. I’ll plan that with you and come back with a suggested plan and an estimated quote. First, what’s your name?':'Hi, I’m the Soho Merch assistant. Ask me anything about our blanks, prices or process, tell me what to change in your design, or let me plan your order with a quote. To start, what’s your name?',200);if(!C.desc)chips([['act:skip','Skip for now'],['act:plan','Plan my order'],['act:studio:','Customise my design']])}}
-function close(){document.body.classList.remove('c-open');ct.placeholder=C.started?'Continue the conversation':'Ask anything about your merch';ct.blur()}
+function close(){document.body.classList.remove('c-open');ct.placeholder=C.started?'Ask anything, or tell me what to change':'Products, prices…';ct.blur()}
 ct.addEventListener('focus',open);
 cp.addEventListener('click',e=>{if(!document.body.classList.contains('c-open')&&!e.target.closest('#cX'))ct.focus()});
 $('#cX').onclick=e=>{e.stopPropagation();close()};$('#cveil').onclick=close;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('c-open'))close()});
 const grow=()=>{ct.style.height='auto';ct.style.height=Math.min(120,ct.scrollHeight)+'px'};ct.addEventListener('input',grow);
 ct.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();cf.requestSubmit()}});
-cf.onsubmit=async e=>{e.preventDefault();const t=ct.value.trim();if(!t)return;ct.value='';grow();if(!C.started){C.desc=t;C.hist.push({role:'user',content:t});bubble(t,'me');await open();return}handle(t)};
+cf.onsubmit=async e=>{e.preventDefault();const t=ct.value.trim();if(!t)return;ct.value='';grow();if(!C.started&&classify(t)==='plan'&&quickParse(t)){C.started=true;C.step='free';document.body.classList.add('c-open');C.hist.push({role:'user',content:t});bubble(t,'me');await quick(t);return}if(!C.started){C.desc=t;C.hist.push({role:'user',content:t});bubble(t,'me');await open();return}handle(t)};
 }
 
 /* ---------- Soho Merch's own photoshoot, film and portfolio (served from sohomerch.com) ---------- */
@@ -1696,7 +1694,7 @@ let tx0=null;lbx.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{pa
 /* product cards: hover or tap "On model" to see the real photoshoot */
 function addModels(){if(!document.body.classList.contains('media-on'))return;$$('#cards .pc').forEach(c=>{if(c.querySelector('.mdl'))return;const k=c.dataset.open,L=photos(k,CARDC[k]);if(!L.length)return;const box=c.querySelector('.img');const im=document.createElement('img');im.className='mdl';im.alt=`${P[k].name} on model`;mimg(im,L[0],640);box.appendChild(im);const t=document.createElement('span');t.className='mt';t.textContent='On model';t.setAttribute('role','button');t.tabIndex=0;box.appendChild(t)})}
 document.addEventListener('click',e=>{const t=e.target.closest('.pc .mt');if(!t)return;e.stopPropagation();e.preventDefault();const c=t.closest('.pc');c.classList.toggle('show-m');t.textContent=c.classList.contains('show-m')?'Mockup':'On model'},true);
-const _cards=cards;cards=function(){_cards();addModels()};
+
 
 /* studio: real photos of the selected blank and colour */
 function onm(){const g=$('#onmG');if(!g||!document.body.classList.contains('media-on'))return;const key=S.product+'|'+S.colour;if(g.dataset.k===key)return;g.dataset.k=key;const L=photos(S.product,S.colour),exact=!!(MP[S.product]||{})[S.colour];
@@ -1711,10 +1709,9 @@ function build(){
  $$('#lbs .lbi').forEach((b,n)=>{const[k,c,i]=LOOK[n];mimg(b.querySelector('img'),photos(k,c)[i]||photos(k,c)[0],640)});
  $('#lbs').onclick=e=>{const b=e.target.closest('.lbi');if(!b)return;const k=b.dataset.k,c=b.dataset.c;setProduct(k);if(P[k].cols.includes(c)){S.colour=c;commit()}full();go('studio')};
  const sc=$('#lbs'),step=()=>Math.max(260,sc.clientWidth*.8);$('#lbPrev').onclick=()=>sc.scrollBy({left:-step(),behavior:RM?'auto':'smooth'});$('#lbNext').onclick=()=>sc.scrollBy({left:step(),behavior:RM?'auto':'smooth'});
- $('#pj').innerHTML=PJ.map((p,n)=>`<button class="pjc" data-n="${n}"><div class="ph3"><img class="c" alt="${esc(p.n)} project"><img class="h" alt=""></div><div class="t"><b>${esc(p.n)}</b><span>${esc(p.t)}</span></div></button>`).join('');
+ $('#pj').innerHTML=PJ.map((p,n)=>`<a class="pjc" data-n="${n}" href="portfolio/${p.u}.html"><div class="ph3"><img class="c" alt="${esc(p.n)} project"><img class="h" alt=""></div><div class="t"><b>${esc(p.n)}</b><span>${esc(p.t)}</span></div></a>`).join('');
  $$('#pj .pjc').forEach((b,n)=>{mimg(b.querySelector('img.c'),PJ[n].c,1080);mimg(b.querySelector('img.h'),PJ[n].h,1080)});
- $('#pj').onclick=e=>{const b=e.target.closest('.pjc');if(!b)return;const p=PJ[+b.dataset.n];openLB(p.n,p.t,p.g,0,`${p.d?esc(p.d)+' ':''}<a href="https://www.sohomerch.com/portfolio/${p.u}/" target="_blank" rel="noopener">Full project on sohomerch.com</a>`)};
- const v=$('#filmV');['/media/2026/07/SOHOMERCH-WEBSITE-BANNER-VIDEO-3.mp4',MB+'2026/07/SOHOMERCH-WEBSITE-BANNER-VIDEO-3.mp4'].forEach(u=>{const s=document.createElement('source');s.src=u;s.type='video/mp4';v.appendChild(s)});
+  const v=$('#filmV');['/media/2026/07/SOHOMERCH-WEBSITE-BANNER-VIDEO-3.mp4',MB+'2026/07/SOHOMERCH-WEBSITE-BANNER-VIDEO-3.mp4'].forEach(u=>{const s=document.createElement('source');s.src=u;s.type='video/mp4';v.appendChild(s)});
  v.addEventListener('loadeddata',()=>v.classList.add('ok'));
  let userPaused=false;new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(on&&!userPaused&&!RM)v.play().catch(()=>{});else if(!on)v.pause()},{threshold:.35}).observe(v);
  const pI=['<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>','<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>'];
@@ -1722,7 +1719,7 @@ function build(){
  const pb=$('#fPlay'),sb=$('#fSnd');const paint=()=>{pb.innerHTML=v.paused?pI[1]:pI[0];pb.setAttribute('aria-label',v.paused?'Play film':'Pause film');sb.innerHTML=v.muted?sI[0]:sI[1];sb.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off')};
  v.addEventListener('play',paint);v.addEventListener('pause',paint);paint();
  pb.onclick=()=>{if(v.paused){userPaused=false;v.play().catch(()=>{})}else{userPaused=true;v.pause()}};sb.onclick=()=>{v.muted=!v.muted;if(!v.muted&&v.paused)v.play().catch(()=>{});paint()};
- addModels();onm();
+ onm();
  }
 
 /* only switch these sections on where the photos actually load (the live site); elsewhere the page keeps its mockups */
@@ -1734,9 +1731,9 @@ window.SMX={N};commit();ui();renderSaved();route();
 (async()=>{await (document.fonts?document.fonts.ready:Promise.resolve()).catch(()=>{});artCache.clear();await renderHero();refresh();
  const feat={allday:['white','logo','stack','#111111'],ohso:['sand','logo','script','#111111'],crop:['blush','text','','#111111'],long:['black','logo','badge','#f1ede6'],club:['navy blue','none','','#f1ede6'],clique:['heather grey','logo','stack','#111111'],sohood:['black','logo','badge','#f1ede6'],zip:['black','none','','#f1ede6'],snap:['dark green','logo','star','#f1ede6']};
  const tc=document.createElement('canvas');tc.width=tc.height=N;
- for(const[k,[c,kind,logo,ink]]of Object.entries(feat)){const st={...DEF(),product:k,colour:c,brand:S.brand,method:k==='snap'||k==='club'||k==='zip'?'emb':'screen',areas:{front:art({kind,logo,ink,text:'SOHO\nSTUDIO',font:'serif'}),chest:art({kind:k==='club'||k==='zip'?'logo':'none',logo:'badge',ink}),back:art(),side:art()}};
+ for(const[k,[c]]of Object.entries(feat)){const st={...DEF(),product:k,colour:c,brand:S.brand,areas:blankAreas()};
   if(await render(st,'front',tc))thumbs[k]=tc.toDataURL('image/webp',.88);await new Promise(r=>setTimeout(r,0))}
- cards();ui();ptab();
+ cards();ui();
  const cta={...DEF(),brand:S.brand};if(await render(cta,'back',tc))$('#ctaImg').src=tc.toDataURL('image/webp',.88);
  $$('.pc').forEach(el=>io.observe(el));
 })();
@@ -1804,7 +1801,7 @@ dispatchEvent(new Event('sm3d-ready'));
            secondary (human element): Raw Brick #A85840 · City Sky #A5B9C6 · Canopy #333E2C · Taxi #D89833
    Type    headline Eighties Comeback Medium Semi Condensed -> Libre Caslon Condensed 500 until the licensed webfont is added
            secondary Lyyra Standard Bold / body Lyyra Standard Regular -> Schibsted Grotesk
-   Logo    sohomerch. wordmark, Curated Apparel lockup, sm. monogram, star used sparingly as decoration
+   Logo    sohomerch. wordmark, Curated Apparel lockup, sm. monogram, star used sparingly as printing
    ========================================================================== */
 body{letter-spacing:0;font-family:var(--sans)}
 h2{font-size:clamp(40px,5.2vw,68px)}
@@ -1944,5 +1941,149 @@ body:not(.in-studio)::after{background:var(--canopy)}
 (()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');document.querySelectorAll('[data-today]').forEach(e=>e.textContent=`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()}`);
 const L=document.getElementById('launch');if(L)L.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b&&typeof setProduct==='function'){setProduct(b.dataset.open);go('studio')}});})();
 </script>
+<style id="v3">
+/* ===== v3: client change list ===== */
+/* nav */
+.links a{color:inherit;text-decoration:none;padding:12px 0;opacity:.85;transition:opacity .3s}
+.links a:hover{opacity:1}
+.nav .login{order:2;color:inherit;text-decoration:none;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:12px 4px;opacity:.9}
+.nav .login:hover{opacity:1}
+.nav .qpill{order:3}.nav #navCta{order:4}
+.qpill{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid currentColor;border-radius:2px;background:transparent;color:inherit;font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.qpill[hidden]{display:none}
+.qpill b,.qbtn b{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:6px;border-radius:50%;background:var(--taxi);color:var(--asphalt);font-size:10px;letter-spacing:0}
+@media(max-width:1020px){.nav .login{margin-left:auto}.nav .btn{margin-left:0}}
+@media(max-width:600px){.nav{gap:12px}.nav .login{font-size:10px;letter-spacing:.1em}}
+
+/* hero brand field */
+.try{width:340px}
+.try .bin{display:flex;border:1px solid rgba(241,237,230,.55);background:rgba(20,17,20,.28);margin-top:4px}
+.try .bin input{flex:1;width:auto;height:56px;border:0;border-radius:0;background:transparent;padding:0 14px;font:500 22px/1 var(--serif);color:var(--marble)}
+.try .bin input::placeholder{color:rgba(241,237,230,.6)}
+.try .bin input:focus{outline:none}
+.try .bin:focus-within{border-color:var(--marble);background:rgba(20,17,20,.42)}
+.try .bin button{flex:none;width:56px;border:0;background:var(--marble);color:var(--asphalt);cursor:pointer;display:grid;place-items:center;transition:background-color .3s ease}
+.try .bin button:hover{background:var(--taxi)}
+.try .bin button svg{animation:nudge 2.4s var(--ease2) infinite}
+@keyframes nudge{0%,60%,100%{transform:none}30%{transform:translateX(4px)}}
+.try label.lab{font-size:11px;opacity:.95}
+.try p{margin-top:8px}
+@media(max-width:900px){.try{width:auto}}
+
+/* product cards: on-model photo first, the clean blank on hover */
+.pc .img{position:relative}
+.pc .ap{position:absolute;inset:0;display:grid;place-items:center}
+.pc .ap img{width:88%;height:88%;object-fit:contain}
+.pc .mdl,body.media-on .pc .mdl{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;opacity:1;transform:none;transition:opacity .6s ease,transform 1.1s var(--ease2)!important}
+.pc:hover .mdl,.pc:focus-visible .mdl,body.media-on .pc:hover .mdl{opacity:0;transform:scale(1.03)}
+.pc .mt,body.media-on .pc .mt{display:block;position:absolute;z-index:2;left:10px;top:auto;bottom:10px;padding:7px 10px;border-radius:2px;background:rgba(241,237,230,.92);color:var(--ink);font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;transition:opacity .4s ease}
+.pc:hover .mt{opacity:0}
+@media(hover:none){.pc .ap{inset:auto 8px 8px auto;width:34%;height:34%;z-index:2;background:var(--bone);border:1px solid var(--line)}.pc .mt{display:none!important}}
+
+/* process: five simple steps */
+.steps5{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.steps5 li{display:grid;gap:12px;align-content:start;min-height:128px;padding:18px;border:1px solid rgba(241,237,230,.22)}
+.steps5 b{font:500 34px/1 var(--serif)}
+@media(max-width:900px){.steps5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps5{grid-template-columns:1fr}}
+.more{display:inline-flex;align-items:center;gap:10px;padding-bottom:6px;border-bottom:1px solid currentColor;color:inherit;text-decoration:none;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.more svg{transition:transform .4s var(--ease2)}.more:hover svg{transform:translateX(4px)}
+a.pjc{display:block;color:inherit;text-decoration:none}
+
+/* big wordmark below the footer, like sohomerch.com */
+.bigmark{margin-top:clamp(48px,7vw,96px);color:var(--marble)}
+.bigmark svg{display:block;width:100%;height:auto}
+.legal{margin-top:16px;text-align:left;font-size:12.5px;opacity:.7}
+
+/* concierge: say what it does */
+.cask{flex:none;align-self:center;padding:7px 9px;border-radius:2px;background:var(--ink);color:var(--bg);font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+body.c-open .cask{display:none}
+.plan .qt{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0 4px}
+.plan .qt th{text-align:left;font:600 10px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:6px 4px;border-bottom:1px solid var(--line)}
+.plan .qt td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.plan .qt td small{display:block;color:var(--muted);font-size:12px}
+.plan .qt th:not(:first-child),.plan .qt td:not(:first-child){text-align:right;white-space:nowrap}
+.plan .qt tfoot td{border-bottom:0;padding:4px}
+.plan .qt tfoot tr.t td{font-weight:600;border-top:1px solid var(--ink);padding-top:7px}
+
+/* studio: products folded away, colour first */
+.pickT{width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:inherit;text-align:left;cursor:pointer}
+.pickT:hover{border-color:var(--ink)}
+.pickT img{width:52px;height:52px;object-fit:contain;background:var(--stage)}
+.pickT .pt2{display:grid;gap:3px}
+.pickT b{font:500 20px/1.1 var(--serif)}
+.pickT .chev{display:flex;align-items:center;gap:6px;font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pickT svg{transition:transform .3s ease}
+.pick.open .pickT svg{transform:rotate(180deg)}
+.pick .pgrid{margin-top:10px}
+.mth button:not([aria-pressed=true]) small{display:none}
+.whole-only{display:none}
+body.o-whole .whole-only{display:block}
+body.o-whole .cust-only{display:none}
+@media(min-width:1181px){body.o-whole .sgrid{grid-template-columns:300px minmax(0,1fr) 480px}}
+.otabs{grid-template-columns:1fr 1fr!important;margin-bottom:0}
+.otabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ost{display:grid;gap:18px;align-content:start}
+.ost[hidden]{display:none}
+.qbox{display:grid;gap:10px;padding:12px;border:1px solid var(--ink);border-radius:3px;background:var(--card)}
+.qbox[hidden]{display:none}
+.qbox .qh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.qbox .qh b{font:500 20px/1 var(--serif)}
+.qbox ul,.qitems{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.qbox li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13.5px}
+.qitems li{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:8px;border:1px solid var(--line)}
+.qbox img,.qitems img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--stage)}
+.qbox small,.qitems small{display:block;color:var(--muted);font-size:12.5px}
+.qitems em{font-style:normal;white-space:nowrap}
+.qbox .x,.qitems .x{width:28px;height:28px;border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+.qbox .x:hover,.qitems .x:hover{color:var(--ink)}
+.qbtn.has{background:var(--ink);color:var(--bg)}
+.qty{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.qty button{height:54px;border:0;background:var(--card);font-size:22px;cursor:pointer;color:inherit}
+.qty button:hover{background:var(--bone)}
+.qty input{width:100%;border:0;border-inline:1px solid var(--line);background:var(--bg);text-align:center;font:500 28px/1 var(--serif);-moz-appearance:textfield;appearance:textfield}
+.qty input::-webkit-inner-spin-button,.qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.szd summary,.bdd summary{cursor:pointer;padding:12px 0 4px;color:var(--muted);font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;list-style:none}
+.szd summary::after,.bdd summary::after{content:" +"}
+.szd[open] summary::after,.bdd[open] summary::after{content:" −"}
+.szd[hidden]{display:none}
+.pp{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:3px}
+.pp>div{padding:12px 14px}.pp>div+div{border-left:1px solid var(--line)}
+.pp strong{display:block;margin-top:6px;font:500 28px/1.05 var(--serif)}
+.dep{margin-top:10px;padding:10px 12px;border-left:3px solid var(--taxi);background:rgba(216,152,51,.13);font-size:13.5px}
+.dep:empty{display:none}
+.dep.big{display:grid;gap:4px;margin-top:14px}
+.dep.big b{font:500 22px/1.1 var(--serif)}
+.hint{margin-top:10px;font-size:13.5px}
+.hint button{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row2 .btn{padding:0 12px}
+.suf{display:grid;gap:12px;margin:18px 0 10px}
+.suf label{display:grid;gap:6px;font-size:13px}
+.suf input{height:46px;padding:0 12px;border:1px solid var(--line);border-radius:2px;background:var(--card);font-size:16px}
+.sheet.su{max-width:520px}
+.sheet.su p{margin-top:8px}
+
+/* fixes after first review */
+.pgrid[hidden]{display:none}
+.cust-only{display:grid;gap:22px}
+body.o-whole .cust-only{display:none}
+.otabs{min-height:44px;overflow:visible;flex:none}
+.otabs button{color:var(--ink);font-weight:500}
+.otabs button[aria-pressed=true]{color:var(--bg)}
+.links a{text-transform:none;letter-spacing:normal}
+.pp strong{font-size:24px;white-space:nowrap}
+.qitems li{grid-template-columns:56px minmax(0,1fr) auto}
+.qitems em{display:block;margin-top:4px;font-weight:600}
+#modal .mgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){#modal .mgrid{grid-template-columns:1fr}}
+.tl4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tl4 div{padding:8px 6px;border:1px solid var(--line);border-radius:2px;text-align:center;font-size:11.5px;color:var(--muted)}
+.tl4 b{display:block;margin-bottom:3px;color:var(--ink);font-size:13px;font-weight:600}
+.tl4 .on{background:var(--ink);color:var(--bg)}.tl4 .on b{color:var(--bg)}
+.cta .legal{max-width:none;margin:16px 0 0;text-align:left}
+@media(max-width:600px){.nav .login{display:none}}
+
+</style>
 </body>
 </html>
