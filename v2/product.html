@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soho Merch · Apparel</title>
+<meta name="description" content="Choose the colour, quantity and sizes, add it to your quote and pick how it’s designed.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://soho-djna.vercel.app/og/home.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/v2/app.css">
+<style>
+.crumbs{font-size:14px;color:var(--steel);padding-top:22px}
+.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.pp{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,72px);padding-top:20px;padding-bottom:clamp(56px,7vw,96px);align-items:start}
+.gal{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;position:sticky;top:88px}
+.thumbs{display:grid;gap:10px;align-content:start}
+.thumbs button{padding:0;border:1px solid transparent;border-radius:var(--r);overflow:hidden;cursor:pointer;background:var(--stone);aspect-ratio:4/5}
+.thumbs button[aria-pressed=true]{border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs img.bl{object-fit:contain;padding:6%}
+.main{aspect-ratio:4/5;position:relative}
+.main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.main img.bl{object-fit:contain;padding:9%}
+.main .tag{position:absolute;left:14px;top:14px;background:var(--paper);border-radius:999px;padding:6px 12px;font-size:13px}
+.buy{display:grid;gap:26px}
+.kind{font-size:14.5px;color:var(--steel)}
+.buy h1{font-size:clamp(56px,6vw,96px);line-height:.88;margin-top:6px}
+.desc{font-size:18px;line-height:1.5;color:var(--rubber);max-width:40ch}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.price b{font-size:30px;font-weight:600;letter-spacing:-.02em}
+.st{display:grid;gap:12px;padding-top:22px;border-top:1px solid var(--line)}
+.st-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.st-h h2{font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:0;line-height:1.3}
+.st-h h2 span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--marble);font-size:12.5px;margin-right:10px;vertical-align:1px}
+.st-h small{font-size:14px;color:var(--steel)}
+.sws{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(20,17,20,.2);position:relative}
+.sw[aria-pressed=true]::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--ink)}
+.qs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.qs button{border:1px solid var(--line2);background:transparent;border-radius:var(--r);padding:10px 4px;cursor:pointer;display:grid;gap:2px;text-align:center}
+.qs button b{font-size:17px;font-weight:600}
+.qs button span{font-size:12px;color:var(--steel)}
+.qs button[aria-pressed=true]{background:var(--ink);color:var(--marble);border-color:var(--ink)}
+.qs button[aria-pressed=true] span{color:var(--sand)}
+.qrow{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--steel)}
+.qrow .step{height:44px}.qrow .step input{width:64px;font-size:16px}
+.sum{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:16px 0 0;border-top:1px solid var(--line)}
+.sum b{font-size:22px;font-weight:600}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}
+.next div{background:var(--paper);border-radius:var(--r);padding:10px 12px;font-size:13px;line-height:1.35}
+.next div b{display:block;font-size:13.5px}
+.dets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);padding-block:clamp(48px,6vw,88px);border-top:1px solid var(--line)}
+.dets h2{font-size:clamp(30px,2.6vw,38px);margin-bottom:16px}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:15px;margin:0}
+.dl dt{color:var(--steel)}.dl dd{margin:0}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin-top:8px;color:var(--steel);font-size:15px}
+@media(max-width:940px){.pp{grid-template-columns:1fr}.gal{position:static;grid-template-columns:1fr}.thumbs{grid-auto-flow:column;grid-auto-columns:72px;order:2;overflow-x:auto}.dets{grid-template-columns:1fr}.next{grid-template-columns:1fr}}
+@media(max-width:520px){.qs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sticky-add{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);padding:10px var(--pad);display:none;gap:12px;align-items:center;justify-content:space-between}
+@media(max-width:940px){.sticky-add.on{display:flex}}
+</style>
+</head>
+<body>
+<main id="main" class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb" id="crumbs"></nav>
+  <div class="pp">
+    <div class="gal"><div class="thumbs" id="thumbs" role="group" aria-label="Photos"></div><div class="ph main" id="mainPh"></div></div>
+    <div class="buy">
+      <div><p class="kind" id="kind"></p><h1 id="name"></h1></div>
+      <p class="desc" id="desc"></p>
+      <div class="price"><b id="unit"></b><span class="muted" id="unitL"></span></div>
+
+      <section class="st" aria-labelledby="s1"><div class="st-h"><h2 id="s1"><span>1</span>Colour</h2><small id="colN"></small></div><div class="sws" id="sws" role="group" aria-label="Colour"></div></section>
+
+      <section class="st" aria-labelledby="s2"><div class="st-h"><h2 id="s2"><span>2</span>Quantity</h2><small>Price per piece drops at 10, 20 and 50</small></div>
+        <div class="qs" id="qs" role="group" aria-label="Quick quantities"></div>
+        <div class="qrow"><span class="step"><button id="qm" aria-label="Fewer">−</button><input id="qi" inputmode="numeric" aria-label="Quantity"><button id="qp" aria-label="More">+</button></span><span>or type any number</span></div></section>
+
+      <section class="st" aria-labelledby="s3" id="szSec"><div class="st-h"><h2 id="s3"><span>3</span>Sizes</h2><small id="szN"></small></div>
+        <div class="szg" id="szg"></div><p class="note">Change any size and the total updates. <button class="link" id="even">Split evenly again</button></p></section>
+
+      <div class="sum"><span id="sumL"></span><b id="sumV"></b></div>
+      <button class="btn wide" id="add" style="min-height:56px;font-size:16px">Add to quote</button>
+      <div><p class="small muted">Next, in your quote, choose how it’s designed:</p>
+        <div class="next"><div><b>Design it yourself</b>Your logo or text, placed in the studio</div><div><b>Use my artwork</b>Send your logo, we design it free</div><div><b>Just the apparel</b>No print, the garment as it is</div></div></div>
+    </div>
+  </div>
+
+  <section class="dets" aria-label="Details">
+    <div><h2>Fabric and fit</h2><dl class="dl" id="fab"></dl></div>
+    <div><h2>Printing</h2><dl class="dl" id="prt"></dl></div>
+    <div><h2>Good to know</h2>
+      <details><summary>Can I order different sizes?</summary><p>Yes. Split the quantity across S to XXL however you need. You can still change sizes in your quote before you send it.</p></details>
+      <details><summary>What if I don’t have a design yet?</summary><p>Choose “Use my artwork” in your quote and send us your logo. Our designer prepares the design and a mockup for free.</p></details>
+      <details><summary>When do I pay?</summary><p>Nothing is paid when you request a quote. Once you approve the mockup, a 10% deposit confirms the order and the rest is due on delivery.</p></details>
+      <details><summary>How long does it take?</summary><p>Most orders are printed in 4 to 8 working days after you approve the mockup, depending on the print method.</p></details>
+    </div>
+  </section>
+
+  <section style="padding-bottom:clamp(64px,8vw,120px)" aria-labelledby="moreH"><div class="sec-head"><h2 id="moreH" style="font-size:clamp(36px,4vw,56px)">Add another piece.</h2><a class="link" href="/v2/#apparel">See all apparel</a></div><div class="grid" id="more"></div></section>
+</main>
+<div class="sticky-add" id="stk"><span><b id="stkN"></b><br><span class="small muted" id="stkV"></span></span><button class="btn" id="add2">Add to quote</button></div>
+<script src="/v2/engine.js"></script>
+<script src="/v2/app.js"></script>
+<script>
+{
+const {$,$$,esc,aed,cap,DESC,CAT,catOf,CARDC,photos,mimg,blankShot,splitQ,addLine,bump,openDrawer,card,hydrate}=V2,{P,COL,M,AREA_N,SIZES,tierIdx}=ENG;
+const qp=new URLSearchParams(location.search);const k=P[qp.get('p')]?qp.get('p'):'ohso',p=P[k];
+let colour=p.cols.includes(qp.get('c'))?qp.get('c'):(CARDC[k]&&p.cols.includes(CARDC[k])?CARDC[k]:p.cols[0]),qty=20,sizes=splitQ(20),view=0;
+document.title=`${p.name} · Soho Merch`;
+const cat=catOf(k);
+$('#crumbs').innerHTML=`<a href="/v2/#apparel">Apparel</a> / <a href="/v2/?cat=${cat}#apparel">${CAT[cat].n}</a> / <span aria-current="page">${esc(p.name)}</span>`;
+$('#kind').textContent=`${p.kind}${p.gsm?', '+p.gsm+' GSM':''}`;$('#name').textContent=p.name;$('#desc').textContent=DESC[k];
+if(p.one)$('#szSec').remove();
+
+/* gallery: model photos for the colour first, then the plain garment front and back */
+const BAD=new Set();
+function views(){const v=photos(k,colour).filter(u=>!BAD.has(u)).map(u=>({t:'m',u}));v.push({t:'b',view:'front'});if(p.v.back)v.push({t:'b',view:'back'});return v}
+function paintGal(){const v=views();if(view>=v.length)view=0;
+ $('#thumbs').innerHTML=v.map((x,i)=>`<button aria-pressed="${i===view}" aria-label="${x.t==='m'?'Photo on a model '+(i+1):'Plain garment, '+x.view}" data-i="${i}"><img alt="" class="${x.t==='b'?'bl':''}"></button>`).join('');
+ $$('#thumbs img').forEach((im,i)=>{const x=v[i];if(x.t==='m'){mimg(im,x.u,240,()=>{x.bad=1;im.closest('button').hidden=true})}else blankShot(k,colour,x.view,240).then(u=>u&&(im.src=u))});
+ paintMain()}
+function paintMain(){const x=views()[view]||views().at(-1);const box=$('#mainPh');box.innerHTML=`<img alt="${esc(p.name)} in ${esc(colour)}${x.t==='m'?' on a model':', '+x.view}" class="${x.t==='b'?'bl':''}">${x.t==='b'?`<span class="tag">${x.view==='back'?'Back':'Front'}, plain</span>`:''}`;const im=$('img',box);
+ if(x.t==='m'){im.style.opacity=0;mimg(im,x.u,1080,()=>{BAD.add(x.u);view=views().findIndex(v=>v.t==='b');paintGal()},()=>im.style.opacity=1)}else blankShot(k,colour,x.view,900).then(u=>u&&(im.src=u))}
+$('#thumbs').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;view=+b.dataset.i;$$('#thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));paintMain()};
+
+/* steps */
+function paintSw(){$('#sws').innerHTML=p.cols.map(c=>`<button class="sw" style="background:${COL[c]}" aria-label="${cap(c)}" title="${cap(c)}" aria-pressed="${c===colour}" data-c="${c}"></button>`).join('');$('#colN').textContent=cap(colour)}
+$('#sws').onclick=e=>{const b=e.target.closest('[data-c]');if(!b||b.dataset.c===colour)return;colour=b.dataset.c;view=0;paintSw();paintGal();history.replaceState(null,'',`?p=${k}&c=${encodeURIComponent(colour)}`)};
+const PRE=[10,20,30,50,100];
+function paintQ(){$('#qs').innerHTML=PRE.map(n=>`<button data-n="${n}" aria-pressed="${n===qty}"><b>${n}</b><span>${aed(p.t[tierIdx(n)])} each</span></button>`).join('');$('#qi').value=qty;
+ if(!p.one){$('#szg').innerHTML=SIZES.map(z=>`<label>${z}<input inputmode="numeric" data-z="${z}" value="${sizes[z]}" aria-label="Size ${z}"></label>`).join('');$('#szN').textContent=`Adds up to ${qty}`}
+ const u=p.t[tierIdx(qty)];$('#unit').textContent=aed(u);$('#unitL').textContent=`each at ${qty} ${qty===1?'piece':'pieces'}, before printing`;
+ $('#sumL').textContent=`${qty} × ${p.name}, ${colour}`;$('#sumV').textContent=aed(u*qty);$('#stkN').textContent=`${qty} × ${p.name}`;$('#stkV').textContent=`${aed(u*qty)} before printing`}
+function setQ(n){qty=Math.max(1,Math.min(5000,n|0||1));sizes=splitQ(qty);paintQ()}
+$('#qs').onclick=e=>{const b=e.target.closest('[data-n]');if(b)setQ(+b.dataset.n)};
+$('#qm').onclick=()=>setQ(qty-1);$('#qp').onclick=()=>setQ(qty+1);$('#qi').onchange=e=>setQ(+e.target.value);
+if(!p.one)$('#szg').onchange=e=>{const z=e.target.dataset.z;if(!z)return;sizes[z]=Math.max(0,+e.target.value|0);qty=Math.max(1,SIZES.reduce((a,s)=>a+sizes[s],0));if(!SIZES.some(s=>sizes[s]))sizes=splitQ(qty);paintQ()};
+if(!p.one)$('#even').onclick=()=>setQ(qty);
+function add(){const l=addLine({k,colour,qty,sizes:p.one?null:{...sizes}});bump();openDrawer(l.id)}
+$('#add').onclick=add;$('#add2').onclick=add;
+new IntersectionObserver(([e])=>$('#stk').classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe($('#add'));
+
+/* details */
+$('#fab').innerHTML=[['Style',p.kind],['Weight',p.gsm?p.gsm+' GSM':'Structured'],['Fit',p.fit],['Sizes',p.one?'One size':'S, M, L, XL, XXL'],['Colours',p.cols.map(cap).join(', ')]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+$('#prt').innerHTML=[['Print areas',Object.keys(p.a).map(a=>AREA_N[a]).join(', ')],['Methods',p.m.map(m=>M[m].name).join(', ')],['Design help','Free, with a mockup before you pay'],['Ready in','4 to 8 working days after approval']].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+const others=[...CAT[cat].k,...Object.keys(P)].filter((x,i,a)=>x!==k&&a.indexOf(x)===i).slice(0,3);
+$('#more').innerHTML=others.map(x=>card(x)).join('');hydrate($('#more'));
+paintSw();paintQ();paintGal();
+}
+</script>
+</body>
+</html>

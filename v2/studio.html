@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design studio · Soho Merch</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://soho-djna.vercel.app/og/studio.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/v2/app.css">
+<style>
+html,body{height:100%}
+body{display:grid;grid-template-rows:64px minmax(0,1fr);background:var(--stone)}
+.top{display:flex;align-items:center;gap:16px;padding:0 18px;background:var(--marble);border-bottom:1px solid var(--line)}
+.top .logo svg{height:18px}
+.top .what{margin:0 auto;text-align:center;font-size:14.5px;line-height:1.25}
+.top .what b{display:block;font-size:15.5px}
+.top .acts{display:flex;gap:8px}
+.ws{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:0}
+.stage{position:relative;display:grid;place-items:center;min-height:0;overflow:hidden;padding:24px 24px 88px;background:radial-gradient(circle at 50% 40%,#ece6dc,var(--stone) 70%)}
+.cvw{position:relative;width:min(100%,calc(100vh - 200px));aspect-ratio:1;transition:transform .5s var(--ease)}
+#cv{width:100%;height:100%;display:block;touch-action:none}
+.cvw.zoom{transform:scale(2.1)}
+.hint{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:rgba(248,246,242,.92);border-radius:999px;padding:8px 16px;font-size:13.5px;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+.views{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:4px;background:rgba(248,246,242,.94);padding:4px;border-radius:999px;box-shadow:0 4px 20px rgba(20,17,20,.08)}
+.views button{height:40px;padding:0 18px;border-radius:999px;border:0;background:none;cursor:pointer;font-size:14.5px}
+.views button[aria-pressed=true]{background:var(--ink);color:var(--marble)}
+.busy{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--steel);pointer-events:none}
+.panel{background:var(--paper);border-left:1px solid var(--line);overflow:auto;display:flex;flex-direction:column}
+.pb{padding:22px 22px 8px;display:grid;gap:26px}
+.grp{display:grid;gap:10px}
+.grp h2{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:0;line-height:1.3;display:flex;justify-content:space-between;gap:4px}
+.grp h2 small{font-weight:400;color:var(--steel);font-size:13.5px}
+.sws{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(20,17,20,.2);position:relative}
+.sw[aria-pressed=true]::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--ink)}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.areas button{height:44px;border:1px solid var(--line2);background:transparent;border-radius:var(--r);cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:14px}
+.areas button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#fff}
+.areas i{width:8px;height:8px;border-radius:50%;background:var(--taxi)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line2);border-radius:var(--r);overflow:hidden}
+.seg button{height:42px;border:0;background:none;cursor:pointer;font-size:13.5px;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--marble)}
+.drop{border:1.5px dashed var(--line2);border-radius:6px;padding:22px 14px;text-align:center;display:grid;gap:8px;justify-items:center;cursor:pointer;font-size:14px}
+.drop.over{border-color:var(--ink);background:#fff}
+.lib{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.lib button{aspect-ratio:1;border:1px solid var(--line);border-radius:var(--r);background:#fff;cursor:pointer;padding:6px}
+.lib button.dk{background:#2a2628}
+.lib button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.lib img{width:100%;height:100%;object-fit:contain}
+textarea.t{border:1px solid var(--line2);border-radius:var(--r);padding:10px 12px;font-size:16px;min-height:64px;resize:vertical;background:#fff;width:100%}
+select{border:1px solid var(--line2);border-radius:var(--r);padding:10px 12px;background:#fff;width:100%;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.meth{display:grid;gap:6px}
+.meth button{border:1px solid var(--line2);background:transparent;border-radius:var(--r);padding:10px 12px;text-align:left;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+.meth button span{font-size:12.5px;color:var(--steel)}
+.meth button em{font-style:normal;font-size:13px;color:var(--steel);grid-row:1/3;grid-column:2;align-self:center}
+.meth button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#fff}
+.foot{margin-top:auto;position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:16px 22px;display:grid;gap:10px}
+.foot .tot b{font-size:19px}
+/* product picker */
+.pick{position:fixed;inset:0;z-index:50;background:var(--marble);overflow:auto;padding:clamp(24px,4vw,56px) var(--pad)}
+.pick h1{font-size:clamp(48px,6vw,88px)}
+.pick .grid{margin-top:32px}
+@media(max-width:900px){
+  body{grid-template-rows:56px auto}
+  html,body{height:auto}
+  .top .what{display:none}
+  .ws{grid-template-columns:1fr}
+  .stage{height:62vh;padding-bottom:76px}
+  .cvw{width:min(100%,52vh)}
+  .panel{border-left:0}
+  .top .acts .ghost{display:none}
+}
+</style>
+</head>
+<body data-chrome="min">
+<header class="top"><a class="logo" href="/v2/" aria-label="Soho Merch home"><svg viewBox="0 0 363.6 40" role="img" aria-label="sohomerch."><use href="/v2/sprite.svg#lg-soho"/></svg></a>
+  <div class="what" id="what"></div>
+  <div class="acts"><a class="btn sm ghost" id="back" href="/v2/">Back</a><button class="btn sm" id="save">Save design</button></div></header>
+<main class="ws" id="main">
+  <div class="stage" id="stage">
+    <div class="cvw" id="cvw"><canvas id="cv" width="900" height="900" aria-label="Garment preview"></canvas></div>
+    <p class="busy" id="busy">Preparing the garment…</p>
+    <p class="hint" id="hint" aria-live="polite">Pick a print area, then add your logo or text.</p>
+    <div class="views" role="group" aria-label="View"><button data-v="front" aria-pressed="true">Front</button><button data-v="back">Back</button><button data-v="sleeves">Sleeves</button></div>
+  </div>
+  <aside class="panel" aria-label="Design controls">
+    <div class="pb">
+      <div class="grp"><h2>Garment colour <small id="colN"></small></h2><div class="sws" id="sws" role="group" aria-label="Garment colour"></div></div>
+      <div class="grp"><h2>Print area</h2><div class="areas" id="areas" role="group" aria-label="Print area"></div></div>
+      <div class="grp"><h2>What goes on the <span id="aName" style="font-weight:600;margin-right:auto"></span></h2>
+        <div class="seg" id="kind" role="group" aria-label="What to add"><button data-k="upload">Logo</button><button data-k="text">Text</button><button data-k="logo">Prints</button><button data-k="none">Nothing</button></div>
+        <div id="kUp"><label class="drop" id="drop"><b>Upload your logo</b><span class="muted small">PNG or JPG with a transparent or plain background, up to 6 MB</span><input type="file" accept="image/*" class="sr" id="file"></label></div>
+        <div id="kText" hidden style="display:grid;gap:8px"><textarea class="t" id="txt" aria-label="Text" maxlength="60"></textarea><select id="font" aria-label="Font"><option value="sans">Grotesk</option><option value="serif">Condensed serif</option><option value="block">Heavy block</option><option value="script">Script</option><option value="mono">Mono</option></select><div class="sws" id="inks" role="group" aria-label="Ink colour"></div></div>
+        <div id="kLogo" hidden><div class="lib" id="lib" role="group" aria-label="Soho prints"></div><p class="note" style="margin-top:8px">Sample prints from the Soho Merch launch collection.</p></div>
+      </div>
+      <div class="grp" id="adj"><h2>Size <small id="szV"></small></h2><input type="range" id="sz" min="40" max="160" step="1" aria-label="Print size"><button class="link small" id="reset" style="justify-self:start">Reset position</button></div>
+      <div class="grp"><h2>Print method</h2><div class="meth" id="meth" role="group" aria-label="Print method"></div></div>
+    </div>
+    <div class="foot"><div class="tot"><span id="pq"></span><b id="pt"></b></div><p class="note" id="pn"></p><button class="btn wide" id="save2">Save design</button></div>
+  </aside>
+</main>
+<div class="pick" id="pick" hidden><div class="wrap" style="padding:0"><a class="logo" href="/v2/" style="margin-bottom:32px"><svg viewBox="0 0 363.6 40" style="height:20px" aria-label="sohomerch."><use href="/v2/sprite.svg#lg-soho"/></svg></a><h1>What are we designing?</h1><p class="muted" style="margin-top:12px">Pick a piece. You can set the quantity and sizes in your quote afterwards.</p><div class="grid" id="pgrid"></div></div></div>
+<script src="/v2/engine.js"></script>
+<script src="/v2/app.js"></script>
+<script>
+{
+const {$,$$,esc,aed,cap,getLine,addLine,save,CARDC,card,hydrate,readLogo,printedAreas}=V2,{P,COL,M,AREA_N,AREA_F,LIB,libSrc,INKS,art,blankAreas,render,areaRect,lumH,artCache,N,tierIdx}=ENG;
+const qp=new URLSearchParams(location.search);let line=getLine(qp.get('line'));
+const ref=(()=>{try{const r=new URL(document.referrer);if(r.origin===location.origin&&!/\/v2\/studio/.test(r.pathname))return r.pathname+r.search}catch{}return '/v2/'})();
+const backTo=id=>{const u=new URL(ref,location.origin);u.searchParams.set('basket',id||'1');return u.pathname+u.search};
+$('#back').href=backTo(line?.id);
+let S;
+function start(k){const l=line;const p=P[k];
+ S={product:k,colour:l?.colour||(p.cols.includes(CARDC[k])?CARDC[k]:p.cols[0]),method:l?.method&&p.m.includes(l.method)?l.method:(p.m.includes('dtf')?'dtf':p.m[0]),areas:Object.assign(blankAreas(),l?.areas||{}),area:Object.keys(p.a)[0],view:'front',tabOf:{},brand:'SOHO',qty:l?.qty||20};
+ for(const a in S.areas)S.areas[a]=art(S.areas[a]);
+ const first=Object.keys(p.a).find(a=>S.areas[a].kind!=='none');if(first)S.area=first;
+ $('#pick').hidden=true;ui();draw()}
+const dark=()=>lumH(COL[S.colour])<.45;
+const cur=()=>S.areas[S.area];
+const tab=()=>{const a=cur();return S.tabOf[S.area]||(a.kind==='none'?'upload':a.kind)};
+function ui(){const p=P[S.product],a=cur();
+ $('#what').innerHTML=`<b>${esc(p.name)}</b>${cap(S.colour)}, ${S.qty} pieces`;
+ $('#sws').innerHTML=p.cols.map(c=>`<button class="sw" style="background:${COL[c]}" aria-label="${cap(c)}" aria-pressed="${c===S.colour}" data-c="${c}"></button>`).join('');$('#colN').textContent=cap(S.colour);
+ $('#areas').innerHTML=Object.keys(p.a).map(k=>`<button data-a="${k}" aria-pressed="${k===S.area}"><span>${AREA_N[k]}</span>${S.areas[k].kind!=='none'&&!(S.areas[k].kind==='upload'&&!S.areas[k].img)?'<i aria-label="has a print"></i>':''}</button>`).join('');
+ $('#aName').textContent=AREA_N[S.area].toLowerCase()+'?';
+ const kk=tab();
+ $$('#kind button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kk));
+ $('#kUp').hidden=kk!=='upload';if(kk==='none')$('#adj').hidden=true;$('#kText').hidden=kk!=='text';$('#kLogo').hidden=kk!=='logo';
+ if(kk==='upload')$('#drop b').textContent=a.img?'Replace your logo':'Upload your logo';
+ if(document.activeElement!==$('#txt'))$('#txt').value=a.kind==='text'?a.text:'';$('#font').value=a.font;
+ $('#inks').innerHTML=INKS.map(([n,h])=>`<button class="sw" style="background:${h}" aria-label="${n}" aria-pressed="${a.ink===h}" data-ink="${h}"></button>`).join('');
+ $('#lib').innerHTML=Object.entries(LIB).map(([k,n])=>`<button data-l="${k}" class="${dark()?'dk':''}" aria-pressed="${a.kind==='logo'&&a.logo===k}" aria-label="${esc(n)}" title="${esc(n)}"><img src="${libSrc(k,dark())}" alt="" loading="lazy"></button>`).join('');
+ $('#adj').hidden=a.kind==='none'||(a.kind==='upload'&&!a.img);$('#sz').value=Math.round(a.scale*100);$('#szV').textContent=Math.round(a.scale*100)+'%';
+ $('#meth').innerHTML=p.m.map(k=>`<button data-m="${k}" aria-pressed="${k===S.method}"><b style="font-weight:500">${M[k].name}</b><span>${M[k].best}</span><em>+${aed(M[k].unit)}/area</em></button>`).join('');
+ $$('.views button').forEach(b=>{b.hidden=b.dataset.v==='back'&&!p.v.back||b.dataset.v==='sleeves'&&!p.a.lsl;b.setAttribute('aria-pressed',b.dataset.v===viewName())});
+ paintPrice()}
+const viewName=()=>S.view==='back'?'back':(S.area==='lsl'||S.area==='rsl')?'sleeves':'front';
+function paintPrice(){const p=P[S.product],m=M[S.method],ar=Object.keys(p.a).filter(a=>{const x=S.areas[a];return x.kind!=='none'&&!(x.kind==='upload'&&!x.img)});
+ const g=p.t[tierIdx(S.qty)],per=ar.reduce((s,a)=>s+m.unit*AREA_F[a],0),setup=m.setup*ar.length,tot=(g+per)*S.qty+setup;
+ $('#pq').textContent=`${S.qty} pieces, ${aed(g+per,2)} each`;$('#pt').textContent=aed(tot);
+ $('#pn').textContent=ar.length?`${ar.length} print ${ar.length>1?'areas':'area'}${setup?`, includes ${aed(setup)} one-off setup`:''}. Final price comes with your mockup.`:'Add a logo or text to at least one area.';
+ $('#save').disabled=$('#save2').disabled=!ar.length}
+/* rendering */
+const cv=$('#cv');let busy=false,again=false;
+async function draw(){if(busy){again=true;return}busy=true;const p=P[S.product];const v=S.view==='back'&&p.v.back?'back':'front';
+ const ok=await render({...S,areas:S.areas},v,cv);$('#busy').hidden=ok;if(!ok)$('#busy').textContent='The garment photo could not load. Check your connection and reload.';
+ busy=false;if(again){again=false;draw()}}
+ENG.onImg=()=>draw();
+function zoom(){const d=P[S.product].a[S.area];const z=(S.area==='lsl'||S.area==='rsl')&&S.view!=='back';$('#cvw').classList.toggle('zoom',z);if(z)$('#cvw').style.transformOrigin=`${d[1]*100}% ${d[2]*100}%`}
+function setArea(k){S.area=k;const d=P[S.product].a[k];S.view=d[0]==='back'?'back':'front';zoom();ui();draw();
+ $('#hint').textContent=cur().kind==='none'?`Add your logo or text to the ${AREA_N[k].toLowerCase()}.`:'Drag the print to move it. Use the slider to resize.'}
+function inkFor(){return dark()?'#f1ede6':'#111111'}
+$('#sws').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const was=dark();S.colour=b.dataset.c;if(was!==dark())for(const a of Object.values(S.areas)){if(a.ink==='#111111'&&dark())a.ink='#f1ede6';else if((a.ink==='#f1ede6'||a.ink==='#ffffff')&&!dark())a.ink='#111111'}artCache.clear();ui();draw()};
+$('#areas').onclick=e=>{const b=e.target.closest('[data-a]');if(b)setArea(b.dataset.a)};
+$('.views').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const p=P[S.product],v=b.dataset.v;
+ if(v==='sleeves'){setArea(S.area==='rsl'?'rsl':'lsl');return}
+ const first=Object.keys(p.a).find(a=>p.a[a][0]===v&&!/sl$/.test(a));if(first&&p.a[S.area]?.[0]!==v||/sl$/.test(S.area))setArea(first||S.area);else{S.view=v;zoom();ui();draw()}};
+$('#kind').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const a=cur(),k=b.dataset.k;S.tabOf[S.area]=k;
+ if(k==='none'){Object.assign(a,art(),{pos:null})}
+ else if(k==='text'){if(a.kind!=='text'){a.kind='text';a.text=a.text&&a.text!=='SOHO'?a.text:'YOUR TEAM';a.ink=inkFor()}}
+ else if(k==='logo'){if(a.kind!=='logo'){a.kind='logo';a.ink=inkFor()}}
+ else{a.kind=a.img?'upload':'none';if(!a.img)$('#file').click()}
+ ui();draw();if(k==='text')$('#txt').focus()};
+$('#txt').oninput=e=>{const a=cur();a.kind='text';a.text=e.target.value||' ';ui();draw()};
+$('#font').onchange=e=>{cur().font=e.target.value;draw()};
+$('#inks').onclick=e=>{const b=e.target.closest('[data-ink]');if(!b)return;cur().ink=b.dataset.ink;ui();draw()};
+$('#lib').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const a=cur();a.kind='logo';a.logo=b.dataset.l;a.ink=inkFor();ui();draw()};
+$('#sz').oninput=e=>{cur().scale=e.target.value/100;$('#szV').textContent=e.target.value+'%';draw()};
+$('#reset').onclick=()=>{const a=cur();a.pos=null;a.scale=1;a.rot=0;ui();draw()};
+$('#meth').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;S.method=b.dataset.m;ui();draw()};
+function takeFile(f){if(!f)return;if(!/^image\//.test(f.type)){$('#hint').textContent='That file isn’t an image. Upload a PNG or JPG, or choose “Use my artwork” in your quote to send other formats.';return}
+ if(f.size>6e6){$('#hint').textContent='That file is over 6 MB. Try a smaller PNG or JPG.';return}
+ const r=new FileReader();r.onload=()=>{const a=cur();a.kind='upload';a.img=r.result;a.pos=null;a.ink=inkFor();S.tabOf[S.area]='upload';$('#hint').textContent='Drag the logo to move it. Use the slider to resize.';ui();draw()};r.readAsDataURL(f)}
+$('#file').onchange=e=>takeFile(e.target.files[0]);
+const dz=$('#drop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));dz.addEventListener('drop',e=>takeFile(e.dataTransfer.files[0]));
+/* drag the print */
+let drag=null;const cpos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*N,(e.clientY-r.top)/r.height*N]};
+cv.addEventListener('pointerdown',e=>{const[px,py]=cpos(e);const p=P[S.product],v=S.view==='back'&&p.v.back?'back':'front';
+ for(const ak of Object.keys(p.a)){const a=S.areas[ak];if(a.kind==='none')continue;const r=areaRect(S,ak);if(!r||r.view!==v)continue;if(Math.abs(px-r.cx)<r.w/2+12&&Math.abs(py-r.cy)<r.h/2+12){drag={ak,dx:px-r.cx,dy:py-r.cy};if(S.area!==ak){S.area=ak;ui()}cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';return}}});
+cv.addEventListener('pointermove',e=>{if(!drag){return}const[px,py]=cpos(e);S.areas[drag.ak].pos=[Math.min(.95,Math.max(.05,(px-drag.dx)/N)),Math.min(.95,Math.max(.05,(py-drag.dy)/N))];draw()});
+const end=()=>{drag=null;cv.style.cursor=''};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+/* save back to the quote line */
+async function doSave(){const p=P[S.product];$('#save').disabled=$('#save2').disabled=true;$('#save2').textContent='Saving…';
+ const hasFront=Object.keys(p.a).some(a=>p.a[a][0]==='front'&&S.areas[a].kind!=='none');
+ const c=document.createElement('canvas');c.width=c.height=N;await render(S,hasFront?'front':'back',c);
+ const o=document.createElement('canvas');o.width=o.height=360;o.getContext('2d').drawImage(c,0,0,360,360);const thumb=o.toDataURL('image/webp',.85);
+ const areas={};for(const[k,a]of Object.entries(S.areas))if(a.kind!=='none'&&p.a[k])areas[k]={...a,img:a.kind==='upload'?await shrink(a.img):null};
+ if(!line)line=addLine({k:S.product,colour:S.colour,qty:S.qty});
+ Object.assign(line,{colour:S.colour,method:S.method,areas,thumb,design:'diy'});save();location.href=backTo(line.id)}
+function shrink(src){return new Promise(res=>{const im=new Image();im.onload=()=>{const s=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/png'))};im.onerror=()=>res(src);im.src=src})}
+$('#save').onclick=doSave;$('#save2').onclick=doSave;
+/* start: the line's product, a ?p= product, or the picker */
+if(line)start(line.k);else if(P[qp.get('p')])start(qp.get('p'));
+else{$('#pick').hidden=false;$('#pgrid').innerHTML=Object.keys(P).map(k=>card(k)).join('');hydrate($('#pgrid'));$$('#pgrid .qadd').forEach(b=>b.remove());
+ $('#pgrid').onclick=e=>{const a=e.target.closest('[data-k]');if(!a)return;e.preventDefault();history.replaceState(null,'',`?p=${a.dataset.k}`);start(a.dataset.k)}}
+}
+</script>
+</body>
+</html>

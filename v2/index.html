@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soho Merch · We print. We stock the apparel.</title>
+<meta name="description" content="Premium apparel and in-house printing for teams, brands and events in Dubai. Pick a piece, add your logo and get a free mockup before you pay.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Soho Merch · We print. We stock the apparel."><meta property="og:description" content="Premium apparel and in-house printing for teams in Dubai. Free logo design, mockup before you pay."><meta property="og:image" content="https://soho-djna.vercel.app/og/home.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/libre-caslon-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/v2/app.css">
+<style>
+/* hero: a shop window of drifting garments */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:minmax(0,1fr);gap:clamp(24px,4vw,64px);height:min(calc(100svh - 104px),880px);min-height:620px;padding-left:max(var(--pad),calc((100vw - 1360px)/2 + var(--pad)));overflow:hidden}
+.hero-t{align-self:center;padding-block:48px;max-width:620px}
+.hero h1{font-size:clamp(64px,8.4vw,138px);line-height:.86;letter-spacing:-.02em}
+.hero h1 span{display:block}
+.hero-sub{font-size:clamp(17px,1.35vw,19px);max-width:42ch;margin-top:28px;color:var(--rubber)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.facts{display:grid;grid-template-columns:repeat(3,auto);gap:10px 32px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--steel);justify-content:start}
+.facts b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;height:100%;overflow:hidden;mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+.col{display:grid;gap:14px;align-content:start;animation:up var(--d,60s) linear infinite}
+.col.rev{animation-direction:reverse}
+.wall:hover .col{animation-play-state:paused}
+@keyframes up{to{transform:translateY(calc(-50% - 7px))}}
+.tile{position:relative;display:block;text-decoration:none}
+.tile .ph{aspect-ratio:3/4}
+.tile .ph img.blank{padding:10%}
+.tile .tag{position:absolute;left:10px;bottom:10px;right:10px;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:rgba(248,246,242,.92);font-size:13px;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
+.tile .tag b{font-weight:600}
+.tile:hover .tag,.tile:focus-visible .tag{opacity:1;transform:none}
+@media(hover:none){.tile .tag{opacity:1;transform:none}}
+@media(max-width:940px){
+  .hero{grid-template-columns:1fr;grid-template-rows:auto;height:auto;min-height:0;padding-right:var(--pad)}
+  .hero-t{padding-block:40px 8px}
+  .wall{display:flex;gap:10px;height:auto;mask-image:none;-webkit-mask-image:none;overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding:0 var(--pad) 32px;scroll-snap-type:x mandatory}
+  .col{display:contents;animation:none}
+  .col [aria-hidden=true]{display:none}
+  .tile{flex:0 0 58vw;scroll-snap-align:start}
+  .facts{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.col{animation:none}}
+
+/* worn by */
+.logos{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;padding:30px 0;border-block:1px solid var(--line)}
+.logos p{font-size:14px;color:var(--steel);flex:none}
+.logos .lg{height:42px;display:flex;align-items:center;filter:grayscale(1) contrast(1.1);opacity:.85}
+.logos .lg img,.logos .lg svg{height:100%;width:auto;max-width:150px;object-fit:contain}
+.logos .lg.s{height:30px}
+.cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.case{text-decoration:none;display:grid;gap:12px}
+.case .ph{aspect-ratio:4/5}
+.case .ph img.m{opacity:1}
+.case .ph img.m2{opacity:0}
+.case:hover .ph img.m2.ok{opacity:1}
+.case .nm{position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:999px;background:var(--paper);font-size:13px;font-weight:600}
+.case .fb{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:30px;text-align:center;padding:20px;color:var(--rubber)}
+.case .u{font-size:14.5px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+@media(max-width:900px){.cases{grid-template-columns:1fr 1fr}}
+
+/* we print + we have apparel */
+.both{background:var(--ink);color:var(--marble)}
+.both h2{max-width:14ch}
+.both .sec-head p{color:var(--sand)}
+.halves{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.half{background:#1e1a1e;border-radius:6px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.half .im{aspect-ratio:16/9;background:#2a252a;overflow:hidden}
+.half .im img{width:100%;height:100%;object-fit:cover}
+.half .bd{padding:clamp(22px,3vw,36px);display:grid;gap:16px;align-content:start}
+.half h3{font-size:clamp(30px,3vw,42px)}
+.half p{color:var(--sand);max-width:48ch}
+.ml{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:0}
+.ml li{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid rgba(241,237,230,.12);font-size:15px}
+.ml svg{width:30px;height:30px;color:var(--sand)}
+.ml small{color:var(--concrete);font-size:13px;text-align:right}
+@media(max-width:900px){.halves{grid-template-columns:1fr}}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.steps li{list-style:none;padding:24px 24px 0 0;border-top:1.5px solid var(--ink);display:grid;gap:10px;align-content:start}
+.steps li+li{padding-left:24px;border-left:1px solid var(--line)}
+.steps .n{font-family:var(--serif);font-size:56px;line-height:.8}
+.steps h3{font-size:28px}
+.steps p{color:var(--steel);font-size:15px;max-width:30ch}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr;gap:32px 0}.steps li:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:540px){.steps{grid-template-columns:1fr}.steps li+li{padding-left:0;border-left:0}}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.cat{position:relative;text-decoration:none;display:block}
+.cat .ph{aspect-ratio:1}
+.cat .ph img.m{opacity:1}
+.cat b{position:absolute;left:16px;bottom:14px;font-family:var(--serif);font-weight:500;font-size:clamp(22px,2vw,30px);line-height:1;color:var(--ink);background:var(--paper);max-width:calc(100% - 32px);padding:8px 14px 6px;border-radius:var(--r)}
+@media(max-width:900px){.cats{grid-template-columns:1fr 1fr}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+.ways{display:grid;gap:0;margin-top:28px}
+.ways a{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;font-size:18px}
+.ways a span{color:var(--steel);font-size:15px}
+.ways a:hover b{text-decoration:underline}
+.ways b{font-weight:500}
+.cform{display:grid;gap:14px;background:var(--paper);padding:clamp(20px,3vw,32px);border-radius:6px}
+.cform .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.contact{grid-template-columns:1fr}.cform .two{grid-template-columns:1fr}}
+
+/* soho state of mind */
+.life{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.life figure{margin:0;border-radius:var(--r);overflow:hidden;background:var(--stone);aspect-ratio:3/4}
+.life figure:nth-child(even){margin-top:48px}
+.life img{width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.life{grid-template-columns:repeat(3,minmax(0,1fr))}.life figure:nth-child(even){margin-top:24px}}
+</style>
+</head>
+<body>
+<main id="main">
+
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-t">
+    <h1 id="h1"><span>We print.</span><span>We stock the apparel.</span></h1>
+    <p class="hero-sub">Premium apparel and in-house printing for teams, brands and events in Dubai. Pick a piece, add your logo and get a free mockup before you pay.</p>
+    <div class="hero-cta"><a class="btn" href="#apparel">Shop apparel</a><a class="btn ghost" href="/v2/studio">Open the design studio</a></div>
+    <div class="facts"><div><b>9 core styles</b>200 to 350 GSM</div><div><b>5 print methods</b>Screen, DTF, embroidery and more</div><div><b>Sizes S to XXL</b>Mix sizes on every order</div></div>
+  </div>
+  <div class="wall" id="wall" aria-label="Apparel, click any piece to open it"></div>
+</section>
+
+<section class="sec" id="work" aria-labelledby="workH" style="padding-top:clamp(40px,5vw,72px)">
+  <div class="wrap">
+    <div class="logos" aria-label="Clients">
+      <p>Worn by teams at</p>
+      <span class="lg"><svg viewBox="0 0 177 64" role="img" aria-label="Higher Colleges of Technology"><use href="/v2/sprite.svg#lg-hct"/></svg></span>
+      <span class="lg s"><img src="/logos/oatly.svg" alt="Oatly"></span>
+      <span class="lg"><img src="/logos/chaiwala.svg" alt="Project Chaiwala"></span>
+      <span class="lg s"><img src="/logos/alserkal.png" alt="Alserkal"></span>
+      <span class="lg"><img src="/logos/cinema-akil.png" alt="Cinema Akil"></span>
+    </div>
+    <div class="sec-head" style="margin:clamp(48px,6vw,80px) 0 0"><h2 id="workH" style="max-width:16ch">Our clients’ logos, printed on our apparel.</h2><p class="muted">University collections, café crews and brand collaborations. Every piece made and printed in our Dubai studio.</p></div>
+    <div class="cases" id="cases"></div>
+  </div>
+</section>
+
+<section class="sec" id="apparel" aria-labelledby="appH">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="appH">Choose your apparel.</h2>
+      <div class="chips" id="catChips" role="group" aria-label="Filter by category"></div></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="sec both" aria-labelledby="bothH">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="bothH">Apparel and printing under one roof.</h2><p>Most suppliers do one or the other. We keep the garments and print them ourselves, so one team handles your order from the first mockup to delivery.</p></div>
+    <div class="halves">
+      <div class="half"><div class="im"><img src="/img/brand/neck-label.webp" alt="Soho Merch neck label on a blank tee" loading="lazy"></div><div class="bd"><h3>We have the apparel</h3><p>Nine core styles in our own range, from everyday tees to heavy brushed fleece. Every style comes in sizes S to XXL and several colours.</p>
+        <ul class="ml" id="appl"></ul></div></div>
+      <div class="half"><div class="im"><img src="/img/brand/hood.webp" alt="The Hood with a printed back" loading="lazy"></div><div class="bd"><h3>We print it in-house</h3><p>Five print methods on the front, back, chest and sleeves. We match the method to your artwork and quantity.</p>
+        <ul class="ml" id="mth"></ul></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how" aria-labelledby="howH">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="howH">How it works.</h2><p class="muted">Four steps from choosing a piece to delivery at your door.</p></div>
+    <ol class="steps" style="padding:0;margin:0">
+      <li><span class="n">1</span><h3>Choose your apparel</h3><p>Pick a style, colour and quantity. Mix sizes on the same line and add as many products as you need.</p></li>
+      <li><span class="n">2</span><h3>Choose the design</h3><p>Design it yourself in the studio, send your logo and we design it for free, or order the apparel without print.</p></li>
+      <li><span class="n">3</span><h3>Approve your mockup</h3><p>We send a mockup and a final quote. A 10% deposit confirms the order.</p></li>
+      <li><span class="n">4</span><h3>We print and deliver</h3><p>Printed in our Dubai studio and delivered to your door. Follow every step in your client portal.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="catH" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="catH">Shop by category.</h2></div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="sec" id="contact" aria-labelledby="ctH" style="background:var(--stone)">
+  <div class="wrap contact">
+    <div><h2 id="ctH">Talk to a person.</h2><p class="muted" style="margin-top:18px;max-width:40ch">Not sure which piece or print method suits your team? Message us and we’ll help you plan the order.</p>
+      <div class="ways"><a href="https://wa.me/971556699113"><b>WhatsApp</b><span>+971 55 669 9113</span></a><a href="mailto:GetMerched@sohomerch.com"><b>Email</b><span>GetMerched@sohomerch.com</span></a><a href="https://maps.google.com/?q=Soho+Merch+Dubai"><b>Studio</b><span>Dubai, UAE</span></a></div></div>
+    <form class="cform" id="cform">
+      <div class="two"><label class="fld">Your name<input name="name" autocomplete="name" required></label><label class="fld">Work email<input name="email" type="email" autocomplete="email" required></label></div>
+      <label class="fld">Company<input name="company" autocomplete="organization"></label>
+      <label class="fld">What do you need?<textarea name="msg" placeholder="For example: 20 hoodies with our logo for a team offsite in March" required></textarea></label>
+      <button class="btn">Send by email</button><p class="note">Opens your email app with the message filled in.</p>
+    </form>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="lifeH">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="lifeH">Soho state of mind.</h2><p class="muted">Basics made for real days: commutes, rooftops, studio floors and late nights out. This is where our apparel lives.</p></div>
+    <div class="life">
+      <figure><img src="/img/life/city-walk.webp" alt="Walking through the city in a long coat" loading="lazy"></figure>
+      <figure><img src="/img/life/rooftop.webp" alt="On a rooftop at dusk" loading="lazy"></figure>
+      <figure><img src="/img/life/skate.webp" alt="Skating in a hoodie" loading="lazy"></figure>
+      <figure><img src="/img/life/subway.webp" alt="Waiting for the metro" loading="lazy"></figure>
+      <figure><img src="/img/life/beret.webp" alt="Portrait in a beret" loading="lazy"></figure>
+      <figure><img src="/img/life/street-coat.webp" alt="Street style in a coat" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="/v2/engine.js"></script>
+<script src="/v2/app.js"></script>
+<script>
+{
+const {$,$$,esc,aed,cap,CAT,CARDC,photos,PJ,card,hydrate,mimg}=V2,{P,M,COL}=ENG;
+/* hero wall: three drifting columns, each tile opens its product page in that colour */
+const WALL=[['sohood','black'],['ohso','sand'],['crop','blush'],['club','navy blue'],['clique','heather grey'],['allday','burgundy'],['long','sand'],['snap','dark green'],['zip','navy blue'],['ohso','dark green'],['crop','olive green'],['sohood','heather grey'],['allday','olive green'],['clique','white'],['long','black']];
+const tile=([k,c],dup)=>{const ph=photos(k,c);return`<a class="tile" href="/v2/product?p=${k}&c=${encodeURIComponent(c)}" ${dup?'aria-hidden="true" tabindex="-1"':''}><div class="ph"><img class="blank" alt="" data-b="${k}" data-c="${c}"><img class="m" alt="${dup?'':esc(P[k].name+' in '+c+' on a model')}" data-m="${ph[0]||''}"></div><span class="tag"><b>${esc(P[k].name)}</b><span>From ${aed(P[k].t[3])}</span></span></a>`};
+const cols=[0,1,2].map(i=>WALL.filter((_,j)=>j%3===i));
+$('#wall').innerHTML=cols.map((c,i)=>`<div class="col${i===1?' rev':''}" style="--d:${[64,74,58][i]}s">${c.map(t=>tile(t)).join('')}${c.map(t=>tile(t,1)).join('')}</div>`).join('');
+/* the wall only needs the first copy rendered; the duplicate reuses the same cached image */
+hydrate($('#wall'));
+
+/* client cases: their logos on our apparel */
+$('#cases').innerHTML=PJ.map(p=>`<a class="case" href="/portfolio/${p.u}.html"><div class="ph"><span class="fb">${esc(p.n)}</span><img class="m" alt="${esc(p.n)} merch by Soho Merch" data-m="${p.c}"><img class="m2" alt="" data-m="${p.h}"><span class="nm">${esc(p.n)}</span></div><span class="small muted">${esc(p.t)}</span><span class="u">See the project</span></a>`).join('');
+hydrate($('#cases'));
+
+/* catalogue with category filter */
+const params=new URLSearchParams(location.search);let cat=CAT[params.get('cat')]?params.get('cat'):'all';
+function paintGrid(){const ks=cat==='all'?Object.keys(P):CAT[cat].k;$('#grid').innerHTML=ks.map(k=>card(k)).join('');hydrate($('#grid'));
+ $('#catChips').innerHTML=[['all','All'],...Object.entries(CAT).map(([c,v])=>[c,v.n])].map(([c,n])=>`<button class="chip" data-cat="${c}" aria-pressed="${c===cat}">${n}</button>`).join('')}
+paintGrid();
+$('#catChips').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;paintGrid();history.replaceState(null,'',cat==='all'?'/v2/#apparel':`/v2/?cat=${cat}#apparel`)};
+
+/* the two halves */
+$('#appl').innerHTML=[['ic-premium-blanks','T-shirts and crops','200 to 250 GSM'],['ic-cotton','Sweatshirts and hoodies','250 to 350 GSM'],['ic-on-demand-blanks','Polos and caps','Made for embroidery']].map(([i,a,b])=>`<li><svg aria-hidden="true"><use href="/v2/sprite.svg#${i}"/></svg><span>${a}</span><small>${b}</small></li>`).join('');
+const MI={screen:'ic-screen-printing',dtf:'ic-dtf-printing',emb:'ic-embroidery',puff:'ic-custom-workshop',dtg:'ic-design-lab'};
+$('#mth').innerHTML=['screen','dtf','emb','puff','dtg'].map(k=>`<li><svg aria-hidden="true"><use href="/v2/sprite.svg#${MI[k]}"/></svg><span>${M[k].name}</span><small>${M[k].best}</small></li>`).join('');
+
+/* categories */
+const CI={tees:['ohso','sand'],sweats:['sohood','black'],polos:['club','navy blue'],caps:['snap','dark green']};
+$('#cats').innerHTML=Object.entries(CAT).map(([c,v])=>{const[k,col]=CI[c];return`<a class="cat" href="/v2/?cat=${c}#apparel" data-cat="${c}"><div class="ph"><img class="blank" alt="" data-b="${k}" data-c="${col}"><img class="m" alt="${esc(v.n)}" data-m="${photos(k,col)[1]||photos(k,col)[0]||''}"></div><b>${esc(v.n)}</b></a>`}).join('');
+hydrate($('#cats'));
+$('#cats').onclick=e=>{const a=e.target.closest('[data-cat]');if(!a)return;e.preventDefault();cat=a.dataset.cat;paintGrid();history.replaceState(null,'',`/v2/?cat=${cat}#apparel`);$('#apparel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+
+/* contact: hand the message to the visitor's email app */
+$('#cform').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const body=`${f.get('msg')}\n\n${f.get('name')}\n${f.get('company')||''}\n${f.get('email')}`;location.href=`mailto:GetMerched@sohomerch.com?subject=${encodeURIComponent('Merch enquiry from '+(f.get('company')||f.get('name')))}&body=${encodeURIComponent(body)}`};
+}
+</script>
+</body>
+</html>

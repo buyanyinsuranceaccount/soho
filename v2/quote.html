@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request your quote · Soho Merch</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/v2/app.css">
+<style>
+.qp{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);padding-block:clamp(36px,5vw,64px) clamp(64px,8vw,112px);align-items:start}
+.qp h1{font-size:clamp(52px,6vw,88px)}
+.form{display:grid;gap:34px;margin-top:28px}
+.form fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}
+.form legend{font-weight:600;font-size:17px;margin-bottom:6px;padding:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rad label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line2);border-radius:var(--r);padding:14px;cursor:pointer;background:var(--paper);font-size:14px}
+.rad label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.rad b{display:block;font-size:15px}
+.rad input{margin-top:3px;accent-color:var(--ink)}
+.side{position:sticky;top:96px;background:var(--paper);border-radius:6px;padding:clamp(20px,2.4vw,30px);display:grid;gap:14px}
+.side h2{font-size:34px}
+.ol{display:grid;gap:0}
+.oi{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.oi .ph{aspect-ratio:1}.oi .ph img{object-fit:contain;padding:6%}
+.oi b{font-weight:600;font-size:15px}
+.oi small{display:block;color:var(--steel);font-size:13px;line-height:1.35}
+.oi .v{font-weight:600;font-size:14.5px;text-align:right}
+.miss{color:var(--brick)}
+.err{color:var(--brick);font-size:14px}
+.done{max-width:760px;padding-block:clamp(56px,8vw,112px)}
+.done h1{font-size:clamp(56px,7vw,104px)}
+.nx{counter-reset:n;list-style:none;padding:0;margin:32px 0;display:grid;gap:0}
+.nx li{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:18px 0;border-top:1px solid var(--line)}
+.nx li::before{counter-increment:n;content:counter(n);font-family:var(--serif);font-size:38px;line-height:.9}
+.nx b{display:block;font-size:17px}
+@media(max-width:900px){.qp{grid-template-columns:1fr}.side{position:static;order:-1}.two,.rad{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main id="main" class="wrap">
+<div class="qp" id="qp">
+  <div>
+    <h1>Request your quote.</h1>
+    <p class="muted" style="margin-top:14px;max-width:52ch">Tell us who it’s for and where it goes. Nothing is paid now: we reply with your mockup and a final price.</p>
+    <form class="form" id="f" novalidate>
+      <fieldset><legend>Your details</legend>
+        <div class="two"><label class="fld">Full name<input name="name" autocomplete="name" required></label><label class="fld">Work email<input name="email" type="email" autocomplete="email" required></label></div>
+        <div class="two"><label class="fld">Company or team<input name="company" autocomplete="organization" required></label><label class="fld">Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" placeholder="+971"></label></div>
+      </fieldset>
+      <fieldset><legend>Delivery</legend>
+        <div class="rad"><label><input type="radio" name="del" value="deliver" checked><span><b>Deliver to us</b>Anywhere in the UAE</span></label><label><input type="radio" name="del" value="collect"><span><b>Collect from the studio</b>Free, in Dubai</span></label></div>
+        <label class="fld" id="addrF">Delivery address<textarea name="address" autocomplete="street-address" placeholder="Building, street, area, emirate"></textarea></label>
+      </fieldset>
+      <fieldset><legend>Timing</legend>
+        <div class="two"><label class="fld">Need it by (optional)<input name="date" type="date"></label><label class="fld">Anything else?<input name="notes" placeholder="For example: for an event on the 20th"></label></div>
+      </fieldset>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" style="justify-self:start;min-height:56px;padding:0 40px;font-size:16px">Request quote</button>
+    </form>
+  </div>
+  <aside class="side" aria-labelledby="ordH"><h2 id="ordH">Your order</h2><div class="ol" id="ol"></div><div id="tt" style="display:grid;gap:6px"></div><button class="link" style="justify-self:start" id="edit">Edit your quote</button></aside>
+</div>
+</main>
+<script src="/v2/engine.js"></script>
+<script src="/v2/app.js"></script>
+<script>
+{
+const {$,$$,esc,aed,cap,cost,totals,printedAreas,fillBlank,openDrawer,DOPT}=V2,{P,AREA_N}=ENG;
+const designTxt=l=>l.design==='diy'?(printedAreas(l).length?'Your design: '+printedAreas(l).map(a=>AREA_N[a].toLowerCase()).join(', '):'<span class="miss">Design it yourself, not placed yet</span>'):l.design==='artwork'?(l.art?'Your artwork, free design':'<span class="miss">Use my artwork, no file yet</span>'):l.design==='plain'?'No print':'<span class="miss">Design not chosen</span>';
+function paint(){const Q=V2.Q;
+ if(!Q.length){$('#qp').innerHTML=`<div class="done"><h1>Your quote is empty.</h1><p class="muted" style="margin:18px 0 28px">Add a piece first, then come back here to send it.</p><a class="btn" href="/v2/#apparel">Shop apparel</a></div>`;return}
+ $('#ol').innerHTML=Q.map(l=>{const c=cost(l);return`<div class="oi"><div class="ph"><img alt="" ${l.thumb?`src="${l.thumb}"`:`data-k="${l.k}" data-c="${esc(l.colour)}"`}></div><div><b>${l.qty} × ${esc(P[l.k].name)}</b><small>${cap(l.colour)}</small><small>${designTxt(l)}</small></div><span class="v">${aed(c.goods)}</span></div>`}).join('');
+ $$('#ol img[data-k]').forEach(im=>fillBlank(im,im.dataset.k,im.dataset.c,'front',160));
+ const t=totals();$('#tt').innerHTML=`<div class="tot"><span>Apparel and printing${t.est?' (estimate)':''}</span><span>${aed(t.goods)}</span></div><div class="tot"><span>Design and mockups</span><span>Free</span></div><div class="tot"><span>Delivery</span><span>${t.del?aed(t.del):'Free'}</span></div><div class="tot"><span>VAT 5%</span><span>${aed(t.vat)}</span></div><div class="tot big"><span>Total estimate</span><span>${aed(t.total)}</span></div><p class="note">Deposit after mockup approval: ${aed(t.total*.1)} (10%).</p>`}
+paint();
+$('#edit').onclick=()=>openDrawer();
+/* repaint when the drawer changes the basket */
+document.addEventListener('click',e=>{if(e.target.closest('#drawer'))setTimeout(paint,0)});document.addEventListener('change',e=>{if(e.target.closest('#drawer'))setTimeout(paint,0)});
+$$('input[name=del]').forEach(r=>r.onchange=()=>{$('#addrF').hidden=$('input[name=del]:checked').value==='collect'});
+$('#f').onsubmit=e=>{e.preventDefault();const f=e.target,Q=V2.Q;$('#err').textContent='';
+ const bad=[...f.querySelectorAll('[required]')].find(i=>!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value)));
+ if(bad){$('#err').textContent=bad.type==='email'?'Enter a work email we can reply to.':`Fill in “${bad.closest('label').firstChild.textContent.trim()}”.`;bad.focus();return}
+ if(f.del.value==='deliver'&&!f.address.value.trim()){$('#err').textContent='Add a delivery address, or choose to collect from the studio.';f.address.focus();return}
+ const open=Q.find(l=>!l.design||(l.design==='diy'&&!printedAreas(l).length));
+ if(open){$('#err').textContent=`Choose how to design the ${P[open.k].name} first.`;openDrawer(open.id);return}
+ const d=Object.fromEntries(new FormData(f)),t=totals(),ref='SM-Q'+Date.now().toString().slice(-6);
+ const lines=Q.map(l=>`${l.qty} x ${P[l.k].name}, ${l.colour}${l.sizes?' ('+Object.entries(l.sizes).filter(x=>x[1]).map(x=>x[1]+' '+x[0]).join(', ')+')':''}: ${DOPT[l.design][0]}${l.notes?' – '+l.notes:''}`).join('\n');
+ try{const R=JSON.parse(localStorage.getItem('sohomerch-v2-requests')||'[]');R.push({ref,at:new Date().toISOString(),d,items:Q.map(l=>({...l,thumb:''})),total:t.total});localStorage.setItem('sohomerch-v2-requests',JSON.stringify(R))}catch{}
+ const body=`Quote request ${ref}\n\n${lines}\n\nTotal estimate: ${aed(t.total)} incl. VAT\n\n${d.name}\n${d.company}\n${d.email}${d.phone?'\n'+d.phone:''}\n${d.del==='collect'?'Collect from the studio':'Deliver to: '+d.address}${d.date?'\nNeeded by: '+d.date:''}${d.notes?'\nNotes: '+d.notes:''}`;
+ V2.Q=[];
+ $('#qp').innerHTML=`<div class="done"><p class="muted">Reference ${ref}</p><h1 style="margin-top:8px">Quote requested.</h1><p style="margin-top:18px;font-size:18px;max-width:46ch">Thanks, ${esc(d.name.split(' ')[0])}. Here’s what happens next.</p>
+  <ol class="nx"><li><span><b>We prepare your mockup</b>Our designer checks your files or prepares your design, and sends a mockup with the final price to ${esc(d.email)}.</span></li><li><span><b>You approve and pay the deposit</b>Approve the mockup and pay 10% (about ${aed(t.total*.1)}) by payment link to confirm.</span></li><li><span><b>We print and deliver</b>Most orders are ready 4 to 8 working days after approval. You pay the rest on delivery.</span></li></ol>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="mailto:GetMerched@sohomerch.com?subject=${encodeURIComponent('Quote request '+ref)}&body=${encodeURIComponent(body)}">Email us this quote</a><a class="btn ghost" href="/v2/">Back to the shop</a></div>
+  <p class="note" style="margin-top:20px">Prototype: the request is saved in this browser only. Use “Email us this quote” to send it to the Soho Merch team now.</p></div>`;
+ scrollTo(0,0)};
+}
+</script>
+</body>
+</html>
