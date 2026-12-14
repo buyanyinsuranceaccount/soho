@@ -43,7 +43,7 @@ const PJ=[
  {n:'House of Habanero',t:'A collaboration collection',c:'2026/09/HOH.png',h:'2026/09/2-2.png',u:'house-of-habanero'},
  {n:'Saathi',t:'Kitchen and team wear',c:'2026/09/Kitchen-Mockup-V4.png',h:'2026/09/Tee-Front-Flatlay.png',u:'saathi'}];
 /* load a sohomerch.com photo: Vercel image optimiser, then the /media rewrite, then the origin */
-function mimg(img,u,w=800,fail,ok){const L=[`/_vercel/image?url=${encodeURIComponent(MB+u)}&w=${w}&q=78`,'/media/'+u,MB+u];let i=0;img.decoding='async';
+function mimg(img,u,w=800,fail,ok){w=[320,640,1080,1600].find(x=>x>=w)||1600;const L=[`/_vercel/image?url=${encodeURIComponent(MB+u)}&w=${w}&q=78`,'/media/'+u,MB+u];let i=0;img.decoding='async';
  img.onload=()=>{img.classList.add('ok');ok&&ok()};img.onerror=()=>{if(++i<L.length)img.src=L[i];else{img.classList.add('gone');fail?fail():img.remove()}};img.src=L[0]}
 
 /* ---------- blank garments recoloured by the photoreal engine (one at a time, cached) ---------- */
