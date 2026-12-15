@@ -77,18 +77,20 @@ details p{margin-top:8px;color:var(--steel);font-size:15px}
 
       <section class="st" aria-labelledby="s1"><div class="st-h"><h2 id="s1"><span>1</span>Colour</h2><small id="colN"></small></div><div class="sws" id="sws" role="group" aria-label="Colour"></div></section>
 
-      <section class="st" aria-labelledby="s2"><div class="st-h"><h2 id="s2"><span>2</span>Quantity</h2><small>From 10 pieces, cheaper at 20 and 50</small></div>
+      <section class="st" aria-labelledby="s2"><div class="st-h"><h2 id="s2"><span>2</span>Quantity</h2><small>From 1 piece, cheaper at 10, 20 and 50</small></div>
         <div class="qs" id="qs" role="group" aria-label="Quick quantities"></div>
-        <div class="qrow"><span class="step"><button id="qm" aria-label="Fewer">−</button><input id="qi" inputmode="numeric" aria-label="Quantity"><button id="qp" aria-label="More">+</button></span><span>or type any number from 10</span></div></section>
+        <div class="qrow"><span class="step"><button id="qm" aria-label="Fewer">−</button><input id="qi" inputmode="numeric" aria-label="Quantity"><button id="qp" aria-label="More">+</button></span><span>or type any number</span></div></section>
 
       <section class="st" aria-labelledby="s3" id="szSec"><div class="st-h"><h2 id="s3"><span>3</span>Sizes</h2><small id="szN"></small></div>
         <div class="szg" id="szg"></div><p class="note">Change any size and the total updates. <button class="link" id="even">Split evenly again</button></p><p class="note" id="szNote" role="status" style="color:var(--brick)"></p></section>
 
+      <section class="st" aria-labelledby="s4"><div class="st-h"><h2 id="s4"><span id="s4n">4</span>How should we design it?</h2></div>
+        <div class="opts dopt" id="dopt" role="group" aria-label="Design option"></div><div id="dd"></div></section>
+
       <div class="sum"><span id="sumL"></span><b id="sumV"></b></div>
+      <p class="err" id="perr" role="alert" style="color:var(--brick);font-size:14px;margin:-12px 0 0"></p>
       <button class="btn wide" id="add" style="min-height:56px;font-size:16px">Add to quote</button>
-      <p class="small muted" style="margin-top:-12px">Want to check the fit and fabric first? You can ask for plain samples when you request your quote.</p>
-      <div><p class="small muted">Next, in your quote, choose how it’s designed:</p>
-        <div class="next"><div><b>Design it yourself</b>Your logo or text, placed in the studio</div><div><b>Use my artwork</b>Send your logo, we design it free</div><div><b>Just the apparel</b>No print, the garment as it is</div></div></div>
+      <p class="small muted" style="margin-top:-12px">Want to check the fit and fabric first? You can ask for samples when you request your quote.</p>
     </div>
   </div>
 
@@ -97,11 +99,11 @@ details p{margin-top:8px;color:var(--steel);font-size:15px}
     <div><h2>Printing</h2><dl class="dl" id="prt"></dl></div>
     <div><h2>Good to know</h2>
       <details><summary>Can I order different sizes?</summary><p>Yes. Split the quantity across S to XXL however you need. You can still change sizes in your quote before you send it.</p></details>
-      <details><summary>What if I don’t have a design yet?</summary><p>Choose “Use my artwork” in your quote and send us your logo. Our designer prepares the design and a mockup for free.</p></details>
-      <details><summary>Can I get samples first?</summary><p>Yes. When you request your quote, choose “Send me samples first”. We courier one plain piece per style in the size you pick, held by a small card deposit. You approve or reject the samples in your client portal before anything is printed.</p></details>
-      <details><summary>Is there a minimum order?</summary><p>Yes, 10 pieces per style. You can split them across sizes however you like.</p></details>
-      <details><summary>When do I pay?</summary><p>Nothing is paid when you request a quote. Once you approve the mockup, a 10% deposit confirms the order and the rest is due on delivery.</p></details>
-      <details><summary>How long does it take?</summary><p>Most orders are printed in 4 to 8 working days after you approve the mockup, depending on the print method.</p></details>
+      <details><summary>What if I don’t have a design yet?</summary><p>Upload your logo and we place it for free, or design it yourself in our studio. For something new, choose “Custom design”: our designer creates it with you, with 2 rounds of changes and a first version in 3 working days. The design fee comes with your quote.</p></details>
+      <details><summary>Can I get samples first?</summary><p>Yes. When you request your quote, choose “Send me samples first”. We send one plain sample of each item. You pay each item’s single-piece price plus AED 50 delivery as a deposit, and the deposit comes back when you return the samples (return shipping is on you).</p></details>
+      <details><summary>Is there a minimum order?</summary><p>No. You can order from 1 piece, and the price per piece drops at 10, 20 and 50.</p></details>
+      <details><summary>When do I pay?</summary><p>Nothing when you request a quote. Once you approve the design or samples, you pay 70% before delivery and the other 30% on delivery.</p></details>
+      <details><summary>How long does it take?</summary><p>7 to 10 working days after you approve the design. Delivery is free over AED 1,000.</p></details>
     </div>
   </section>
 
@@ -135,7 +137,7 @@ $('#thumbs').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;view=
 /* steps */
 function paintSw(){$('#sws').innerHTML=p.cols.map(c=>`<button class="sw" style="background:${COL[c]}" aria-label="${cap(c)}" title="${cap(c)}" aria-pressed="${c===colour}" data-c="${c}"></button>`).join('');$('#colN').textContent=cap(colour)}
 $('#sws').onclick=e=>{const b=e.target.closest('[data-c]');if(!b||b.dataset.c===colour)return;colour=b.dataset.c;view=0;paintSw();paintGal();history.replaceState(null,'',`?p=${k}&c=${encodeURIComponent(colour)}`)};
-const PRE=[10,20,30,50,100];
+const PRE=[1,10,20,50,100];
 function paintQ(){$('#qs').innerHTML=PRE.map(n=>`<button data-n="${n}" aria-pressed="${n===qty}"><b>${n}</b><span>${aed(p.t[tierIdx(n)])} each</span></button>`).join('');$('#qi').value=qty;
  if(!p.one){$('#szg').innerHTML=SIZES.map(z=>`<label>${z}<input inputmode="numeric" data-z="${z}" value="${sizes[z]}" aria-label="Size ${z}"></label>`).join('');$('#szN').textContent=`Adds up to ${qty}`}
  const u=p.t[tierIdx(qty)];$('#unit').textContent=aed(u);$('#unitL').textContent=`each at ${qty} ${qty===1?'piece':'pieces'}, before printing`;
@@ -143,15 +145,31 @@ function paintQ(){$('#qs').innerHTML=PRE.map(n=>`<button data-n="${n}" aria-pres
 function setQ(n){qty=Math.max(V2.MIN,Math.min(5000,n|0||V2.MIN));sizes=splitQ(qty);paintQ()}
 $('#qs').onclick=e=>{const b=e.target.closest('[data-n]');if(b)setQ(+b.dataset.n)};
 $('#qm').onclick=()=>setQ(qty-1);$('#qp').onclick=()=>setQ(qty+1);$('#qi').onchange=e=>setQ(+e.target.value);
-if(!p.one)$('#szg').onchange=e=>{const z=e.target.dataset.z;if(!z)return;sizes[z]=Math.max(0,+e.target.value|0);qty=SIZES.reduce((a,s)=>a+sizes[s],0);if(qty<V2.MIN){qty=V2.MIN;sizes=splitQ(qty);$('#szNote').textContent=`The minimum is ${V2.MIN} pieces per style, so we spread ${V2.MIN} across the sizes.`}else $('#szNote').textContent='';paintQ()};
+if(!p.one)$('#szg').onchange=e=>{const z=e.target.dataset.z;if(!z)return;sizes[z]=Math.max(0,+e.target.value|0);qty=SIZES.reduce((a,s)=>a+sizes[s],0);if(qty<1){qty=1;sizes=splitQ(1)}paintQ()};
 if(!p.one)$('#even').onclick=()=>setQ(qty);
-function add(){const l=addLine({k,colour,qty,sizes:p.one?null:{...sizes}});bump();openDrawer(l.id)}
+/* step 4: how it's designed (Michael: chosen on the product page) */
+let design=null,art=null,notes='';
+const DD={artwork:()=>`<div class="up" style="margin-top:12px"><label class="btn sm ghost" style="cursor:pointer">${art?'Replace file':'Upload your logo'}<input type="file" accept="image/*,.pdf,.ai,.svg" class="sr" id="up"></label>${art?.src?`<img src="${art.src}" alt="Your logo">`:''}<span class="small">${art?esc(art.name):'PNG, SVG, PDF or AI. You can also send it later.'}</span></div><label class="fld" style="margin-top:10px">Where should it go?<textarea id="nt" placeholder="For example: small on the left chest">${esc(notes)}</textarea></label><p class="note" style="margin-top:6px">We place it and send a mockup, free. Small changes, like a colour or layout? Our AI adapts it and a designer checks it.</p>`,
+ diy:()=>`<p class="note" style="margin-top:10px">Free. We add it to your quote and open the design studio, where you place your logo, text or one of our prints.</p>`,
+ custom:()=>`<div class="up" style="margin-top:12px"><label class="btn sm ghost" style="cursor:pointer">${art?'Replace file':'Add your logo or references'}<input type="file" accept="image/*,.pdf,.ai,.svg" class="sr" id="up"></label>${art?.src?`<img src="${art.src}" alt="Your file">`:''}<span class="small">${art?esc(art.name):'Optional'}</span></div><label class="fld" style="margin-top:10px">Your idea<textarea id="nt" placeholder="What should it say about your brand? Styles you like?">${esc(notes)}</textarea></label><p class="note" style="margin-top:6px">Our designer creates it with you: 2 rounds of changes, first version in 3 working days. The design fee comes with your quote.</p>`,
+ plain:()=>`<p class="note" style="margin-top:10px">No print. You get the garment as it is.</p>`};
+function paintD(){$('#dopt').innerHTML=Object.entries(V2.DOPT).map(([d,[n,t]])=>`<button class="opt" data-d="${d}" aria-pressed="${d===design}"><b>${n}</b><span>${t}</span></button>`).join('');$('#dd').innerHTML=design?DD[design]():'';
+ $('#add').textContent=$('#add2').textContent=design==='diy'?'Add and open the studio':'Add to quote';
+ const up=$('#up');if(up)up.onchange=e=>{const f=e.target.files[0];if(!f)return;V2.readLogo(f).then(src=>{art={name:f.name,src};paintD()})};
+ const nt=$('#nt');if(nt)nt.oninput=e=>notes=e.target.value}
+$('#dopt').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;design=b.dataset.d;$('#perr').textContent='';paintD();$(`#dopt [data-d="${design}"]`).focus()};
+$('#s4n').textContent=p.one?'3':'4';
+function add(){if(!design){$('#perr').textContent='Choose how it’s designed first.';$('#dopt').scrollIntoView({behavior:'smooth',block:'center'});$('#dopt .opt').focus({preventScroll:true});return}
+ const l=addLine({k,colour,qty,sizes:p.one?null:{...sizes},design});if(art||notes){l.art=art;l.notes=notes;V2.save()}
+ if(design==='diy'){location.href=`/v2/studio?line=${l.id}`;return}
+ bump();openDrawer(l.id)}
+paintD();
 $('#add').onclick=add;$('#add2').onclick=add;
 new IntersectionObserver(([e])=>$('#stk').classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe($('#add'));
 
 /* details */
 $('#fab').innerHTML=[['Style',p.kind],['Weight',p.gsm?p.gsm+' GSM':'Structured'],['Fit',p.fit],['Sizes',p.one?'One size':'S, M, L, XL, XXL'],['Colours',p.cols.map(cap).join(', ')]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
-$('#prt').innerHTML=[['Print areas',Object.keys(p.a).map(a=>AREA_N[a]).join(', ')],['Methods',p.m.map(m=>M[m].name).join(', ')],['Design help','Free, with a mockup before you pay'],['Ready in','4 to 8 working days after approval']].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+$('#prt').innerHTML=[['Print areas',Object.keys(p.a).map(a=>AREA_N[a]).join(', ')],['Methods',p.m.map(m=>M[m].name).join(', ')],['Your logo','Placed free, with a mockup'],['Custom design','By our designer, quoted'],['Ready in','7 to 10 working days after approval']].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
 const others=[...CAT[cat].k,...Object.keys(P)].filter((x,i,a)=>x!==k&&a.indexOf(x)===i).slice(0,3);
 $('#more').innerHTML=others.map(x=>card(x)).join('');hydrate($('#more'));
 paintSw();paintQ();paintGal();

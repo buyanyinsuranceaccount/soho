@@ -137,7 +137,7 @@ h3{font-size:clamp(24px,2.2vw,30px);line-height:1.02}
 .szg input{height:40px;border:1px solid var(--line2);border-radius:var(--r);text-align:center;background:#fff;font-weight:600;color:var(--ink);width:100%}
 .dz{display:grid;gap:10px;background:var(--marble);border-radius:6px;padding:14px}
 .dz-t{font-weight:600;font-size:14.5px}
-.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .opt{border:1px solid var(--line2);background:var(--paper);border-radius:var(--r);padding:10px;text-align:left;cursor:pointer;display:grid;gap:2px;align-content:start}
 .opt b{font-weight:600;font-size:14px;line-height:1.2}
 .opt span{font-size:12px;color:var(--steel);line-height:1.3}

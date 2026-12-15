@@ -121,7 +121,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
       <div class="grp" id="adj"><h2>Size <small id="szV"></small></h2><input type="range" id="sz" min="40" max="160" step="1" aria-label="Print size"><button class="link small" id="reset" style="justify-self:start">Reset position</button></div>
       <div class="grp"><h2>Print method</h2><div class="meth" id="meth" role="group" aria-label="Print method"></div></div>
     </div>
-    <div class="foot"><div class="qrow" id="qrow" hidden><span>Quantity</span><span class="step"><button id="qm" aria-label="Fewer">−</button><input id="qi" inputmode="numeric" aria-label="Quantity, minimum 10"><button id="qp" aria-label="More">+</button></span></div><div class="tot"><span id="pq"></span><b id="pt"></b></div><p class="note" id="pn"></p><button class="btn wide" id="save2">Save design</button></div>
+    <div class="foot"><div class="qrow" id="qrow" hidden><span>Quantity</span><span class="step"><button id="qm" aria-label="Fewer">−</button><input id="qi" inputmode="numeric" aria-label="Quantity"><button id="qp" aria-label="More">+</button></span></div><div class="tot"><span id="pq"></span><b id="pt"></b></div><p class="note" id="pn"></p><button class="btn wide" id="save2">Save design</button></div>
   </aside>
 </main>
 <div class="pick" id="pick" hidden><div class="wrap" style="padding:0"><a class="logo" href="/v2/" style="margin-bottom:32px;display:inline-block"><svg viewBox="0 0 363.6 40" style="height:20px" aria-label="sohomerch."><use href="/v2/sprite.svg#lg-soho"/></svg></a>
@@ -151,7 +151,7 @@ function start(k){const l=line;const p=P[k];
  $('#pick').hidden=true;$('#added').hidden=true;mode();zoom();ui();draw()}
 function mode(){const nw=!line;$('#qrow').hidden=!nw;$('#qi').value=S.qty;$('#save').textContent=$('#save2').textContent=nw?'Add to quote':'Save design';$('#back').href=backTo(line?.id)}
 function setQ(n){S.qty=Math.max(MIN,Math.min(5000,n|0||MIN));$('#qi').value=S.qty;ui()}
-$('#qm').onclick=()=>setQ(S.qty-10);$('#qp').onclick=()=>setQ(S.qty+10);$('#qi').onchange=e=>setQ(+e.target.value);
+$('#qm').onclick=()=>setQ(S.qty-1);$('#qp').onclick=()=>setQ(S.qty+1);$('#qi').onchange=e=>setQ(+e.target.value);
 const dark=()=>lumH(COL[S.colour])<.45;
 const cur=()=>S.areas[S.area];
 const tab=()=>{const a=cur();return S.tabOf[S.area]||(a.kind==='none'?'upload':a.kind)};

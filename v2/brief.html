@@ -61,7 +61,7 @@
 <div class="bp" id="bp">
   <div>
     <h1>Tell us your idea.</h1>
-    <p class="lead">Four short steps. Our designer reads your brief, calls you to talk it through and creates your collection with you. You comment on each version in your client portal.</p>
+    <p class="lead">Four short steps. Our designer reads your brief, talks it through with you and creates your collection: 2 rounds of changes, first version in 3 working days. You comment on each version in your client portal.</p>
     <ol class="prog" id="prog" aria-label="Brief steps"><li>Your project</li><li>Look and feel</li><li>Pieces</li><li>Timing and contact</li></ol>
     <form id="f" novalidate>
       <section class="stp" data-s="0" aria-labelledby="t0"><h2 id="t0">Your project</h2>
@@ -77,14 +77,14 @@
         <label class="fld">Links to references<textarea name="links" rows="3" placeholder="Pinterest boards, brands you like, past merch. One per line."></textarea></label>
       </section>
       <section class="stp" data-s="2" aria-labelledby="t2" hidden><h2 id="t2">Pieces and quantities</h2>
-        <p class="muted" style="margin-top:-12px">Add the pieces you have in mind, from 10 per style. Not sure? Tick the box and we’ll suggest some.</p>
+        <p class="muted" style="margin-top:-12px">Add the pieces you have in mind, from 1 piece. Not sure? Tick the box and we’ll suggest some.</p>
         <div class="picks" id="picks"></div>
         <label style="display:flex;gap:10px;align-items:center;font-size:15px"><input type="checkbox" name="suggest" style="accent-color:var(--ink);width:18px;height:18px"> Not sure yet, suggest pieces for me</label>
       </section>
       <section class="stp" data-s="3" aria-labelledby="t3" hidden><h2 id="t3">Timing and contact</h2>
         <div class="two"><label class="fld">Need it by (optional)<input type="date" name="date"></label><label class="fld">Budget<select name="budget"><option>Not sure yet</option><option>Under AED 2,500</option><option>AED 2,500 to 5,000</option><option>AED 5,000 to 15,000</option><option>Over AED 15,000</option></select></label></div>
-        <div class="q"><span>Samples</span><div class="rad"><label><input type="radio" name="smp" value="yes"><span><b>Send plain samples first</b>Check fit and fabric before the design, held by a small deposit</span></label><label><input type="radio" name="smp" value="no" checked><span><b>No samples needed</b>We start with the design</span></label></div></div>
-        <div class="q"><span>How should we reach you about the brief?</span><div class="rad"><label><input type="radio" name="call" value="Video or phone call" checked><span><b>Book a call</b>We call to go through your brief</span></label><label><input type="radio" name="call" value="WhatsApp"><span><b>WhatsApp</b>Talk it through in messages</span></label></div></div>
+        <div class="q"><span>Samples</span><div class="rad"><label><input type="radio" name="smp" value="yes"><span><b>Send samples first</b>One of each item at its single-piece price plus AED 50 delivery, refunded when you return them</span></label><label><input type="radio" name="smp" value="no" checked><span><b>No samples needed</b>We start with the design</span></label></div></div>
+        <div class="q"><span>How should we reach you about the brief?</span><div class="rad"><label><input type="radio" name="call" value="Video or phone call" checked><span><b>Book a call</b>We call to go through your brief, before or after samples as suits you</span></label><label><input type="radio" name="call" value="WhatsApp"><span><b>WhatsApp</b>Talk it through in messages</span></label></div></div>
         <div class="two"><label class="fld">Full name<input name="name" autocomplete="name" required></label><label class="fld">Work email<input name="email" type="email" autocomplete="email" required></label></div>
         <label class="fld">Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" placeholder="+971"></label>
       </section>
@@ -92,7 +92,7 @@
       <div class="nav2"><button type="button" class="btn ghost" id="prev">Back</button><button type="button" class="btn" id="next">Next</button></div>
     </form>
   </div>
-  <aside class="side" aria-labelledby="estH"><h2 id="estH">Your estimate</h2><div class="est-l" id="est"></div><p class="note">Design and mockups are free. The estimate assumes one printed area per piece; your final price comes with the first design.</p></aside>
+  <aside class="side" aria-labelledby="estH"><h2 id="estH">Your estimate</h2><div class="est-l" id="est"></div><p class="note">Estimate of the apparel with one printed area per piece. The custom design fee is quoted with your first version.</p></aside>
 </div>
 </main>
 <script src="/v2/engine.js"></script>
@@ -114,13 +114,13 @@ const dz=$('#drop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=
 $('#picks').innerHTML=Object.keys(P).map(k=>`<div class="pk" data-k="${k}"><div class="ph"><img alt=""></div><div><b>${esc(P[k].name)}</b><small>${esc(P[k].kind)}, from ${aed(P[k].t[3])}</small></div><span class="step"><button type="button" data-d="-1" aria-label="Fewer ${esc(P[k].name)}">−</button><input inputmode="numeric" value="0" aria-label="${esc(P[k].name)} quantity"><button type="button" data-d="1" aria-label="More ${esc(P[k].name)}">+</button></span></div>`).join('');
 $$('#picks .pk').forEach(r=>fillBlank($('img',r),r.dataset.k,CARDC[r.dataset.k],'front',160));
 function setPk(k,n){n=n|0;n=n<=0?0:Math.max(MIN,Math.min(5000,n));qty[k]=n;const r=$(`.pk[data-k="${k}"]`);$('input',r).value=n;r.classList.toggle('on',n>0);est()}
-$('#picks').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const k=b.closest('.pk').dataset.k,c=qty[k]||0;setPk(k,+b.dataset.d>0?(c?c+10:MIN):(c<=MIN?0:c-10))};
+$('#picks').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const k=b.closest('.pk').dataset.k,c=qty[k]||0;setPk(k,+b.dataset.d>0?(c?c+10:10):(c<=10?0:c-10))};
 $('#picks').onchange=e=>{if(e.target.matches('input'))setPk(e.target.closest('.pk').dataset.k,+e.target.value)};
 /* the quote calculator: garments + one DTF print area each, VAT */
 function est(){const ks=Object.keys(qty).filter(k=>qty[k]>0);
  if(!ks.length){$('#est').innerHTML=`<p class="muted small">Add pieces in step 3 to see an estimate.</p>`;return}
  const rows=ks.map(k=>{const q=qty[k],u=P[k].t[tierIdx(q)]+M.dtf.unit;return[k,q,u*q]});const sub=rows.reduce((a,r)=>a+r[2],0),vat=sub*.05;
- $('#est').innerHTML=rows.map(([k,q,v])=>`<div><span>${q} × ${esc(P[k].name)}</span><span>${aed(v)}</span></div>`).join('')+`<div><span>Design and mockups</span><span>Free</span></div><div><span>VAT 5%</span><span>${aed(vat)}</span></div><div style="font-weight:600;font-size:17px;padding-top:6px;border-top:1px solid var(--line)"><span>Estimate</span><span>${aed(sub+vat)}</span></div>`}
+ $('#est').innerHTML=rows.map(([k,q,v])=>`<div><span>${q} × ${esc(P[k].name)}</span><span>${aed(v)}</span></div>`).join('')+`<div><span>Custom design</span><span>Quoted</span></div><div><span>VAT 5%</span><span>${aed(vat)}</span></div><div style="font-weight:600;font-size:17px;padding-top:6px;border-top:1px solid var(--line)"><span>Estimate</span><span>${aed(sub+vat)}</span></div>`}
 est();
 function check(){const f=$('#f');
  if(step===0){if(!f.brand.value.trim())return[f.brand,'Add your brand or company name.'];if(!f.idea.value.trim())return[f.idea,'Describe your idea in a sentence or two.']}
@@ -135,7 +135,7 @@ function send(){const f=$('#f'),d=Object.fromEntries(new FormData(f)),ref='SM-B'
  try{const R=JSON.parse(localStorage.getItem('sohomerch-v2-briefs')||'[]');R.push(brief);localStorage.setItem('sohomerch-v2-briefs',JSON.stringify(R))}catch{}
  const body=`Design brief ${ref}\n\nBrand: ${d.brand}${d.web?' ('+d.web+')':''}\nFor: ${chips.purpose.join(', ')||'-'}\nIdea: ${d.idea}\nStyle: ${chips.style.join(', ')||'-'}\nColours: ${d.colours||'-'}\nLinks: ${d.links||'-'}\nFiles (attach them to this email): ${files.map(x=>x.name).join(', ')||'none'}\n\nPieces: ${pcs.join(', ')||'-'}${d.suggest?' (please suggest pieces)':''}\nNeed by: ${d.date||'-'}\nBudget: ${d.budget}\nSamples first: ${smp?'yes':'no'}\nContact by: ${d.call}\n\n${d.name}\n${d.email}${d.phone?'\n'+d.phone:''}`;
  $('#bp').innerHTML=`<div class="done"><p class="muted">Reference ${ref}</p><h1 style="margin-top:8px">Brief received.</h1><p style="margin-top:18px;font-size:18px;max-width:46ch">Thanks, ${esc(d.name.split(' ')[0])}. Here’s what happens next.</p>
-  <ol class="nx"><li><span><b>${d.call==='WhatsApp'?'We message you on WhatsApp':'We call you'}</b>A designer goes through your brief with you, so we understand the brand, the audience and the pieces.</span></li>${smp?`<li><span><b>Plain samples, if you want them</b>We send a link to hold a small sample deposit, then courier one plain piece per style. Approve or reject them in your portal.</span></li>`:''}<li><span><b>Design versions in your portal</b>Your designer shares versions in your client portal. Comment on each one and add more references or brand files there.</span></li><li><span><b>Approve, deposit, print</b>Approve the final mockup and price, pay a 10% deposit, and we print and deliver.</span></li></ol>
+  <ol class="nx"><li><span><b>${d.call==='WhatsApp'?'We message you on WhatsApp':'We call you'}</b>A designer goes through your brief with you, before or after samples depending on your project.</span></li>${smp?`<li><span><b>Plain samples, if you want them</b>One of each item; the deposit is each item’s single-piece price plus AED 50 delivery, refunded when you return them. Approve or reject them in your portal.</span></li>`:''}<li><span><b>Design versions in your portal</b>Your designer shares the first version in 3 working days, with 2 rounds of changes. Comment on each version in your client portal.</span></li><li><span><b>Approve, pay 70%, print</b>Approve the final design and price and pay 70%. We deliver in 7 to 10 working days; the last 30% is paid on delivery.</span></li></ol>
   <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="mailto:GetMerched@sohomerch.com?subject=${encodeURIComponent('Design brief '+ref+' from '+d.brand)}&body=${encodeURIComponent(body)}">Email us this brief</a><a class="btn ghost" href="/portal.html">Open your client portal</a></div>
   <p class="note" style="margin-top:20px">Prototype: the brief is saved in this browser only. Use “Email us this brief” and attach your files to send it to the Soho Merch team now.</p></div>`;scrollTo(0,0)}
 go(0,false);
