@@ -60,6 +60,7 @@ function blankShot(k,colour,view='front',px=640,areas,method){
 function fillBlank(img,k,colour,view,px){blankShot(k,colour,view,px).then(u=>{if(u){img.src=u}})}
 
 /* ---------- quote basket ---------- */
+const MIN=10; /* Michael, 15 Dec: no single blanks; sample minimum, to confirm */
 const QK='sohomerch-v2-quote';
 let Q=[];try{Q=JSON.parse(localStorage.getItem(QK)||'[]')}catch{Q=[]}
 const save=()=>{try{localStorage.setItem(QK,JSON.stringify(Q))}catch{Q.forEach(l=>{if(l.thumb&&l.thumb.length>90000)l.thumb=''});try{localStorage.setItem(QK,JSON.stringify(Q))}catch{}}paintCount()};
@@ -74,7 +75,7 @@ function cost(l){const p=P[l.k],q=Math.max(0,l.qty|0),g=p.t[tierIdx(q)];let per=
 function totals(){const goods=Q.reduce((a,l)=>a+cost(l).goods,0),del=Q.length?(goods>=2500?0:45):0,vat=(goods+del)*.05;return{goods,del,vat,total:goods+del+vat,est:Q.some(l=>cost(l).est)}}
 function addLine(o){const p=P[o.k];const l={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),k:o.k,colour:o.colour||p.cols[0],qty:o.qty||20,sizes:p.one?null:(o.sizes||splitQ(o.qty||20)),design:o.design||null,method:o.method||'dtf',areas:o.areas||null,thumb:o.thumb||'',art:null,notes:''};Q.push(l);save();return l}
 const getLine=id=>Q.find(l=>l.id===id);
-function setQty(l,q){l.qty=Math.max(1,Math.min(5000,q|0));if(!P[l.k].one)l.sizes=splitQ(l.qty);save()}
+function setQty(l,q){l.qty=Math.max(MIN,Math.min(5000,q|0));if(!P[l.k].one)l.sizes=splitQ(l.qty);save()}
 const DOPT={diy:['Design it yourself','Place your logo or text in the studio'],artwork:['Use my artwork','Send your logo, we design it free'],plain:['Just the apparel','No print, garment only']};
 
 /* ---------- header, footer, drawer ---------- */
@@ -82,14 +83,14 @@ function chrome(){
  const here=location.pathname.replace(/\.html$/,'');
  const min=document.body.dataset.chrome==='min';
  if(!min){
-  document.body.insertAdjacentHTML('afterbegin',`<a class="sr" href="#main">Skip to content</a><div class="strip"><span>Free logo design</span><span>Mockup before you pay</span><span>Printed in Dubai</span></div>
+  document.body.insertAdjacentHTML('afterbegin',`<a class="sr" href="#main">Skip to content</a><div class="strip"><span>Free design help</span><span>Samples before you commit</span><span>Printed in Dubai</span></div>
   <header class="hdr"><div class="wrap"><a class="logo" href="/v2/" aria-label="Soho Merch home"><svg viewBox="0 0 363.6 40" role="img" aria-label="sohomerch."><use href="${SPR}#lg-soho"/></svg></a>
-  <nav class="nav" id="nav" aria-label="Main"><a href="/v2/#apparel">Apparel</a><a href="/v2/studio"${here==='/v2/studio'?' aria-current="page"':''}>Design studio</a><a href="/v2/#work">Portfolio</a><a href="/v2/#how">How it works</a><a href="/v2/#contact">Contact</a></nav>
+  <nav class="nav" id="nav" aria-label="Main"><a href="/v2/#apparel">Collection</a><a href="/v2/studio"${here==='/v2/studio'?' aria-current="page"':''}>Design studio</a><a href="/v2/brief"${here==='/v2/brief'?' aria-current="page"':''}>Custom design</a><a href="/v2/#work">Portfolio</a><a href="/v2/#how">How it works</a><a href="/v2/#contact">Contact</a></nav>
   <button class="qbtn" id="qOpen" aria-label="Open your quote"><span>Quote</span><b id="qN">0</b></button><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button></div></header>`);
   document.body.insertAdjacentHTML('beforeend',`<footer class="ftr"><div class="wrap"><div class="ftr-cols">
    <div><p style="font-family:var(--serif);font-size:34px;line-height:1;max-width:16ch">Merch people actually want to wear.</p><p class="small" style="color:var(--sand);margin-top:14px;max-width:44ch">Premium apparel and in-house printing for teams, brands and events, from our studio in Dubai.</p></div>
-   <div><h4>Shop</h4><ul><li><a href="/v2/#apparel">All apparel</a></li>${Object.entries(CAT).map(([c,v])=>`<li><a href="/v2/?cat=${c}#apparel">${v.n}</a></li>`).join('')}</ul></div>
-   <div><h4>Soho Merch</h4><ul><li><a href="/v2/studio">Design studio</a></li><li><a href="/v2/#work">Portfolio</a></li><li><a href="/v2/#how">How it works</a></li><li><a href="/portal.html">Client portal</a></li></ul></div>
+   <div><h4>Shop</h4><ul><li><a href="/v2/#apparel">Full collection</a></li>${Object.entries(CAT).map(([c,v])=>`<li><a href="/v2/?cat=${c}#apparel">${v.n}</a></li>`).join('')}</ul></div>
+   <div><h4>Soho Merch</h4><ul><li><a href="/v2/studio">Design studio</a></li><li><a href="/v2/brief">Custom design brief</a></li><li><a href="/v2/#work">Portfolio</a></li><li><a href="/v2/#how">How it works</a></li><li><a href="/portal.html">Client portal</a></li></ul></div>
    <div><h4>Talk to us</h4><ul><li><a href="https://wa.me/971556699113">WhatsApp +971 55 669 9113</a></li><li><a href="mailto:GetMerched@sohomerch.com">GetMerched@sohomerch.com</a></li><li>Dubai, UAE</li></ul></div></div>
    <div class="ftr-mark" aria-hidden="true"><svg viewBox="0 0 363.6 40"><use href="${SPR}#lg-soho"/></svg></div>
    <div class="ftr-legal"><span>© 2026 Soho Merch. Prototype: prices, minimums and lead times are sample figures.</span><a href="/">See the previous version</a></div></div></footer>`);
@@ -114,24 +115,24 @@ function designDetail(l){
  if(l.design==='diy'){const ar=printedAreas(l);return ar.length?`<p class="small"><b>Your design:</b> ${ar.map(a=>AREA_N[a]).join(', ')}. Method: ${(M[l.method]||M.dtf).name}. <a href="/v2/studio?line=${l.id}">Edit in the studio</a></p>`:`<a class="btn sm" href="/v2/studio?line=${l.id}">Open the design studio</a><p class="note">Place your logo or text on the front, back, chest or sleeves.</p>`}
  if(l.design==='artwork')return`<div class="up"><label class="btn sm ghost" style="cursor:pointer">${l.art?'Replace file':'Upload your logo'}<input type="file" accept="image/*,.pdf,.ai,.svg" class="sr" data-up></label>${l.art?.src?`<img src="${l.art.src}" alt="Your logo">`:''}<span class="small">${l.art?esc(l.art.name):'PNG, SVG, PDF or AI'}</span></div>
   <label class="fld">Notes for our designer<textarea data-notes placeholder="For example: logo small on the left chest, team name on the back">${esc(l.notes)}</textarea></label>
-  <p class="note">Our designer sends you a free mockup. Printing is priced from AED ${M.dtf.unit} a piece and confirmed with the mockup.</p>`;
+  <p class="note">Our designer sends you a free mockup. Need small changes to your logo, like a new colour or layout? Add them in the notes. Printing is priced from AED ${M.dtf.unit} a piece and confirmed with the mockup.</p>`;
  if(l.design==='plain')return`<p class="note">No print. You get the garment as it is, ready to wear.</p>`;
  return`<p class="note">Choose one to continue. You can change it until you request the quote.</p>`}
 function lineHTML(l){const p=P[l.k],c=cost(l),bad=!p.one&&sizeSum(l)!==l.qty;
  return`<div class="ln" data-l="${l.id}"><div class="ln-top"><a class="ph" href="/v2/product?p=${l.k}&c=${encodeURIComponent(l.colour)}"><img alt="${esc(p.name)} in ${esc(l.colour)}" ${l.thumb?`src="${l.thumb}"`:'data-blank'}></a>
   <div><div class="ln-name">${esc(p.name)}</div><div class="ln-meta">${cap(l.colour)}${p.one?', one size':', '+SIZES.filter(z=>l.sizes?.[z]).map(z=>l.sizes[z]+' '+z).join(', ')}</div></div>
   <div class="ln-price">${aed(c.goods)}<small>${aed(c.g+c.per,2)} each${c.est?' (est.)':''}</small></div></div>
-  <div class="ln-ctl"><span class="step"><button data-q="-1" aria-label="Fewer">−</button><input data-qty inputmode="numeric" value="${l.qty}" aria-label="Quantity"><button data-q="1" aria-label="More">+</button></span>${p.one?'':`<button class="pill${bad?' warn':''}" data-sz aria-expanded="false">${bad?'Check sizes':'Sizes'}</button>`}<button class="del" data-del>Remove</button></div>
+  <div class="ln-ctl"><span class="step"><button data-q="-1" aria-label="Fewer">−</button><input data-qty inputmode="numeric" value="${l.qty}" aria-label="Quantity, minimum ${MIN}"><button data-q="1" aria-label="More">+</button></span>${p.one?'':`<button class="pill${bad?' warn':''}" data-sz aria-expanded="false">${bad?'Check sizes':'Sizes'}</button>`}<button class="del" data-del>Remove</button></div>
   ${p.one?'':`<div class="szg" data-szg hidden>${SIZES.map(z=>`<label>${z}<input inputmode="numeric" data-z="${z}" value="${l.sizes?.[z]||0}"></label>`).join('')}</div>`}
   <div class="dz"><div class="dz-t">How should we design it?</div><div class="opts" role="group" aria-label="Design option">${Object.entries(DOPT).map(([k,[n,d]])=>`<button class="opt" data-d="${k}" aria-pressed="${l.design===k}"><b>${n}</b><span>${d}</span></button>`).join('')}</div><div data-dd>${designDetail(l)}</div></div></div>`}
 function paintDrawer(){const b=$('#drB'),f=$('#drF');if(!b)return;
- if(!Q.length){b.innerHTML=`<div class="empty"><p style="font-family:var(--serif);font-size:30px">Your quote is empty.</p><p class="muted">Pick a piece, choose the colour, quantity and sizes, and add it here.</p><a class="btn" href="/v2/#apparel">Shop apparel</a></div>`;f.innerHTML='';return}
+ if(!Q.length){b.innerHTML=`<div class="empty"><p style="font-family:var(--serif);font-size:30px">Your quote is empty.</p><p class="muted">Pick a piece, choose the colour, quantity and sizes, and add it here.</p><a class="btn" href="/v2/#apparel">Browse the collection</a></div>`;f.innerHTML='';return}
  b.innerHTML=Q.map(lineHTML).join('')+`<p style="padding-top:18px"><a class="link" href="/v2/#apparel">Add another product</a></p>`;
  $$('img[data-blank]',b).forEach(im=>{const l=getLine(im.closest('[data-l]').dataset.l);fillBlank(im,l.k,l.colour,'front',240)});
  paintFoot()}
 function paintFoot(){const f=$('#drF');if(!Q.length){f.innerHTML='';return}const t=totals(),need=Q.filter(l=>!l.design).length;
  f.innerHTML=`<div class="tot"><span>Apparel and printing${t.est?' (estimate)':''}</span><span>${aed(t.goods)}</span></div><div class="tot"><span>Design and mockups</span><span>Free</span></div><div class="tot"><span>Delivery in Dubai</span><span>${t.del?aed(t.del):'Free'}</span></div><div class="tot"><span>VAT 5%</span><span>${aed(t.vat)}</span></div><div class="tot big"><span>Total estimate</span><span>${aed(t.total)}</span></div>
- ${need?`<p class="note" style="color:var(--brick)">Choose how to design ${need===1?'1 product':need+' products'} above.</p>`:''}<a class="btn wide" href="/v2/quote" ${need?'aria-disabled="true" data-block':''}>Request quote</a><p class="note" style="text-align:center">Nothing to pay now. A 10% deposit confirms the order once you approve the mockup.</p>`;
+ ${need?`<p class="note" style="color:var(--brick)">Choose how to design ${need===1?'1 product':need+' products'} above.</p>`:''}<a class="btn wide" href="/v2/quote" ${need?'aria-disabled="true" data-block':''}>Request quote</a><p class="note" style="text-align:center">Nothing to pay now. You can ask for plain samples on the next step.</p>`;
  const a=$('[data-block]',f);if(a)a.onclick=e=>{e.preventDefault();const l=Q.find(x=>!x.design);$(`[data-l="${l.id}"] .dz`).scrollIntoView({behavior:'smooth',block:'center'})}}
 function lineRefresh(l){const el=$(`[data-l="${l.id}"]`);if(!el)return;const open=!$('[data-szg]',el)?.hidden;el.outerHTML=lineHTML(l);const n=$(`[data-l="${l.id}"]`);const im=$('img[data-blank]',n);if(im)fillBlank(im,l.k,l.colour,'front',240);if(open&&$('[data-szg]',n)){$('[data-szg]',n).hidden=false;$('[data-sz]',n).setAttribute('aria-expanded','true')}paintFoot()}
 document.addEventListener('click',e=>{const el=e.target.closest('#drB [data-l]');if(!el)return;const l=getLine(el.dataset.l);if(!l)return;
@@ -141,7 +142,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('#drB [data-l]')
  const d=e.target.closest('[data-d]');if(d){l.design=d.dataset.d;save();lineRefresh(l);const n=$(`[data-l="${l.id}"]`);$(`[data-d="${l.design}"]`,n).focus();if(l.design==='diy'&&!printedAreas(l).length){/* stay: the studio button is now visible */}}});
 document.addEventListener('change',e=>{const el=e.target.closest('#drB [data-l]');if(!el)return;const l=getLine(el.dataset.l);if(!l)return;
  if(e.target.matches('[data-qty]')){setQty(l,+e.target.value||1);lineRefresh(l)}
- if(e.target.matches('[data-z]')){l.sizes[e.target.dataset.z]=Math.max(0,+e.target.value|0);l.qty=Math.max(1,sizeSum(l));save();lineRefresh(l)}
+ if(e.target.matches('[data-z]')){l.sizes[e.target.dataset.z]=Math.max(0,+e.target.value|0);if(sizeSum(l)<MIN){l.qty=MIN;l.sizes=splitQ(MIN)}else l.qty=sizeSum(l);save();lineRefresh(l)}
  if(e.target.matches('[data-notes]')){l.notes=e.target.value;save()}
  if(e.target.matches('[data-up]')){const f=e.target.files[0];if(!f)return;readLogo(f).then(src=>{l.art={name:f.name,src};save();lineRefresh(l)})}});
 function readLogo(f){return new Promise(res=>{if(!/^image\//.test(f.type)||/svg/.test(f.type)&&false){res('');return}const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/png'))};im.onerror=()=>res('');im.src=r.result};r.readAsDataURL(f)})}
@@ -153,7 +154,7 @@ function card(k,i=0){const p=P[k],ph=photos(k);
 function hydrate(root=document){$$('img[data-b]',root).forEach(im=>{if(im.dataset.done)return;im.dataset.done=1;fillBlank(im,im.dataset.b,im.dataset.c||CARDC[im.dataset.b],'front',560)});$$('img[data-m]',root).forEach(im=>{if(im.dataset.done)return;im.dataset.done=1;im.dataset.m?mimg(im,im.dataset.m,800):im.remove()})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-quick]');if(!b)return;e.preventDefault();const k=b.dataset.quick;const l=addLine({k,colour:CARDC[k],qty:20});bump();openDrawer(l.id)});
 
-window.V2={$,$$,esc,aed,cap,ico,SPR,DESC,CAT,catOf,MP,CARDC,photos,PJ,MB,mimg,blankShot,fillBlank,splitQ,sizeSum,printedAreas,cost,totals,addLine,getLine,save,get Q(){return Q},set Q(v){Q=v;save()},openDrawer,closeDrawer,paintDrawer,bump,card,hydrate,DOPT,readLogo};
+window.V2={MIN,$,$$,esc,aed,cap,ico,SPR,DESC,CAT,catOf,MP,CARDC,photos,PJ,MB,mimg,blankShot,fillBlank,splitQ,sizeSum,printedAreas,cost,totals,addLine,getLine,save,get Q(){return Q},set Q(v){Q=v;save()},openDrawer,closeDrawer,paintDrawer,bump,card,hydrate,DOPT,readLogo};
 const boot=()=>{chrome();if(new URLSearchParams(location.search).has('basket'))openDrawer(new URLSearchParams(location.search).get('basket'))};
 if(document.body)boot();else document.addEventListener('DOMContentLoaded',boot);
 })();

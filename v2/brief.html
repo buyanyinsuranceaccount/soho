@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom design brief · Soho Merch</title>
+<meta name="description" content="Tell us about your brand and idea. Our designer creates your merch with you, with samples and a call along the way.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://soho-djna.vercel.app/og/home.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/v2/app.css">
+<style>
+.bp{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(28px,5vw,80px);padding-block:clamp(36px,5vw,64px) clamp(64px,8vw,112px);align-items:start}
+.bp h1{font-size:clamp(52px,6vw,88px)}
+.lead{margin-top:14px;max-width:54ch;color:var(--rubber);font-size:17px}
+.prog{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.prog li{border-top:3px solid var(--line2);padding-top:8px;font-size:13.5px;color:var(--steel)}
+.prog li.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+.prog li.done{border-color:var(--ink);color:var(--ink)}
+.stp{display:grid;gap:24px;margin-top:24px}
+.stp h2{font-size:clamp(32px,3vw,44px)}
+.q{display:grid;gap:10px}
+.q>span{font-weight:600;font-size:15.5px}
+.q small{font-weight:400;color:var(--steel)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--marble)}
+.files{display:flex;flex-wrap:wrap;gap:8px}
+.file{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:6px 10px 6px 6px;font-size:13.5px}
+.file img{width:36px;height:36px;object-fit:cover;border-radius:3px}
+.file i{width:36px;height:36px;border-radius:3px;background:var(--stone);display:grid;place-items:center;font-style:normal;font-size:11px;color:var(--steel)}
+.file button{border:0;background:none;cursor:pointer;color:var(--steel);font-size:16px;padding:0 2px}
+.drop{border:1.5px dashed var(--line2);border-radius:6px;padding:20px;text-align:center;display:grid;gap:6px;justify-items:center;cursor:pointer;font-size:14.5px;background:var(--paper)}
+.drop.over{border-color:var(--ink);background:#fff}
+.picks{display:grid;gap:0;border:1px solid var(--line2);border-radius:6px;background:var(--paper)}
+.pk{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:10px 14px}
+.pk+.pk{border-top:1px solid var(--line)}
+.pk .ph{aspect-ratio:1}.pk .ph img{object-fit:contain;padding:6%}
+.pk b{font-weight:600;font-size:15px}.pk small{display:block;color:var(--steel);font-size:13px}
+.pk.on{background:#fff}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:8px;padding-top:24px;border-top:1px solid var(--line)}
+.rad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rad label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line2);border-radius:var(--r);padding:14px;cursor:pointer;background:var(--paper);font-size:14px}
+.rad label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.rad b{display:block;font-size:15px}
+.rad input{margin-top:3px;accent-color:var(--ink)}
+.side{position:sticky;top:96px;background:var(--paper);border-radius:6px;padding:clamp(20px,2.4vw,30px);display:grid;gap:12px}
+.side h2{font-size:32px}
+.est-l{display:grid;gap:6px;font-size:14px}
+.est-l div{display:flex;justify-content:space-between;gap:10px}
+.err{color:var(--brick);font-size:14px;min-height:1em}
+.done{max-width:760px;padding-block:clamp(56px,8vw,112px)}
+.done h1{font-size:clamp(56px,7vw,104px)}
+.nx{counter-reset:n;list-style:none;padding:0;margin:32px 0;display:grid}
+.nx li{display:grid;grid-template-columns:48px 1fr;gap:12px;padding:18px 0;border-top:1px solid var(--line)}
+.nx li::before{counter-increment:n;content:counter(n);font-family:var(--serif);font-size:38px;line-height:.9}
+.nx b{display:block;font-size:17px}
+@media(max-width:900px){.bp{grid-template-columns:1fr}.side{position:static}.two,.rad{grid-template-columns:1fr}.prog li{font-size:12px}}
+</style>
+</head>
+<body>
+<main id="main" class="wrap">
+<div class="bp" id="bp">
+  <div>
+    <h1>Tell us your idea.</h1>
+    <p class="lead">Four short steps. Our designer reads your brief, calls you to talk it through and creates your collection with you. You comment on each version in your client portal.</p>
+    <ol class="prog" id="prog" aria-label="Brief steps"><li>Your project</li><li>Look and feel</li><li>Pieces</li><li>Timing and contact</li></ol>
+    <form id="f" novalidate>
+      <section class="stp" data-s="0" aria-labelledby="t0"><h2 id="t0">Your project</h2>
+        <div class="q"><span>What is the merch for?</span><div class="chips" data-chips="purpose"><button type="button" class="chip">Team uniforms</button><button type="button" class="chip">An event or launch</button><button type="button" class="chip">Merch to sell</button><button type="button" class="chip">Gifts and onboarding</button><button type="button" class="chip">Something else</button></div></div>
+        <div class="two"><label class="fld">Brand or company name<input name="brand" autocomplete="organization" required></label><label class="fld">Website or Instagram<input name="web" placeholder="sohomerch.com or @sohomerch"></label></div>
+        <label class="fld">Describe your idea<textarea name="idea" rows="5" required placeholder="Who will wear it, what should it say about your brand, any ideas you already have."></textarea></label>
+      </section>
+      <section class="stp" data-s="1" aria-labelledby="t1" hidden><h2 id="t1">Look and feel</h2>
+        <div class="q"><span>Which styles feel right? <small>Pick any</small></span><div class="chips" data-chips="style" data-multi><button type="button" class="chip">Minimal</button><button type="button" class="chip">Bold</button><button type="button" class="chip">Vintage</button><button type="button" class="chip">Playful</button><button type="button" class="chip">Premium</button><button type="button" class="chip">Streetwear</button></div></div>
+        <label class="fld">Brand colours<input name="colours" placeholder="For example: forest green and cream, or #1E3A2F"></label>
+        <div class="q"><span>Logo, brand guidelines and references <small>Images or PDFs</small></span>
+          <label class="drop" id="drop"><b>Add files</b><span class="muted small">Your logo, brand guidelines, moodboards or photos you like</span><input type="file" multiple accept="image/*,.pdf,.ai,.eps,.svg" class="sr" id="files"></label><div class="files" id="fl"></div></div>
+        <label class="fld">Links to references<textarea name="links" rows="3" placeholder="Pinterest boards, brands you like, past merch. One per line."></textarea></label>
+      </section>
+      <section class="stp" data-s="2" aria-labelledby="t2" hidden><h2 id="t2">Pieces and quantities</h2>
+        <p class="muted" style="margin-top:-12px">Add the pieces you have in mind, from 10 per style. Not sure? Tick the box and we’ll suggest some.</p>
+        <div class="picks" id="picks"></div>
+        <label style="display:flex;gap:10px;align-items:center;font-size:15px"><input type="checkbox" name="suggest" style="accent-color:var(--ink);width:18px;height:18px"> Not sure yet, suggest pieces for me</label>
+      </section>
+      <section class="stp" data-s="3" aria-labelledby="t3" hidden><h2 id="t3">Timing and contact</h2>
+        <div class="two"><label class="fld">Need it by (optional)<input type="date" name="date"></label><label class="fld">Budget<select name="budget"><option>Not sure yet</option><option>Under AED 2,500</option><option>AED 2,500 to 5,000</option><option>AED 5,000 to 15,000</option><option>Over AED 15,000</option></select></label></div>
+        <div class="q"><span>Samples</span><div class="rad"><label><input type="radio" name="smp" value="yes"><span><b>Send plain samples first</b>Check fit and fabric before the design, held by a small deposit</span></label><label><input type="radio" name="smp" value="no" checked><span><b>No samples needed</b>We start with the design</span></label></div></div>
+        <div class="q"><span>How should we reach you about the brief?</span><div class="rad"><label><input type="radio" name="call" value="Video or phone call" checked><span><b>Book a call</b>We call to go through your brief</span></label><label><input type="radio" name="call" value="WhatsApp"><span><b>WhatsApp</b>Talk it through in messages</span></label></div></div>
+        <div class="two"><label class="fld">Full name<input name="name" autocomplete="name" required></label><label class="fld">Work email<input name="email" type="email" autocomplete="email" required></label></div>
+        <label class="fld">Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" placeholder="+971"></label>
+      </section>
+      <p class="err" id="err" role="alert"></p>
+      <div class="nav2"><button type="button" class="btn ghost" id="prev">Back</button><button type="button" class="btn" id="next">Next</button></div>
+    </form>
+  </div>
+  <aside class="side" aria-labelledby="estH"><h2 id="estH">Your estimate</h2><div class="est-l" id="est"></div><p class="note">Design and mockups are free. The estimate assumes one printed area per piece; your final price comes with the first design.</p></aside>
+</div>
+</main>
+<script src="/v2/engine.js"></script>
+<script src="/v2/app.js"></script>
+<script>
+{
+const {$,$$,esc,aed,cap,CARDC,fillBlank,MIN}=V2,{P,M,tierIdx}=ENG;
+let step=0;const qty={},files=[],chips={purpose:[],style:[]};
+const N4=4;
+function go(n,focus=true){step=n;$$('.stp').forEach(s=>s.hidden=+s.dataset.s!==n);$$('#prog li').forEach((li,i)=>{li.className=i<n?'done':i===n?'on':'';li.toggleAttribute('aria-current',i===n)});$('#prev').style.visibility=n?'visible':'hidden';$('#next').textContent=n===N4-1?'Send my brief':'Next';$('#err').textContent='';if(focus){$('#t'+n).setAttribute('tabindex','-1');$('#t'+n).focus({preventScroll:true})}scrollTo({top:0,behavior:'auto'})}
+$$('[data-chips]').forEach(g=>g.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=g.dataset.chips,multi=g.hasAttribute('data-multi');if(!multi)$$('.chip',g).forEach(x=>x!==b&&x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');chips[k]=$$('.chip[aria-pressed=true]',g).map(x=>x.textContent)});
+/* files: keep names and small previews; the real upload happens once the backend exists */
+function addFiles(list){[...list].forEach(f=>{const o={name:f.name,type:f.type,src:''};files.push(o);if(/^image\//.test(f.type)){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,96/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);o.src=c.toDataURL('image/jpeg',.7);paintFiles()};im.src=r.result};r.readAsDataURL(f)}});paintFiles()}
+function paintFiles(){$('#fl').innerHTML=files.map((f,i)=>`<span class="file">${f.src?`<img src="${f.src}" alt="">`:`<i>${esc((f.name.split('.').pop()||'').toUpperCase().slice(0,4))}</i>`}${esc(f.name)}<button type="button" data-rm="${i}" aria-label="Remove ${esc(f.name)}">×</button></span>`).join('')}
+$('#files').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+$('#fl').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){files.splice(+b.dataset.rm,1);paintFiles()}};
+const dz=$('#drop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));dz.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+/* pieces with quantities, 0 or from 10 */
+$('#picks').innerHTML=Object.keys(P).map(k=>`<div class="pk" data-k="${k}"><div class="ph"><img alt=""></div><div><b>${esc(P[k].name)}</b><small>${esc(P[k].kind)}, from ${aed(P[k].t[3])}</small></div><span class="step"><button type="button" data-d="-1" aria-label="Fewer ${esc(P[k].name)}">−</button><input inputmode="numeric" value="0" aria-label="${esc(P[k].name)} quantity"><button type="button" data-d="1" aria-label="More ${esc(P[k].name)}">+</button></span></div>`).join('');
+$$('#picks .pk').forEach(r=>fillBlank($('img',r),r.dataset.k,CARDC[r.dataset.k],'front',160));
+function setPk(k,n){n=n|0;n=n<=0?0:Math.max(MIN,Math.min(5000,n));qty[k]=n;const r=$(`.pk[data-k="${k}"]`);$('input',r).value=n;r.classList.toggle('on',n>0);est()}
+$('#picks').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const k=b.closest('.pk').dataset.k,c=qty[k]||0;setPk(k,+b.dataset.d>0?(c?c+10:MIN):(c<=MIN?0:c-10))};
+$('#picks').onchange=e=>{if(e.target.matches('input'))setPk(e.target.closest('.pk').dataset.k,+e.target.value)};
+/* the quote calculator: garments + one DTF print area each, VAT */
+function est(){const ks=Object.keys(qty).filter(k=>qty[k]>0);
+ if(!ks.length){$('#est').innerHTML=`<p class="muted small">Add pieces in step 3 to see an estimate.</p>`;return}
+ const rows=ks.map(k=>{const q=qty[k],u=P[k].t[tierIdx(q)]+M.dtf.unit;return[k,q,u*q]});const sub=rows.reduce((a,r)=>a+r[2],0),vat=sub*.05;
+ $('#est').innerHTML=rows.map(([k,q,v])=>`<div><span>${q} × ${esc(P[k].name)}</span><span>${aed(v)}</span></div>`).join('')+`<div><span>Design and mockups</span><span>Free</span></div><div><span>VAT 5%</span><span>${aed(vat)}</span></div><div style="font-weight:600;font-size:17px;padding-top:6px;border-top:1px solid var(--line)"><span>Estimate</span><span>${aed(sub+vat)}</span></div>`}
+est();
+function check(){const f=$('#f');
+ if(step===0){if(!f.brand.value.trim())return[f.brand,'Add your brand or company name.'];if(!f.idea.value.trim())return[f.idea,'Describe your idea in a sentence or two.']}
+ if(step===2&&!Object.values(qty).some(Boolean)&&!f.suggest.checked)return[$('#picks input'),'Add at least one piece, or tick “Not sure yet”.'];
+ if(step===3){if(!f.name.value.trim())return[f.name,'Add your name.'];if(!/^\S+@\S+\.\S+$/.test(f.email.value))return[f.email,'Enter a work email we can reply to.']}
+ return null}
+$('#prev').onclick=()=>go(Math.max(0,step-1));
+$('#next').onclick=()=>{const bad=check();if(bad){$('#err').textContent=bad[1];bad[0].focus();return}if(step<N4-1){go(step+1);return}send()};
+function send(){const f=$('#f'),d=Object.fromEntries(new FormData(f)),ref='SM-B'+Date.now().toString().slice(-6),smp=d.smp==='yes';
+ const pcs=Object.keys(qty).filter(k=>qty[k]).map(k=>`${qty[k]} x ${P[k].name}`);
+ const brief={ref,at:new Date().toISOString(),...d,purpose:chips.purpose,style:chips.style,files:files.map(x=>x.name),pieces:pcs};
+ try{const R=JSON.parse(localStorage.getItem('sohomerch-v2-briefs')||'[]');R.push(brief);localStorage.setItem('sohomerch-v2-briefs',JSON.stringify(R))}catch{}
+ const body=`Design brief ${ref}\n\nBrand: ${d.brand}${d.web?' ('+d.web+')':''}\nFor: ${chips.purpose.join(', ')||'-'}\nIdea: ${d.idea}\nStyle: ${chips.style.join(', ')||'-'}\nColours: ${d.colours||'-'}\nLinks: ${d.links||'-'}\nFiles (attach them to this email): ${files.map(x=>x.name).join(', ')||'none'}\n\nPieces: ${pcs.join(', ')||'-'}${d.suggest?' (please suggest pieces)':''}\nNeed by: ${d.date||'-'}\nBudget: ${d.budget}\nSamples first: ${smp?'yes':'no'}\nContact by: ${d.call}\n\n${d.name}\n${d.email}${d.phone?'\n'+d.phone:''}`;
+ $('#bp').innerHTML=`<div class="done"><p class="muted">Reference ${ref}</p><h1 style="margin-top:8px">Brief received.</h1><p style="margin-top:18px;font-size:18px;max-width:46ch">Thanks, ${esc(d.name.split(' ')[0])}. Here’s what happens next.</p>
+  <ol class="nx"><li><span><b>${d.call==='WhatsApp'?'We message you on WhatsApp':'We call you'}</b>A designer goes through your brief with you, so we understand the brand, the audience and the pieces.</span></li>${smp?`<li><span><b>Plain samples, if you want them</b>We send a link to hold a small sample deposit, then courier one plain piece per style. Approve or reject them in your portal.</span></li>`:''}<li><span><b>Design versions in your portal</b>Your designer shares versions in your client portal. Comment on each one and add more references or brand files there.</span></li><li><span><b>Approve, deposit, print</b>Approve the final mockup and price, pay a 10% deposit, and we print and deliver.</span></li></ol>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="mailto:GetMerched@sohomerch.com?subject=${encodeURIComponent('Design brief '+ref+' from '+d.brand)}&body=${encodeURIComponent(body)}">Email us this brief</a><a class="btn ghost" href="/portal.html">Open your client portal</a></div>
+  <p class="note" style="margin-top:20px">Prototype: the brief is saved in this browser only. Use “Email us this brief” and attach your files to send it to the Soho Merch team now.</p></div>`;scrollTo(0,0)}
+go(0,false);
+}
+</script>
+</body>
+</html>

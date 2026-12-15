@@ -77,15 +77,16 @@ details p{margin-top:8px;color:var(--steel);font-size:15px}
 
       <section class="st" aria-labelledby="s1"><div class="st-h"><h2 id="s1"><span>1</span>Colour</h2><small id="colN"></small></div><div class="sws" id="sws" role="group" aria-label="Colour"></div></section>
 
-      <section class="st" aria-labelledby="s2"><div class="st-h"><h2 id="s2"><span>2</span>Quantity</h2><small>Price per piece drops at 10, 20 and 50</small></div>
+      <section class="st" aria-labelledby="s2"><div class="st-h"><h2 id="s2"><span>2</span>Quantity</h2><small>From 10 pieces, cheaper at 20 and 50</small></div>
         <div class="qs" id="qs" role="group" aria-label="Quick quantities"></div>
-        <div class="qrow"><span class="step"><button id="qm" aria-label="Fewer">−</button><input id="qi" inputmode="numeric" aria-label="Quantity"><button id="qp" aria-label="More">+</button></span><span>or type any number</span></div></section>
+        <div class="qrow"><span class="step"><button id="qm" aria-label="Fewer">−</button><input id="qi" inputmode="numeric" aria-label="Quantity"><button id="qp" aria-label="More">+</button></span><span>or type any number from 10</span></div></section>
 
       <section class="st" aria-labelledby="s3" id="szSec"><div class="st-h"><h2 id="s3"><span>3</span>Sizes</h2><small id="szN"></small></div>
-        <div class="szg" id="szg"></div><p class="note">Change any size and the total updates. <button class="link" id="even">Split evenly again</button></p></section>
+        <div class="szg" id="szg"></div><p class="note">Change any size and the total updates. <button class="link" id="even">Split evenly again</button></p><p class="note" id="szNote" role="status" style="color:var(--brick)"></p></section>
 
       <div class="sum"><span id="sumL"></span><b id="sumV"></b></div>
       <button class="btn wide" id="add" style="min-height:56px;font-size:16px">Add to quote</button>
+      <p class="small muted" style="margin-top:-12px">Want to check the fit and fabric first? You can ask for plain samples when you request your quote.</p>
       <div><p class="small muted">Next, in your quote, choose how it’s designed:</p>
         <div class="next"><div><b>Design it yourself</b>Your logo or text, placed in the studio</div><div><b>Use my artwork</b>Send your logo, we design it free</div><div><b>Just the apparel</b>No print, the garment as it is</div></div></div>
     </div>
@@ -97,6 +98,8 @@ details p{margin-top:8px;color:var(--steel);font-size:15px}
     <div><h2>Good to know</h2>
       <details><summary>Can I order different sizes?</summary><p>Yes. Split the quantity across S to XXL however you need. You can still change sizes in your quote before you send it.</p></details>
       <details><summary>What if I don’t have a design yet?</summary><p>Choose “Use my artwork” in your quote and send us your logo. Our designer prepares the design and a mockup for free.</p></details>
+      <details><summary>Can I get samples first?</summary><p>Yes. When you request your quote, choose “Send me samples first”. We courier one plain piece per style in the size you pick, held by a small card deposit. You approve or reject the samples in your client portal before anything is printed.</p></details>
+      <details><summary>Is there a minimum order?</summary><p>Yes, 10 pieces per style. You can split them across sizes however you like.</p></details>
       <details><summary>When do I pay?</summary><p>Nothing is paid when you request a quote. Once you approve the mockup, a 10% deposit confirms the order and the rest is due on delivery.</p></details>
       <details><summary>How long does it take?</summary><p>Most orders are printed in 4 to 8 working days after you approve the mockup, depending on the print method.</p></details>
     </div>
@@ -137,10 +140,10 @@ function paintQ(){$('#qs').innerHTML=PRE.map(n=>`<button data-n="${n}" aria-pres
  if(!p.one){$('#szg').innerHTML=SIZES.map(z=>`<label>${z}<input inputmode="numeric" data-z="${z}" value="${sizes[z]}" aria-label="Size ${z}"></label>`).join('');$('#szN').textContent=`Adds up to ${qty}`}
  const u=p.t[tierIdx(qty)];$('#unit').textContent=aed(u);$('#unitL').textContent=`each at ${qty} ${qty===1?'piece':'pieces'}, before printing`;
  $('#sumL').textContent=`${qty} × ${p.name}, ${colour}`;$('#sumV').textContent=aed(u*qty);$('#stkN').textContent=`${qty} × ${p.name}`;$('#stkV').textContent=`${aed(u*qty)} before printing`}
-function setQ(n){qty=Math.max(1,Math.min(5000,n|0||1));sizes=splitQ(qty);paintQ()}
+function setQ(n){qty=Math.max(V2.MIN,Math.min(5000,n|0||V2.MIN));sizes=splitQ(qty);paintQ()}
 $('#qs').onclick=e=>{const b=e.target.closest('[data-n]');if(b)setQ(+b.dataset.n)};
 $('#qm').onclick=()=>setQ(qty-1);$('#qp').onclick=()=>setQ(qty+1);$('#qi').onchange=e=>setQ(+e.target.value);
-if(!p.one)$('#szg').onchange=e=>{const z=e.target.dataset.z;if(!z)return;sizes[z]=Math.max(0,+e.target.value|0);qty=Math.max(1,SIZES.reduce((a,s)=>a+sizes[s],0));if(!SIZES.some(s=>sizes[s]))sizes=splitQ(qty);paintQ()};
+if(!p.one)$('#szg').onchange=e=>{const z=e.target.dataset.z;if(!z)return;sizes[z]=Math.max(0,+e.target.value|0);qty=SIZES.reduce((a,s)=>a+sizes[s],0);if(qty<V2.MIN){qty=V2.MIN;sizes=splitQ(qty);$('#szNote').textContent=`The minimum is ${V2.MIN} pieces per style, so we spread ${V2.MIN} across the sizes.`}else $('#szNote').textContent='';paintQ()};
 if(!p.one)$('#even').onclick=()=>setQ(qty);
 function add(){const l=addLine({k,colour,qty,sizes:p.one?null:{...sizes}});bump();openDrawer(l.id)}
 $('#add').onclick=add;$('#add2').onclick=add;

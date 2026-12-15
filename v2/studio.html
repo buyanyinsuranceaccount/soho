@@ -60,6 +60,27 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .meth button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#fff}
 .foot{margin-top:auto;position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:16px 22px;display:grid;gap:10px}
 .foot .tot b{font-size:19px}
+/* artwork-first start and the added panel */
+.startg{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;margin-top:32px;align-items:stretch}
+.drop.big{padding:56px 24px;background:var(--paper);gap:12px;border-width:2px}
+.alt{display:grid;gap:10px;align-content:center}
+.pp-h{display:flex;justify-content:space-between;align-items:end;gap:24px}
+.artp{width:120px;height:120px;border-radius:6px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;padding:12px;font-weight:600;text-align:center;overflow:hidden}
+.artp img{max-width:100%;max-height:100%;object-fit:contain}
+.added{position:fixed;inset:0;z-index:60;background:rgba(20,17,20,.4);display:grid;place-items:center;padding:20px}
+.added-c{background:var(--paper);border-radius:8px;padding:clamp(22px,3vw,36px);width:min(760px,100%);display:grid;gap:14px;max-height:90vh;overflow:auto}
+.added-c h2{font-size:clamp(36px,4vw,52px)}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mini button{border:1px solid var(--line);border-radius:var(--r);background:var(--stone);padding:0;cursor:pointer;display:grid;text-align:left;overflow:hidden}
+.mini button:hover{border-color:var(--ink)}
+.mini img{width:100%;aspect-ratio:1;object-fit:contain;padding:6%}
+.mini span{background:var(--paper);padding:8px 10px;font-size:13.5px;font-weight:500}
+.added-a{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.qrow{display:flex;justify-content:space-between;align-items:center;font-size:14.5px}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:999px;height:40px}
+.step button{width:38px;height:38px;border:0;background:none;cursor:pointer;font-size:18px}
+.step input{width:56px;text-align:center;border:0;background:none;font-weight:600;font-size:15px}
+@media(max-width:760px){.startg{grid-template-columns:1fr}.mini{grid-template-columns:1fr 1fr}.pp-h{flex-direction:column;align-items:start}}
 /* product picker */
 .pick{position:fixed;inset:0;z-index:50;background:var(--marble);overflow:auto;padding:clamp(24px,4vw,56px) var(--pad)}
 .pick h1{font-size:clamp(48px,6vw,88px)}
@@ -79,7 +100,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 <body data-chrome="min">
 <header class="top"><a class="logo" href="/v2/" aria-label="Soho Merch home"><svg viewBox="0 0 363.6 40" role="img" aria-label="sohomerch."><use href="/v2/sprite.svg#lg-soho"/></svg></a>
   <div class="what" id="what"></div>
-  <div class="acts"><a class="btn sm ghost" id="back" href="/v2/">Back</a><button class="btn sm" id="save">Save design</button></div></header>
+  <div class="acts"><a class="btn sm ghost" id="back" href="/v2/">Back</a><button class="btn sm ghost" id="dl">Download mockup</button><button class="btn sm" id="save">Save design</button></div></header>
 <main class="ws" id="main">
   <div class="stage" id="stage">
     <div class="cvw" id="cvw"><canvas id="cv" width="900" height="900" aria-label="Garment preview"></canvas></div>
@@ -100,25 +121,37 @@ input[type=range]{width:100%;accent-color:var(--ink)}
       <div class="grp" id="adj"><h2>Size <small id="szV"></small></h2><input type="range" id="sz" min="40" max="160" step="1" aria-label="Print size"><button class="link small" id="reset" style="justify-self:start">Reset position</button></div>
       <div class="grp"><h2>Print method</h2><div class="meth" id="meth" role="group" aria-label="Print method"></div></div>
     </div>
-    <div class="foot"><div class="tot"><span id="pq"></span><b id="pt"></b></div><p class="note" id="pn"></p><button class="btn wide" id="save2">Save design</button></div>
+    <div class="foot"><div class="qrow" id="qrow" hidden><span>Quantity</span><span class="step"><button id="qm" aria-label="Fewer">−</button><input id="qi" inputmode="numeric" aria-label="Quantity, minimum 10"><button id="qp" aria-label="More">+</button></span></div><div class="tot"><span id="pq"></span><b id="pt"></b></div><p class="note" id="pn"></p><button class="btn wide" id="save2">Save design</button></div>
   </aside>
 </main>
-<div class="pick" id="pick" hidden><div class="wrap" style="padding:0"><a class="logo" href="/v2/" style="margin-bottom:32px"><svg viewBox="0 0 363.6 40" style="height:20px" aria-label="sohomerch."><use href="/v2/sprite.svg#lg-soho"/></svg></a><h1>What are we designing?</h1><p class="muted" style="margin-top:12px">Pick a piece. You can set the quantity and sizes in your quote afterwards.</p><div class="grid" id="pgrid"></div></div></div>
+<div class="pick" id="pick" hidden><div class="wrap" style="padding:0"><a class="logo" href="/v2/" style="margin-bottom:32px;display:inline-block"><svg viewBox="0 0 363.6 40" style="height:20px" aria-label="sohomerch."><use href="/v2/sprite.svg#lg-soho"/></svg></a>
+  <div id="pArt"><h1>Start with your artwork.</h1><p class="muted" style="margin-top:12px;max-width:52ch">Upload your logo or design, then choose the pieces to put it on. You’ll see a mockup of each one.</p>
+    <div class="startg"><label class="drop big" id="drop0"><b>Upload your logo or artwork</b><span class="muted small">PNG or JPG, up to 6 MB. A transparent background looks best.</span><span class="btn sm" aria-hidden="true">Choose a file</span><input type="file" accept="image/*" class="sr" id="file0"></label>
+      <div class="alt"><button class="btn ghost" id="useText">Use text instead</button><button class="btn ghost" id="useSample">Try a sample print</button><p class="note">No artwork yet? <a href="/v2/brief">Send us a brief</a> and our designer will create it with you.</p></div></div></div>
+  <div id="pProd" hidden><div class="pp-h"><div><h1>Pick a piece.</h1><p class="muted" style="margin-top:12px">Your artwork goes on first; you can move and resize it next.</p></div><div class="artp" id="artPrev"></div></div><div class="grid" id="pgrid"></div><p style="margin-top:28px"><button class="link" id="chgArt">Change artwork</button></p></div>
+</div></div>
+<div class="added" id="added" hidden role="dialog" aria-modal="true" aria-labelledby="addH"><div class="added-c"><h2 id="addH">Added to your quote.</h2><p class="muted">Put the same artwork on another piece?</p><div class="mini" id="mini"></div><div class="added-a"><a class="btn" id="viewQ" href="/v2/?basket=1">View your quote</a><button class="btn ghost" id="keep">Keep editing this piece</button></div></div></div>
 <script src="/v2/engine.js"></script>
 <script src="/v2/app.js"></script>
 <script>
 {
-const {$,$$,esc,aed,cap,getLine,addLine,save,CARDC,card,hydrate,readLogo,printedAreas}=V2,{P,COL,M,AREA_N,AREA_F,LIB,libSrc,INKS,art,blankAreas,render,areaRect,lumH,artCache,N,tierIdx}=ENG;
+const {$,$$,esc,aed,cap,getLine,addLine,save,CARDC,card,hydrate,readLogo,printedAreas,fillBlank,bump,MIN}=V2,{P,COL,M,AREA_N,AREA_F,LIB,libSrc,INKS,art,blankAreas,render,areaRect,lumH,artCache,N,tierIdx}=ENG;
 const qp=new URLSearchParams(location.search);let line=getLine(qp.get('line'));
 const ref=(()=>{try{const r=new URL(document.referrer);if(r.origin===location.origin&&!/\/v2\/studio/.test(r.pathname))return r.pathname+r.search}catch{}return '/v2/'})();
 const backTo=id=>{const u=new URL(ref,location.origin);u.searchParams.set('basket',id||'1');return u.pathname+u.search};
 $('#back').href=backTo(line?.id);
 let S;
+const AK='sohomerch-v2-art';let ART=null;try{ART=JSON.parse(sessionStorage.getItem(AK)||'null')}catch{}
+function keepArt(a){ART=a?{kind:a.kind,img:a.img||null,text:a.text,logo:a.logo,font:a.font}:null;try{sessionStorage.setItem(AK,JSON.stringify(ART))}catch{}}
 function start(k){const l=line;const p=P[k];
  S={product:k,colour:l?.colour||(p.cols.includes(CARDC[k])?CARDC[k]:p.cols[0]),method:l?.method&&p.m.includes(l.method)?l.method:(p.m.includes('dtf')?'dtf':p.m[0]),areas:Object.assign(blankAreas(),l?.areas||{}),area:Object.keys(p.a)[0],view:'front',tabOf:{},brand:'SOHO',qty:l?.qty||20};
  for(const a in S.areas)S.areas[a]=art(S.areas[a]);
  const first=Object.keys(p.a).find(a=>S.areas[a].kind!=='none');if(first)S.area=first;
- $('#pick').hidden=true;ui();draw()}
+ if(!l&&ART){const ak=ART.kind==='upload'&&p.a.chest?'chest':(p.a.front?'front':Object.keys(p.a)[0]);S.areas[ak]=art({...ART,pos:null,scale:1,ink:inkFor()});S.area=ak;S.view=p.a[ak][0]==='back'?'back':'front';$('#hint').textContent='Drag your artwork to move it. Use the slider to resize.'}
+ $('#pick').hidden=true;$('#added').hidden=true;mode();zoom();ui();draw()}
+function mode(){const nw=!line;$('#qrow').hidden=!nw;$('#qi').value=S.qty;$('#save').textContent=$('#save2').textContent=nw?'Add to quote':'Save design';$('#back').href=backTo(line?.id)}
+function setQ(n){S.qty=Math.max(MIN,Math.min(5000,n|0||MIN));$('#qi').value=S.qty;ui()}
+$('#qm').onclick=()=>setQ(S.qty-10);$('#qp').onclick=()=>setQ(S.qty+10);$('#qi').onchange=e=>setQ(+e.target.value);
 const dark=()=>lumH(COL[S.colour])<.45;
 const cur=()=>S.areas[S.area];
 const tab=()=>{const a=cur();return S.tabOf[S.area]||(a.kind==='none'?'upload':a.kind)};
@@ -189,14 +222,37 @@ async function doSave(){const p=P[S.product];$('#save').disabled=$('#save2').dis
  const c=document.createElement('canvas');c.width=c.height=N;await render(S,hasFront?'front':'back',c);
  const o=document.createElement('canvas');o.width=o.height=360;o.getContext('2d').drawImage(c,0,0,360,360);const thumb=o.toDataURL('image/webp',.85);
  const areas={};for(const[k,a]of Object.entries(S.areas))if(a.kind!=='none'&&p.a[k])areas[k]={...a,img:a.kind==='upload'?await shrink(a.img):null};
- if(!line)line=addLine({k:S.product,colour:S.colour,qty:S.qty});
- Object.assign(line,{colour:S.colour,method:S.method,areas,thumb,design:'diy'});save();location.href=backTo(line.id)}
+ const main=areas[S.area]||Object.values(areas)[0];if(main)keepArt(main);
+ const isNew=!line;if(isNew)line=addLine({k:S.product,colour:S.colour,qty:S.qty});
+ Object.assign(line,{colour:S.colour,method:S.method,areas,thumb,design:'diy'});save();
+ if(!isNew){location.href=backTo(line.id);return}
+ bump();$('#save2').textContent='Add to quote';$('#save').disabled=$('#save2').disabled=false;showAdded()}
+function showAdded(){const others=Object.keys(P).filter(k=>k!==S.product);
+ $('#mini').innerHTML=others.map(k=>`<button data-k="${k}"><img alt=""><span>${esc(P[k].name)}</span></button>`).join('');
+ $$('#mini img').forEach((im,i)=>fillBlank(im,others[i],CARDC[others[i]],'front',240));
+ $('#viewQ').href=backTo(line.id);$('#added').hidden=false;$('#viewQ').focus()}
+$('#mini').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;line=null;history.replaceState(null,'',`?p=${b.dataset.k}`);start(b.dataset.k)};
+$('#keep').onclick=()=>{$('#added').hidden=true;history.replaceState(null,'',`?line=${line.id}`);mode()};
+$('#added').onclick=e=>{if(e.target.id==='added')$('#keep').click()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#added').hidden)$('#keep').click()});
+$('#dl').onclick=()=>{const a=document.createElement('a');a.download=`soho-merch-mockup-${S.product}-${S.view}.png`;a.href=cv.toDataURL('image/png');a.click()};
 function shrink(src){return new Promise(res=>{const im=new Image();im.onload=()=>{const s=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/png'))};im.onerror=()=>res(src);im.src=src})}
 $('#save').onclick=doSave;$('#save2').onclick=doSave;
-/* start: the line's product, a ?p= product, or the picker */
-if(line)start(line.k);else if(P[qp.get('p')])start(qp.get('p'));
-else{$('#pick').hidden=false;$('#pgrid').innerHTML=Object.keys(P).map(k=>card(k)).join('');hydrate($('#pgrid'));$$('#pgrid .qadd').forEach(b=>b.remove());
- $('#pgrid').onclick=e=>{const a=e.target.closest('[data-k]');if(!a)return;e.preventDefault();history.replaceState(null,'',`?p=${a.dataset.k}`);start(a.dataset.k)}}
+/* start: the line's product, a ?p= product, or artwork first (journey 2A), then the piece */
+function artStep(){$('#pick').hidden=false;$('#pArt').hidden=false;$('#pProd').hidden=true;$('#file0').value=''}
+function prodStep(){$('#pick').hidden=false;$('#pArt').hidden=true;$('#pProd').hidden=false;
+ $('#artPrev').innerHTML=ART.kind==='upload'?`<img src="${ART.img}" alt="Your artwork">`:ART.kind==='logo'?`<img src="${libSrc(ART.logo,false)}" alt="${esc(LIB[ART.logo])}">`:`<span>${esc(ART.text)}</span>`;
+ if(!$('#pgrid').children.length){$('#pgrid').innerHTML=Object.keys(P).map(k=>card(k)).join('');hydrate($('#pgrid'));$$('#pgrid .qadd').forEach(b=>b.remove())}
+ scrollTo(0,0)}
+$('#pgrid').onclick=e=>{const a=e.target.closest('[data-k]');if(!a)return;e.preventDefault();history.replaceState(null,'',`?p=${a.dataset.k}`);start(a.dataset.k)};
+function takeStart(f){if(!f)return;if(!/^image\//.test(f.type)||f.size>6e6){$('#drop0 .muted').textContent='Use a PNG or JPG under 6 MB. For PDF or AI files, choose “Use my artwork” in your quote instead.';return}
+ const r=new FileReader();r.onload=async()=>{keepArt({kind:'upload',img:await shrink(r.result)});prodStep()};r.readAsDataURL(f)}
+$('#file0').onchange=e=>takeStart(e.target.files[0]);
+const d0=$('#drop0');['dragenter','dragover'].forEach(t=>d0.addEventListener(t,e=>{e.preventDefault();d0.classList.add('over')}));['dragleave','drop'].forEach(t=>d0.addEventListener(t,e=>{e.preventDefault();d0.classList.remove('over')}));d0.addEventListener('drop',e=>takeStart(e.dataTransfer.files[0]));
+$('#useText').onclick=()=>{keepArt({kind:'text',text:'YOUR TEAM',font:'sans'});prodStep()};
+$('#useSample').onclick=()=>{keepArt({kind:'logo',logo:'street'});prodStep()};
+$('#chgArt').onclick=artStep;
+if(line)start(line.k);else if(P[qp.get('p')])start(qp.get('p'));else if(ART)prodStep();else artStep();
 }
 </script>
 </body>

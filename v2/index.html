@@ -10,44 +10,48 @@
 <link rel="preload" href="/fonts/libre-caslon-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/v2/app.css">
 <style>
-/* hero: a shop window of drifting garments */
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:minmax(0,1fr);gap:clamp(24px,4vw,64px);height:min(calc(100svh - 104px),880px);min-height:620px;padding-left:max(var(--pad),calc((100vw - 1360px)/2 + var(--pad)));overflow:hidden}
-.hero-t{align-self:center;padding-block:48px;max-width:620px}
-.hero h1{font-size:clamp(64px,8.4vw,138px);line-height:.86;letter-spacing:-.02em}
-.hero h1 span{display:block}
-.hero-sub{font-size:clamp(17px,1.35vw,19px);max-width:42ch;margin-top:28px;color:var(--rubber)}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.facts{display:grid;grid-template-columns:repeat(3,auto);gap:10px 32px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--steel);justify-content:start}
-.facts b{display:block;color:var(--ink);font-weight:600;font-size:15px}
-.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;height:100%;overflow:hidden;mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
-.col{display:grid;gap:14px;align-content:start;animation:up var(--d,60s) linear infinite}
-.col.rev{animation-direction:reverse}
-.wall:hover .col{animation-play-state:paused}
-@keyframes up{to{transform:translateY(calc(-50% - 7px))}}
-.tile{position:relative;display:block;text-decoration:none}
-.tile .ph{aspect-ratio:3/4}
-.tile .ph img.blank{padding:10%}
-.tile .tag{position:absolute;left:10px;bottom:10px;right:10px;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:rgba(248,246,242,.92);font-size:13px;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
-.tile .tag b{font-weight:600}
-.tile:hover .tag,.tile:focus-visible .tag{opacity:1;transform:none}
-@media(hover:none){.tile .tag{opacity:1;transform:none}}
-@media(max-width:940px){
-  .hero{grid-template-columns:1fr;grid-template-rows:auto;height:auto;min-height:0;padding-right:var(--pad)}
-  .hero-t{padding-block:40px 8px}
-  .wall{display:flex;gap:10px;height:auto;mask-image:none;-webkit-mask-image:none;overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding:0 var(--pad) 32px;scroll-snap-type:x mandatory}
-  .col{display:contents;animation:none}
-  .col [aria-hidden=true]{display:none}
-  .tile{flex:0 0 58vw;scroll-snap-align:start}
-  .facts{grid-template-columns:1fr 1fr}
-}
-@media (prefers-reduced-motion:reduce){.col{animation:none}}
+/* hero: one clear statement over our clients' merch, like a shop sign */
+.hero{position:relative;height:min(calc(100svh - 104px),780px);min-height:600px;background:var(--ink);color:var(--marble);overflow:hidden;display:grid;grid-template-rows:1fr auto}
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%;opacity:0;transition:opacity 1.6s ease}
+.slides img.on{opacity:1}
+.slides::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,17,20,.82) 0%,rgba(20,17,20,.55) 42%,rgba(20,17,20,.08) 75%),linear-gradient(0deg,rgba(20,17,20,.85) 0%,transparent 34%)}
+.hero-in{position:relative;align-self:end;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:end;padding-bottom:40px}
+.hero h1{font-size:clamp(48px,5.8vw,92px);line-height:.9;letter-spacing:-.02em;max-width:13ch}
+.hero-sub{font-size:clamp(17px,1.4vw,20px);max-width:46ch;margin-top:22px;color:#e6dfd4}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn.line{background:transparent;color:var(--marble);border-color:rgba(241,237,230,.6)}
+.btn.line:hover{background:var(--marble);color:var(--ink);border-color:var(--marble)}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:15.5px}
+.ticks li{display:flex;gap:10px;align-items:center}
+.ticks svg{flex:none}
+.cap{font-size:13px;color:var(--sand);margin-top:10px}
+.hero-logos{position:relative;border-top:1px solid rgba(241,237,230,.18);background:rgba(20,17,20,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero-logos .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding-block:20px}
+.hero-logos p{font-size:13.5px;color:var(--sand)}
+.lg{height:36px;display:flex;align-items:center;color:var(--marble)}
+.lg img,.lg svg{height:100%;width:auto;max-width:140px;object-fit:contain}
+.lg img{filter:brightness(0) invert(1);opacity:.9}
+.lg.s{height:26px}
+@media(max-width:900px){.hero{height:auto;min-height:0}.hero-in{grid-template-columns:1fr;padding-top:220px}.slides::after{background:linear-gradient(0deg,rgba(20,17,20,.92) 0%,rgba(20,17,20,.7) 55%,rgba(20,17,20,.2) 100%)}.lg{height:28px}.lg.s{height:20px}}
 
-/* worn by */
-.logos{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;padding:30px 0;border-block:1px solid var(--line)}
-.logos p{font-size:14px;color:var(--steel);flex:none}
-.logos .lg{height:42px;display:flex;align-items:center;filter:grayscale(1) contrast(1.1);opacity:.85}
-.logos .lg img,.logos .lg svg{height:100%;width:auto;max-width:150px;object-fit:contain}
-.logos .lg.s{height:30px}
+/* three ways in: Michael's three journeys */
+.ways3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.way{display:grid;grid-template-rows:auto 1fr;background:var(--paper);border-radius:6px;overflow:hidden;text-decoration:none}
+.way .ph{aspect-ratio:16/10;border-radius:0}
+.way .ph img{object-fit:cover}
+.way .ph img.fit{object-fit:contain;padding:6%}
+.way .bd{padding:22px 24px 26px;display:grid;gap:12px;align-content:start}
+.way h3{font-size:clamp(28px,2.4vw,36px)}
+.way p{color:var(--steel);font-size:15.5px;max-width:38ch}
+.way ul{list-style:none;padding:0;margin:4px 0 6px;display:grid;gap:6px;font-size:14.5px}
+.way li{display:flex;gap:8px;align-items:baseline}
+.way li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--taxi);flex:none;transform:translateY(-2px)}
+.way .go{justify-self:start}
+.way:hover .go{background:var(--rubber);border-color:var(--rubber)}
+@media(max-width:900px){.ways3{grid-template-columns:1fr}}
+
+/* client cases */
 .cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .case{text-decoration:none;display:grid;gap:12px}
 .case .ph{aspect-ratio:4/5}
@@ -77,22 +81,15 @@
 @media(max-width:900px){.halves{grid-template-columns:1fr}}
 
 /* how it works */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
 .steps li{list-style:none;padding:24px 24px 0 0;border-top:1.5px solid var(--ink);display:grid;gap:10px;align-content:start}
 .steps li+li{padding-left:24px;border-left:1px solid var(--line)}
 .steps .n{font-family:var(--serif);font-size:56px;line-height:.8}
-.steps h3{font-size:28px}
+.steps h3{font-size:26px}
 .steps p{color:var(--steel);font-size:15px;max-width:30ch}
-@media(max-width:900px){.steps{grid-template-columns:1fr 1fr;gap:32px 0}.steps li:nth-child(3){padding-left:0;border-left:0}}
+.steps .opt-t{font-size:12.5px;color:var(--rubber);background:var(--stone);border-radius:999px;padding:2px 10px;justify-self:start}
+@media(max-width:1000px){.steps{grid-template-columns:1fr 1fr;gap:32px 0}.steps li:nth-child(odd){padding-left:0;border-left:0}}
 @media(max-width:540px){.steps{grid-template-columns:1fr}.steps li+li{padding-left:0;border-left:0}}
-
-/* categories */
-.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.cat{position:relative;text-decoration:none;display:block}
-.cat .ph{aspect-ratio:1}
-.cat .ph img.m{opacity:1}
-.cat b{position:absolute;left:16px;bottom:14px;font-family:var(--serif);font-weight:500;font-size:clamp(22px,2vw,30px);line-height:1;color:var(--ink);background:var(--paper);max-width:calc(100% - 32px);padding:8px 14px 6px;border-radius:var(--r)}
-@media(max-width:900px){.cats{grid-template-columns:1fr 1fr}}
 
 /* contact */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
@@ -117,33 +114,49 @@
 <main id="main">
 
 <section class="hero" aria-labelledby="h1">
-  <div class="hero-t">
-    <h1 id="h1"><span>We print.</span><span>We stock the apparel.</span></h1>
-    <p class="hero-sub">Premium apparel and in-house printing for teams, brands and events in Dubai. Pick a piece, add your logo and get a free mockup before you pay.</p>
-    <div class="hero-cta"><a class="btn" href="#apparel">Shop apparel</a><a class="btn ghost" href="/v2/studio">Open the design studio</a></div>
-    <div class="facts"><div><b>9 core styles</b>200 to 350 GSM</div><div><b>5 print methods</b>Screen, DTF, embroidery and more</div><div><b>Sizes S to XXL</b>Mix sizes on every order</div></div>
-  </div>
-  <div class="wall" id="wall" aria-label="Apparel, click any piece to open it"></div>
-</section>
-
-<section class="sec" id="work" aria-labelledby="workH" style="padding-top:clamp(40px,5vw,72px)">
-  <div class="wrap">
-    <div class="logos" aria-label="Clients">
-      <p>Worn by teams at</p>
-      <span class="lg"><svg viewBox="0 0 177 64" role="img" aria-label="Higher Colleges of Technology"><use href="/v2/sprite.svg#lg-hct"/></svg></span>
-      <span class="lg s"><img src="/logos/oatly.svg" alt="Oatly"></span>
-      <span class="lg"><img src="/logos/chaiwala.svg" alt="Project Chaiwala"></span>
-      <span class="lg s"><img src="/logos/alserkal.png" alt="Alserkal"></span>
-      <span class="lg"><img src="/logos/cinema-akil.png" alt="Cinema Akil"></span>
+  <div class="slides" id="slides"><img class="on" src="/img/brand/allday-street.webp" alt="" data-cap="Soho All Day and Soho Street tees from our own range"></div>
+  <div class="wrap hero-in">
+    <div>
+      <h1 id="h1">Custom merch, from design to delivery.</h1>
+      <p class="hero-sub">Premium apparel, printed in our Dubai studio for teams, brands and events. Choose your pieces and we take care of the design, samples, printing and delivery.</p>
+      <div class="hero-cta"><a class="btn light" href="#apparel">Browse the collection</a><a class="btn line" href="#contact">Talk to us</a></div>
     </div>
-    <div class="sec-head" style="margin:clamp(48px,6vw,80px) 0 0"><h2 id="workH" style="max-width:16ch">Our clients’ logos, printed on our apparel.</h2><p class="muted">University collections, café crews and brand collaborations. Every piece made and printed in our Dubai studio.</p></div>
-    <div class="cases" id="cases"></div>
+    <div>
+      <ul class="ticks">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d89833" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg>Free design help</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d89833" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg>Samples before you commit</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d89833" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6"/></svg>Every order tracked in your portal</li>
+      </ul>
+      <p class="cap" id="cap" aria-live="polite">Soho All Day and Soho Street tees from our own range</p>
+    </div>
+  </div>
+  <div class="hero-logos"><div class="wrap" aria-label="Clients">
+    <p>Trusted by</p>
+    <span class="lg"><svg viewBox="0 0 177 64" role="img" aria-label="Higher Colleges of Technology"><use href="/v2/sprite.svg#lg-hct"/></svg></span>
+    <span class="lg s"><img src="/logos/oatly.svg" alt="Oatly"></span>
+    <span class="lg"><img src="/logos/chaiwala.svg" alt="Project Chaiwala"></span>
+    <span class="lg s"><img src="/logos/alserkal.png" alt="Alserkal"></span>
+    <span class="lg"><img src="/logos/cinema-akil.png" alt="Cinema Akil"></span>
+  </div></div>
+</section>
+
+<section class="sec" aria-labelledby="waysH">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="waysH">How can we help?</h2><p class="muted">Three ways to start. Whichever you choose, you get an instant estimate, samples if you want them and one team from first idea to delivery.</p></div>
+    <div class="ways3">
+      <a class="way" href="#apparel"><div class="ph"><img class="blank" alt="" data-b="ohso" data-c="sand"><img class="m" alt="Soho Street tee on a model" data-m="2026/07/os1.jpg"></div>
+        <div class="bd"><h3>I need apparel for my team</h3><p>Choose from our collection, pick colours, quantities and sizes, and see your estimate straight away.</p><ul><li>From 10 pieces per style</li><li>Plain samples before you commit</li><li>Add a print any time</li></ul><span class="btn sm go">Browse the collection</span></div></a>
+      <a class="way" href="/v2/studio"><div class="ph"><img class="fit" src="/img/portal/tee-karak.webp" alt="A tee with a printed logo in the design studio"></div>
+        <div class="bd"><h3>I have a design</h3><p>Upload your logo or artwork, place it on any piece and see the mockup before you ask for a quote.</p><ul><li>Front, back, chest and sleeves</li><li>Same artwork on several pieces</li><li>Download your mockup</li></ul><span class="btn sm go">Open the design studio</span></div></a>
+      <a class="way" href="/v2/brief"><div class="ph"><img src="/img/brand/cap-ydh.webp" alt="A cap with a custom “your design here” print" style="object-position:50% 40%"></div>
+        <div class="bd"><h3>I need a design</h3><p>Tell us about your brand and idea in a short brief. Our designer talks it through with you and creates the collection.</p><ul><li>Share references and brand files</li><li>A call to go through your brief</li><li>Comment on each version in your portal</li></ul><span class="btn sm go">Start a brief</span></div></a>
+    </div>
   </div>
 </section>
 
-<section class="sec" id="apparel" aria-labelledby="appH">
+<section class="sec" id="apparel" aria-labelledby="appH" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head"><h2 id="appH">Choose your apparel.</h2>
+    <div class="sec-head"><h2 id="appH">Our collection.</h2>
       <div class="chips" id="catChips" role="group" aria-label="Filter by category"></div></div>
     <div class="grid" id="grid"></div>
   </div>
@@ -163,20 +176,21 @@
 
 <section class="sec" id="how" aria-labelledby="howH">
   <div class="wrap">
-    <div class="sec-head"><h2 id="howH">How it works.</h2><p class="muted">Four steps from choosing a piece to delivery at your door.</p></div>
+    <div class="sec-head"><h2 id="howH">How it works.</h2><p class="muted">From choosing your pieces to delivery, with samples along the way if you want them.</p></div>
     <ol class="steps" style="padding:0;margin:0">
-      <li><span class="n">1</span><h3>Choose your apparel</h3><p>Pick a style, colour and quantity. Mix sizes on the same line and add as many products as you need.</p></li>
-      <li><span class="n">2</span><h3>Choose the design</h3><p>Design it yourself in the studio, send your logo and we design it for free, or order the apparel without print.</p></li>
-      <li><span class="n">3</span><h3>Approve your mockup</h3><p>We send a mockup and a final quote. A 10% deposit confirms the order.</p></li>
-      <li><span class="n">4</span><h3>We print and deliver</h3><p>Printed in our Dubai studio and delivered to your door. Follow every step in your client portal.</p></li>
+      <li><span class="n">1</span><h3>Choose your pieces</h3><p>Pick styles, colours, quantities and sizes. Your estimate updates as you go.</p></li>
+      <li><span class="n">2</span><h3>Add your design</h3><p>Place your artwork in the studio, send us your logo, or brief our designer.</p></li>
+      <li><span class="n">3</span><h3>Check samples</h3><span class="opt-t">Optional</span><p>We courier plain samples so you can check fit, fabric and colour. A small deposit holds them.</p></li>
+      <li><span class="n">4</span><h3>Approve the mockup</h3><p>Approve the final mockup and price. A 10% deposit confirms the order.</p></li>
+      <li><span class="n">5</span><h3>We print and deliver</h3><p>Printed in our Dubai studio and delivered. Follow every step in your client portal.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="catH" style="padding-top:0">
+<section class="sec" id="work" aria-labelledby="workH" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head"><h2 id="catH">Shop by category.</h2></div>
-    <div class="cats" id="cats"></div>
+    <div class="sec-head"><h2 id="workH" style="max-width:16ch">Our clients’ logos, printed on our apparel.</h2><p class="muted">University collections, café crews and brand collaborations. Every piece made and printed in our Dubai studio.</p></div>
+    <div class="cases" id="cases"></div>
   </div>
 </section>
 
@@ -213,13 +227,14 @@
 <script>
 {
 const {$,$$,esc,aed,cap,CAT,CARDC,photos,PJ,card,hydrate,mimg}=V2,{P,M,COL}=ENG;
-/* hero wall: three drifting columns, each tile opens its product page in that colour */
-const WALL=[['sohood','black'],['ohso','sand'],['crop','blush'],['club','navy blue'],['clique','heather grey'],['allday','burgundy'],['long','sand'],['snap','dark green'],['zip','navy blue'],['ohso','dark green'],['crop','olive green'],['sohood','heather grey'],['allday','olive green'],['clique','white'],['long','black']];
-const tile=([k,c],dup)=>{const ph=photos(k,c);return`<a class="tile" href="/v2/product?p=${k}&c=${encodeURIComponent(c)}" ${dup?'aria-hidden="true" tabindex="-1"':''}><div class="ph"><img class="blank" alt="" data-b="${k}" data-c="${c}"><img class="m" alt="${dup?'':esc(P[k].name+' in '+c+' on a model')}" data-m="${ph[0]||''}"></div><span class="tag"><b>${esc(P[k].name)}</b><span>From ${aed(P[k].t[3])}</span></span></a>`};
-const cols=[0,1,2].map(i=>WALL.filter((_,j)=>j%3===i));
-$('#wall').innerHTML=cols.map((c,i)=>`<div class="col${i===1?' rev':''}" style="--d:${[64,74,58][i]}s">${c.map(t=>tile(t)).join('')}${c.map(t=>tile(t,1)).join('')}</div>`).join('');
-/* the wall only needs the first copy rendered; the duplicate reuses the same cached image */
-hydrate($('#wall'));
+/* hero: our clients' merch, one photo at a time; the local brand shot shows until they load */
+const SL=[['2026/07/image_1.png','Higher Colleges of Technology collection'],['2026/09/HOH.png','House of Habanero collaboration'],['2026/09/Rectangle-279.jpg','Project Chaiwala, “Dubai Runs on Karak”']];
+const box=$('#slides'),ready=[box.querySelector('img')];
+SL.forEach(([u,c])=>{const im=new Image();im.alt='';im.dataset.cap='Printed for '+c;mimg(im,u,1600,()=>{},()=>{box.appendChild(im);ready.push(im);if(ready.length===2)show(1)})});
+let at=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(n){ready.forEach((im,k)=>im.classList.toggle('on',k===n));at=n;$('#cap').textContent=ready[n].dataset.cap}
+if(!still)setInterval(()=>{if(ready.length>1&&!document.hidden)show(at%(ready.length-1)+1)},6500);
+hydrate(document.querySelector('.ways3'));
 
 /* client cases: their logos on our apparel */
 $('#cases').innerHTML=PJ.map(p=>`<a class="case" href="/portfolio/${p.u}.html"><div class="ph"><span class="fb">${esc(p.n)}</span><img class="m" alt="${esc(p.n)} merch by Soho Merch" data-m="${p.c}"><img class="m2" alt="" data-m="${p.h}"><span class="nm">${esc(p.n)}</span></div><span class="small muted">${esc(p.t)}</span><span class="u">See the project</span></a>`).join('');
@@ -236,12 +251,6 @@ $('#catChips').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;c
 $('#appl').innerHTML=[['ic-premium-blanks','T-shirts and crops','200 to 250 GSM'],['ic-cotton','Sweatshirts and hoodies','250 to 350 GSM'],['ic-on-demand-blanks','Polos and caps','Made for embroidery']].map(([i,a,b])=>`<li><svg aria-hidden="true"><use href="/v2/sprite.svg#${i}"/></svg><span>${a}</span><small>${b}</small></li>`).join('');
 const MI={screen:'ic-screen-printing',dtf:'ic-dtf-printing',emb:'ic-embroidery',puff:'ic-custom-workshop',dtg:'ic-design-lab'};
 $('#mth').innerHTML=['screen','dtf','emb','puff','dtg'].map(k=>`<li><svg aria-hidden="true"><use href="/v2/sprite.svg#${MI[k]}"/></svg><span>${M[k].name}</span><small>${M[k].best}</small></li>`).join('');
-
-/* categories */
-const CI={tees:['ohso','sand'],sweats:['sohood','black'],polos:['club','navy blue'],caps:['snap','dark green']};
-$('#cats').innerHTML=Object.entries(CAT).map(([c,v])=>{const[k,col]=CI[c];return`<a class="cat" href="/v2/?cat=${c}#apparel" data-cat="${c}"><div class="ph"><img class="blank" alt="" data-b="${k}" data-c="${col}"><img class="m" alt="${esc(v.n)}" data-m="${photos(k,col)[1]||photos(k,col)[0]||''}"></div><b>${esc(v.n)}</b></a>`}).join('');
-hydrate($('#cats'));
-$('#cats').onclick=e=>{const a=e.target.closest('[data-cat]');if(!a)return;e.preventDefault();cat=a.dataset.cat;paintGrid();history.replaceState(null,'',`/v2/?cat=${cat}#apparel`);$('#apparel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 
 /* contact: hand the message to the visitor's email app */
 $('#cform').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const body=`${f.get('msg')}\n\n${f.get('name')}\n${f.get('company')||''}\n${f.get('email')}`;location.href=`mailto:GetMerched@sohomerch.com?subject=${encodeURIComponent('Merch enquiry from '+(f.get('company')||f.get('name')))}&body=${encodeURIComponent(body)}`};

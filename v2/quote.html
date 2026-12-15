@@ -27,6 +27,10 @@
 .oi small{display:block;color:var(--steel);font-size:13px;line-height:1.35}
 .oi .v{font-weight:600;font-size:14.5px;text-align:right}
 .miss{color:var(--brick)}
+.smp{display:grid;gap:0;border:1px solid var(--line2);border-radius:var(--r);background:#fff}
+.smp label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;font-size:14.5px}
+.smp label+label{border-top:1px solid var(--line)}
+.smp select{border:1px solid var(--line2);border-radius:var(--r);padding:6px 8px;background:#fff}
 .err{color:var(--brick);font-size:14px}
 .done{max-width:760px;padding-block:clamp(56px,8vw,112px)}
 .done h1{font-size:clamp(56px,7vw,104px)}
@@ -47,6 +51,10 @@
       <fieldset><legend>Your details</legend>
         <div class="two"><label class="fld">Full name<input name="name" autocomplete="name" required></label><label class="fld">Work email<input name="email" type="email" autocomplete="email" required></label></div>
         <div class="two"><label class="fld">Company or team<input name="company" autocomplete="organization" required></label><label class="fld">Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" placeholder="+971"></label></div>
+      </fieldset>
+      <fieldset><legend>Samples</legend>
+        <div class="rad"><label><input type="radio" name="smp" value="yes"><span><b>Send me samples first</b>Plain pieces to check fit, fabric and colour</span></label><label><input type="radio" name="smp" value="no" checked><span><b>Skip samples</b>Go straight to your mockup and final price</span></label></div>
+        <div id="smpBox" hidden style="display:grid;gap:10px"><div id="smpList" class="smp"></div><p class="note" id="smpDep"></p></div>
       </fieldset>
       <fieldset><legend>Delivery</legend>
         <div class="rad"><label><input type="radio" name="del" value="deliver" checked><span><b>Deliver to us</b>Anywhere in the UAE</span></label><label><input type="radio" name="del" value="collect"><span><b>Collect from the studio</b>Free, in Dubai</span></label></div>
@@ -78,20 +86,27 @@ $('#edit').onclick=()=>openDrawer();
 /* repaint when the drawer changes the basket */
 document.addEventListener('click',e=>{if(e.target.closest('#drawer'))setTimeout(paint,0)});document.addEventListener('change',e=>{if(e.target.closest('#drawer'))setTimeout(paint,0)});
 $$('input[name=del]').forEach(r=>r.onchange=()=>{$('#addrF').hidden=$('input[name=del]:checked').value==='collect'});
+/* samples: one plain piece per line, held by a deposit (Michael's blueprint, journeys 1 to 3) */
+const smpDeposit=()=>V2.Q.reduce((a,l)=>a+P[l.k].t[0],0);
+function paintSmp(){const on=$('input[name=smp]:checked').value==='yes';$('#smpBox').hidden=!on;if(!on)return;
+ $('#smpList').innerHTML=V2.Q.map(l=>`<label><span>${esc(P[l.k].name)}, ${esc(l.colour)}</span>${P[l.k].one?'<span class="muted small">One size</span>':`<select data-smp="${l.id}" aria-label="Sample size for ${esc(P[l.k].name)}">${ENG.SIZES.map(z=>`<option${z==='M'?' selected':''}>${z}</option>`).join('')}</select>`}</label>`).join('');
+ $('#smpDep').innerHTML=`Sample deposit: <b>${aed(smpDeposit())}</b>, held on your card through a secure payment link. Samples are plain; printed samples come with a confirmed order.`}
+$$('input[name=smp]').forEach(r=>r.onchange=paintSmp);
 $('#f').onsubmit=e=>{e.preventDefault();const f=e.target,Q=V2.Q;$('#err').textContent='';
  const bad=[...f.querySelectorAll('[required]')].find(i=>!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value)));
  if(bad){$('#err').textContent=bad.type==='email'?'Enter a work email we can reply to.':`Fill in “${bad.closest('label').firstChild.textContent.trim()}”.`;bad.focus();return}
  if(f.del.value==='deliver'&&!f.address.value.trim()){$('#err').textContent='Add a delivery address, or choose to collect from the studio.';f.address.focus();return}
  const open=Q.find(l=>!l.design||(l.design==='diy'&&!printedAreas(l).length));
  if(open){$('#err').textContent=`Choose how to design the ${P[open.k].name} first.`;openDrawer(open.id);return}
- const d=Object.fromEntries(new FormData(f)),t=totals(),ref='SM-Q'+Date.now().toString().slice(-6);
+ const d=Object.fromEntries(new FormData(f)),t=totals(),ref='SM-Q'+Date.now().toString().slice(-6),smp=d.smp==='yes',dep=smpDeposit();
+ const smpTxt=smp?'Samples first: '+Q.map(l=>`${P[l.k].name} ${l.colour} (${P[l.k].one?'one size':($(`[data-smp="${l.id}"]`)?.value||'M')})`).join(', ')+`. Sample deposit ${aed(dep)}.`:'No samples';
  const lines=Q.map(l=>`${l.qty} x ${P[l.k].name}, ${l.colour}${l.sizes?' ('+Object.entries(l.sizes).filter(x=>x[1]).map(x=>x[1]+' '+x[0]).join(', ')+')':''}: ${DOPT[l.design][0]}${l.notes?' – '+l.notes:''}`).join('\n');
- try{const R=JSON.parse(localStorage.getItem('sohomerch-v2-requests')||'[]');R.push({ref,at:new Date().toISOString(),d,items:Q.map(l=>({...l,thumb:''})),total:t.total});localStorage.setItem('sohomerch-v2-requests',JSON.stringify(R))}catch{}
- const body=`Quote request ${ref}\n\n${lines}\n\nTotal estimate: ${aed(t.total)} incl. VAT\n\n${d.name}\n${d.company}\n${d.email}${d.phone?'\n'+d.phone:''}\n${d.del==='collect'?'Collect from the studio':'Deliver to: '+d.address}${d.date?'\nNeeded by: '+d.date:''}${d.notes?'\nNotes: '+d.notes:''}`;
+ try{const R=JSON.parse(localStorage.getItem('sohomerch-v2-requests')||'[]');R.push({ref,at:new Date().toISOString(),d,samples:smp?smpTxt:'',items:Q.map(l=>({...l,thumb:''})),total:t.total});localStorage.setItem('sohomerch-v2-requests',JSON.stringify(R))}catch{}
+ const body=`Quote request ${ref}\n\n${lines}\n\nTotal estimate: ${aed(t.total)} incl. VAT\n\n${d.name}\n${d.company}\n${d.email}${d.phone?'\n'+d.phone:''}\n${d.del==='collect'?'Collect from the studio':'Deliver to: '+d.address}${d.date?'\nNeeded by: '+d.date:''}${d.notes?'\nNotes: '+d.notes:''}\n${smpTxt}`;
  V2.Q=[];
  $('#qp').innerHTML=`<div class="done"><p class="muted">Reference ${ref}</p><h1 style="margin-top:8px">Quote requested.</h1><p style="margin-top:18px;font-size:18px;max-width:46ch">Thanks, ${esc(d.name.split(' ')[0])}. Here’s what happens next.</p>
-  <ol class="nx"><li><span><b>We prepare your mockup</b>Our designer checks your files or prepares your design, and sends a mockup with the final price to ${esc(d.email)}.</span></li><li><span><b>You approve and pay the deposit</b>Approve the mockup and pay 10% (about ${aed(t.total*.1)}) by payment link to confirm.</span></li><li><span><b>We print and deliver</b>Most orders are ready 4 to 8 working days after approval. You pay the rest on delivery.</span></li></ol>
-  <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="mailto:GetMerched@sohomerch.com?subject=${encodeURIComponent('Quote request '+ref)}&body=${encodeURIComponent(body)}">Email us this quote</a><a class="btn ghost" href="/v2/">Back to the shop</a></div>
+  <ol class="nx">${smp?`<li><span><b>Hold your sample deposit</b>We email ${esc(d.email)} a secure link to hold ${aed(dep)} on your card.</span></li><li><span><b>We courier your samples</b>We pick and pack one plain piece per style and send them to you.</span></li><li><span><b>Approve or reject them in your portal</b>Check fit, fabric and colour, then approve or reject each sample. Approved samples move your order forward.</span></li><li><span><b>Mockup, deposit, print</b>We send your mockup and final price. A 10% deposit (about ${aed(t.total*.1)}) confirms the order, then we print and deliver.</span></li>`:`<li><span><b>We prepare your mockup</b>Our designer checks your files or prepares your design, and sends a mockup with the final price to ${esc(d.email)}.</span></li><li><span><b>You approve and pay the deposit</b>Approve the mockup and pay 10% (about ${aed(t.total*.1)}) by payment link to confirm.</span></li><li><span><b>We print and deliver</b>Most orders are ready 4 to 8 working days after approval. You pay the rest on delivery.</span></li>`}</ol>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="mailto:GetMerched@sohomerch.com?subject=${encodeURIComponent('Quote request '+ref)}&body=${encodeURIComponent(body)}">Email us this quote</a><a class="btn ghost" href="/portal.html">Open your client portal</a><a class="link" href="/v2/" style="align-self:center;margin-left:8px">Back to the shop</a></div>
   <p class="note" style="margin-top:20px">Prototype: the request is saved in this browser only. Use “Email us this quote” to send it to the Soho Merch team now.</p></div>`;
  scrollTo(0,0)};
 }
