@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soho Merch · A few questions</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A few questions before the next version of the Soho Merch website.">
+<meta property="og:title" content="Soho Merch · A few questions">
+<meta property="og:description" content="Tap yes or change it, add a note if you like. Takes about 5 minutes.">
+<meta property="og:image" content="https://soho-djna.vercel.app/og/home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Libre Caslon Condensed';src:url(/fonts/libre-caslon-condensed-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Schibsted Grotesk';src:url(/fonts/schibsted-grotesk-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Schibsted Grotesk';src:url(/fonts/schibsted-grotesk-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Schibsted Grotesk';src:url(/fonts/schibsted-grotesk-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{--marble:#f1ede6;--paper:#f8f6f2;--stone:#e4ddd1;--sand:#c9bdab;--ink:#141114;--rubber:#47403e;--steel:#55575c;--taxi:#d89833;--canopy:#333e2c;--line:rgba(20,17,20,.13);--line2:rgba(20,17,20,.24);--serif:'Libre Caslon Condensed',Georgia,serif;--sans:'Schibsted Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--marble);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,textarea,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--taxi);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(241,237,230,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.logo svg{height:18px;width:auto;display:block}
+.prog{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--steel);white-space:nowrap}
+.bar{width:110px;height:6px;border-radius:99px;background:var(--stone);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
+.intro{padding:44px 0 12px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,11vw,72px);line-height:.92;margin:0;letter-spacing:-.01em}
+.intro p{margin:16px 0 0;color:var(--rubber);font-size:17px;max-width:46ch}
+.how{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--steel)}
+.how span{display:flex;gap:6px;align-items:center}
+.how b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:var(--ink);color:var(--marble);font-size:12px;padding:0 6px}
+h2{font-family:var(--serif);font-weight:500;font-size:34px;margin:44px 0 12px}
+.q{background:var(--paper);border-radius:8px;padding:18px 18px 16px;margin-bottom:12px;border:1px solid transparent;transition:border-color .2s}
+.q.done{border-color:rgba(51,62,44,.35)}
+.qh{display:grid;grid-template-columns:28px 1fr;gap:8px}
+.n{font-family:var(--serif);font-size:24px;line-height:1;color:var(--steel)}
+.q.done .n{color:var(--canopy)}
+.qt{font-weight:500;font-size:16.5px;line-height:1.4}
+.as{margin-top:8px;font-size:14px;color:var(--rubber);background:var(--stone);border-radius:6px;padding:8px 10px}
+.as b{font-weight:600}
+.ctl{margin:12px 0 0 36px;display:grid;gap:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:42px;padding:8px 16px;border-radius:99px;border:1px solid var(--line2);background:#fff;cursor:pointer;font-size:14.5px;text-align:left;line-height:1.25}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--marble);border-color:var(--ink)}
+.opt.ok[aria-pressed=true]{background:var(--canopy);border-color:var(--canopy)}
+.opt.no[aria-pressed=true]{background:#a85840;border-color:#a85840}
+textarea{width:100%;min-height:64px;border:1px solid var(--line2);border-radius:6px;background:#fff;padding:10px 12px;font-size:15px;resize:vertical}
+.addnote{background:none;border:0;padding:0;color:var(--steel);font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;justify-self:start}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chk label{display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line2);background:#fff;font-size:14.5px;cursor:pointer}
+.chk label:has(input:checked){border-color:var(--canopy);background:rgba(51,62,44,.08)}
+.chk input{accent-color:var(--canopy);width:16px;height:16px;margin:0}
+.end{margin:44px 0 0;padding:28px 22px;border-radius:10px;background:var(--ink);color:var(--marble)}
+.end h2{margin:0 0 8px;color:var(--marble)}
+.end p{margin:0;color:var(--sand);font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:6px;border:1px solid var(--marble);background:var(--marble);color:var(--ink);font-weight:500;font-size:15.5px;cursor:pointer;text-decoration:none}
+.btn.line{background:transparent;color:var(--marble)}
+.msg{margin-top:12px;font-size:14px;color:var(--sand);min-height:1em}
+footer{padding:36px 0 60px;text-align:center;font-size:13px;color:var(--steel)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="logo" aria-label="Soho Merch"><svg viewBox="0 0 363.6 40" role="img" aria-label="sohomerch."><use href="/v2/sprite.svg#lg-soho"/></svg></span><span class="prog" aria-live="polite"><span class="bar" aria-hidden="true"><i id="bar"></i></span><span id="cnt">0 of 24</span></span></div></header>
+<main class="wrap">
+  <section class="intro">
+    <h1>A few questions, Michael.</h1>
+    <p>Thanks for your notes from our call and your feedback. Before I build the next version, I’d love your view on these. Each one shows what we’ve assumed, so most are a single tap: approve, disapprove, or add a remark.</p>
+    <div class="how"><span><b>Approve</b> if our assumption is right</span><span><b>Disapprove</b> and tell us what it should be</span><span><b>Remarks</b> on anything</span></div>
+    <p style="font-size:14px;color:var(--steel)">Your answers save on this phone as you go, so you can stop and come back. Skip anything you’re not sure about.</p>
+  </section>
+  <div id="qs"></div>
+  <section class="end" aria-labelledby="endH">
+    <h2 id="endH">That’s it, thank you.</h2>
+    <p id="endP">Send your answers on WhatsApp when you’re ready. Anything you skipped we can talk through on a call.</p>
+    <div class="btns"><a class="btn" id="wa" href="#">Send my feedback on WhatsApp</a><button class="btn line" id="copy" type="button">Copy answers</button></div>
+    <p class="msg" id="msg" role="status"></p>
+  </section>
+</main>
+<footer>Soho Merch · Website questions, December 2026</footer>
+<script>
+{
+/* type: yes = assumption to confirm, pick = choose one, open = free answer, logos/tools = tick boxes */
+const S=[
+ ['Homepage',[
+  {q:'On the call you said the hero should show lots of apparel and get people to the designer fast. Your feedback says it should explain what we do first, like MondayMerch. Which do you prefer?',a:'MondayMerch style: one big image, a clear headline, client logos, and the apparel and design studio straight below',t:'pick',o:['MondayMerch style','Lots of apparel, straight to the designer','A mix of both']},
+  {q:'Should the homepage show the 3 journeys as 3 clear options: “I need apparel”, “I have a design”, “I need a design”?',a:'Yes, just below the hero',t:'yes'},
+  {q:'Main message: “We print + we have the apparel”. Is that still the key point?',a:'Yes',t:'yes'},
+  {q:'Which client logos and photos are we allowed to show?',a:'All of these',t:'logos',o:['HCT','Oatly','Alserkal','Cinema Akil','Project Chaiwala','House of Habanero','Saathi']},
+  {q:'Do you have photos or video of your printing studio for the hero?',t:'pick',o:['Yes, I’ll send them','Not yet, we can shoot some','No, use what we have']}]],
+ ['Orders',[
+  {q:'We won’t sell single blanks, but can a client order plain apparel with no print if they meet the minimum?',a:'Yes',t:'yes'},
+  {q:'Minimum per style?',a:'10 pieces, mixed sizes, caps too',t:'yes'},
+  {q:'Is our main customer still a team of up to 20?',a:'Yes',t:'yes'},
+  {q:'When does the client choose how it’s designed (design it yourself, send your logo, or no print): on the product page or in the cart?',a:'In the cart, after adding the product, like MondayMerch',t:'pick',o:['In the cart','On the product page']},
+  {q:'Can you send your price list for garments and printing, plus any setup fees?',t:'pick',o:['Yes, I’ll send it','Let’s go through it on a call']},
+  {q:'After the 10% deposit, when is the balance paid?',a:'On delivery',t:'yes'},
+  {q:'Delivery?',a:'UAE only, free over AED 2,500, otherwise AED 45, or pick up from the studio',t:'yes'},
+  {q:'Time from mockup approval to delivery?',a:'4 to 8 working days',t:'yes'}]],
+ ['Samples',[
+  {q:'Sample deposit amount, and is it refunded, taken off the order or kept?',a:'The price of 1 piece per style, taken off the order',t:'yes'},
+  {q:'How many samples, who pays the courier, and do samples come back?',a:'1 piece per style, we pay, the client keeps them',t:'yes'},
+  {q:'Samples are always plain, and printed samples only come with a confirmed order?',a:'Yes',t:'yes'}]],
+ ['Design',[
+  {q:'Clients who need a design: is the call before or after samples?',a:'Call first',t:'pick',o:['Call first','Samples first','Depends on the client']},
+  {q:'Small logo changes: designer or AI?',a:'Designer for now, AI later',t:'pick',o:['Designer for now, AI later','Designer only','AI first, designer checks']},
+  {q:'Free design: how many revisions, and how fast is the first version?',a:'2 revisions, first version in 2 working days',t:'yes'},
+  {q:'For the brief: a simple form, an AI assistant, or both?',a:'Form first, AI later',t:'pick',o:['Form first, AI later','AI assistant from the start','Both']}]],
+ ['Next steps',[
+  {q:'You mentioned sending reference images for the look of the site. Still planning to?',t:'pick',o:['Yes, I’ll send them','No, carry on']},
+  {q:'Do you want a UI expert to review the design before we finalise?',t:'pick',o:['Yes','No','Maybe later']},
+  {q:'Which tools do you use today, and where should new quote and brief alerts go?',t:'tools',o:['HubSpot','Asana','Slack','WhatsApp Business','None yet'],ph:'Alerts should go to… (number or email)'},
+  {q:'Portal: OK to simplify it after the website is agreed?',a:'Yes',t:'yes'}]]];
+const K=["Hero", "Three journeys", "Main message", "Client logos", "Studio photos", "Plain apparel", "Minimum per style", "Main customer", "When design is chosen", "Price list", "Balance payment", "Delivery", "Lead time", "Sample deposit", "Sample logistics", "Plain samples", "Call timing", "Logo changes", "Free design", "Brief format", "Reference images", "UI expert", "Tools and alerts", "Portal"];
+const Q=S.flatMap(([s,qs])=>qs.map(q=>({...q,s})));Q.forEach((q,i)=>{q.id=i+1;q.k=K[i]});
+const KEY='soho-review-michael-v1';let A={};try{A=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch{};prog()};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+function ctl(q){const a=A[q.id]||{};
+ if(q.t==='yes')return`<div class="opts" role="group" aria-label="Answer"><button type="button" class="opt ok" data-v="yes" aria-pressed="${a.v==='yes'}">Approve</button><button type="button" class="opt no" data-v="change" aria-pressed="${a.v==='change'}">Disapprove</button></div>`;
+ if(q.t==='pick')return`<div class="opts" role="group" aria-label="Answer">${q.o.map(o=>`<button type="button" class="opt" data-v="${esc(o)}" aria-pressed="${a.v===o}">${esc(o)}</button>`).join('')}</div>`;
+ const sel=a.list||(q.t==='logos'?q.o.slice():[]);
+ return`<div class="chk">${q.o.map(o=>`<label><input type="checkbox" value="${esc(o)}"${sel.includes(o)?' checked':''}>${esc(o)}</label>`).join('')}</div>`}
+function paint(){let h='',sec='';Q.forEach(q=>{if(q.s!==sec){sec=q.s;h+=`<h2>${esc(sec)}</h2>`}const a=A[q.id]||{};const showNote=a.v==='change'||a.note||q.t==='tools';
+ h+=`<article class="q${done(q)?' done':''}" data-id="${q.id}" aria-labelledby="qt${q.id}"><div class="qh"><span class="n">${q.id}</span><div><div class="qt" id="qt${q.id}">${esc(q.q)}</div>${q.a?`<div class="as"><b>We assumed:</b> ${esc(q.a)}</div>`:''}</div></div>
+ <div class="ctl">${ctl(q)}${showNote?`<textarea aria-label="Remarks for question ${q.id}" placeholder="${esc(q.ph||(a.v==='change'?'What should it be instead?':'Your remarks'))}">${esc(a.note||'')}</textarea>`:`<button type="button" class="addnote">Add a remark</button>`}</div></article>`});
+ $('#qs').innerHTML=h;prog()}
+function done(q){const a=A[q.id];if(!a)return false;if(q.t==='logos'||q.t==='tools')return !!(a.list||a.note);return !!(a.v||a.note)}
+function prog(){const n=Q.filter(done).length;$('#cnt').textContent=`${n} of ${Q.length}`;$('#bar').style.width=n/Q.length*100+'%';
+ $('#endP').textContent=n===Q.length?'All answered. Send them on WhatsApp whenever you’re ready.':`${n} of ${Q.length} answered. Send what you have whenever you’re ready; anything skipped we can talk through on a call.`;
+ $('#wa').href='https://wa.me/?text='+encodeURIComponent(text())}
+function card(el){return Q[+el.closest('.q').dataset.id-1]}
+$('#qs').addEventListener('click',e=>{const b=e.target.closest('.opt');const n=e.target.closest('.addnote');
+ if(b){const q=card(b);A[q.id]={...(A[q.id]||{}),v:b.getAttribute('aria-pressed')==='true'?undefined:b.dataset.v};save();keep(q,()=>{if(A[q.id].v==='change'){const t=document.querySelector(`.q[data-id="${q.id}"] textarea`);t&&t.focus()}})}
+ if(n){const q=card(n);n.outerHTML=`<textarea aria-label="Remarks for question ${q.id}" placeholder="Your remarks"></textarea>`;document.querySelector(`.q[data-id="${q.id}"] textarea`).focus()}});
+$('#qs').addEventListener('input',e=>{if(e.target.matches('textarea')){const q=card(e.target);A[q.id]={...(A[q.id]||{}),note:e.target.value};save();e.target.closest('.q').classList.toggle('done',done(q))}});
+$('#qs').addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]')){const q=card(e.target);A[q.id]={...(A[q.id]||{}),list:[...e.target.closest('.chk').querySelectorAll('input:checked')].map(i=>i.value)};save();e.target.closest('.q').classList.toggle('done',done(q))}});
+/* repaint one card without losing the reader's place */
+function keep(q,after){const el=document.querySelector(`.q[data-id="${q.id}"]`);const y=el.getBoundingClientRect().top;paint();const n=document.querySelector(`.q[data-id="${q.id}"]`);scrollBy(0,n.getBoundingClientRect().top-y);n.querySelector('.opt[aria-pressed=true]')?.focus();after&&after()}
+function text(){let out='Soho Merch website: Michael’s feedback\n';let sec='';Q.forEach(q=>{const a=A[q.id];if(q.s!==sec){sec=q.s;out+=`\n*${sec}*\n`}
+ let ans='(skipped)';
+ if(a){if(q.t==='yes')ans=a.v==='yes'?'Approved':a.v==='change'?'Disapproved':'';
+  else if(q.t==='pick')ans=a.v||'';
+  else if(q.t==='logos')ans=a.list?(a.list.length===q.o.length?'All of them':a.list.length?'Only: '+a.list.join(', '):'None'):'All of them';
+  else if(q.t==='tools')ans=(a.list||[]).join(', ');
+  if(a.note)ans=(ans?ans+'. Remarks: ':'Remarks: ')+a.note.trim();if(!ans)ans='(skipped)'}
+ out+=`${q.id}. ${q.k}: ${ans}\n`});return out}
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('#msg').textContent='Copied. Paste it into WhatsApp or an email.'}catch{$('#msg').textContent='Copy didn’t work on this browser. Use the WhatsApp button instead.'}};
+paint();
+}
+</script>
+</body>
+</html>
