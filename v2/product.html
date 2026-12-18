@@ -127,12 +127,12 @@ if(p.one)$('#szSec').remove();
 
 /* gallery: model photos for the colour first, then the plain garment front and back */
 const BAD=new Set();
-function views(){const v=photos(k,colour).filter(u=>!BAD.has(u)).map(u=>({t:'m',u}));v.push({t:'b',view:'front'});if(p.v.back)v.push({t:'b',view:'back'});return v}
+function views(){const v=photos(k,colour).filter(u=>!BAD.has(u)).map(u=>({t:'m',u}));v.push({t:'b',view:'front'});if(p.v.back)v.push({t:'b',view:'back'});if(p.v.lsl)v.push({t:'b',view:'lsl'});return v}
 function paintGal(){const v=views();if(view>=v.length)view=0;
- $('#thumbs').innerHTML=v.map((x,i)=>`<button aria-pressed="${i===view}" aria-label="${x.t==='m'?'Photo on a model '+(i+1):'Plain garment, '+x.view}" data-i="${i}"><img alt="" class="${x.t==='b'?'bl':''}"></button>`).join('');
+ $('#thumbs').innerHTML=v.map((x,i)=>`<button aria-pressed="${i===view}" aria-label="${x.t==='m'?'Photo on a model '+(i+1):'Plain garment, '+({front:'front',back:'back',lsl:'side'})[x.view]}" data-i="${i}"><img alt="" class="${x.t==='b'?'bl':''}"></button>`).join('');
  $$('#thumbs img').forEach((im,i)=>{const x=v[i];if(x.t==='m'){mimg(im,x.u,240,()=>{x.bad=1;im.closest('button').hidden=true})}else blankShot(k,colour,x.view,240).then(u=>u&&(im.src=u))});
  paintMain()}
-function paintMain(){const x=views()[view]||views().at(-1);const box=$('#mainPh');box.innerHTML=`<img alt="${esc(p.name)} in ${esc(colour)}${x.t==='m'?' on a model':', '+x.view}" class="${x.t==='b'?'bl':''}">${x.t==='b'?`<span class="tag">${x.view==='back'?'Back':'Front'}, plain</span>`:''}`;const im=$('img',box);
+function paintMain(){const x=views()[view]||views().at(-1);const box=$('#mainPh');box.innerHTML=`<img alt="${esc(p.name)} in ${esc(colour)}${x.t==='m'?' on a model':', '+x.view}" class="${x.t==='b'?'bl':''}">${x.t==='b'?`<span class="tag">${({front:'Front',back:'Back',lsl:'Side'})[x.view]}, plain</span>`:''}`;const im=$('img',box);
  if(x.t==='m'){im.style.opacity=0;mimg(im,x.u,1080,()=>{BAD.add(x.u);view=views().findIndex(v=>v.t==='b');paintGal()},()=>im.style.opacity=1)}else blankShot(k,colour,x.view,900).then(u=>u&&(im.src=u))}
 $('#thumbs').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;view=+b.dataset.i;$$('#thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));paintMain()};
 
@@ -171,7 +171,7 @@ new IntersectionObserver(([e])=>$('#stk').classList.toggle('on',!e.isIntersectin
 
 /* details */
 $('#fab').innerHTML=[['Style',p.kind],['Weight',p.gsm?p.gsm+' GSM':'Structured'],['Fit',p.fit],['Sizes',p.one?'One size':'S, M, L, XL, XXL'],['Colours',p.cols.map(cap).join(', ')]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
-$('#prt').innerHTML=[['Print areas',Object.keys(p.a).map(a=>AREA_N[a]).join(', ')],['Methods',p.m.map(m=>M[m].name).join(', ')],['Your logo','Placed free, with a mockup'],['Custom design','By our designer, quoted'],['Ready in','7 to 10 working days after approval']].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+$('#prt').innerHTML=[['Print areas',Object.keys(p.a).map(a=>ENG.areaName(k,a)).join(', ')],['Methods',p.m.map(m=>M[m].name).join(', ')],['Your logo','Placed free, with a mockup'],['Custom design','By our designer, quoted'],['Ready in','7 to 10 working days after approval']].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
 const others=[...CAT[cat].k,...Object.keys(P)].filter((x,i,a)=>x!==k&&a.indexOf(x)===i).slice(0,3);
 $('#more').innerHTML=others.map(x=>card(x)).join('');hydrate($('#more'));
 paintSw();paintQ();paintGal();

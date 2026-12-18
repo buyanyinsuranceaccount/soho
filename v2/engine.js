@@ -4,7 +4,7 @@ window.ENG={};
 const lumH=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const COL={'white':'#f1ede6','black':'#19191c','burgundy':'#5f1f2b','olive green':'#5f6448','navy blue':'#1f2a44','heather grey':'#a6a7a9','dark green':'#23392c','sand':'#c8b391','blush':'#e6c2bb','beige':'#d6c6a6','pink':'#e9b3c2'};
-const MED={tee_f:.841,tee_b:.848,crop_f:.847,crop_b:.859,longsleeve_f:.834,longsleeve_b:.847,polo_f:.859,polo_b:.874,crew_f:.853,crew_b:.873,hoodie_f:.841,hoodie_b:.854,zip_f:.862,snap_f:.881};
+const MED={zip_s:.878,zip_sr:.878,zip_b:.882,snap_s:.863,snap_sr:.863,snap_b:.886,tee_s:.871,tee_sr:.871,longsleeve_s:.922,longsleeve_sr:.922,hoodie_s:.89,hoodie_sr:.89,crew_s:.871,crew_sr:.871,polo_s:.855,polo_sr:.855,crop_s:.847,crop_sr:.847,tee_f:.841,tee_b:.848,crop_f:.847,crop_b:.859,longsleeve_f:.834,longsleeve_b:.847,polo_f:.859,polo_b:.874,crew_f:.853,crew_b:.873,hoodie_f:.841,hoodie_b:.854,zip_f:.862,snap_f:.881};
 const ALL=['screen','dtg','emb','puff','dtf'];
 const P={
  allday:{name:'Soho All Day',kind:'Regular fit tee, premium stitch',gsm:200,fit:'Regular',t:[58,55,52,49],cols:['black','white','burgundy','olive green','navy blue'],v:{front:'tee_f',back:'tee_b'},m:ALL,a:{front:['front',.5,.38,.30],chest:['front',.61,.29,.10],back:['back',.5,.33,.34]}},
@@ -14,13 +14,18 @@ const P={
  club:{name:'Soho Club',kind:'Classic polo',gsm:200,fit:'Regular',t:[72,69,65,62],cols:['navy blue','black'],v:{front:'polo_f',back:'polo_b'},m:['emb','dtf','screen','dtg'],a:{chest:['front',.6,.33,.09],front:['front',.5,.5,.22],back:['back',.5,.33,.3]}},
  clique:{name:'The Clique',kind:'Brushed-fleece sweatshirt',gsm:300,fit:'Slightly oversized',t:[101,96,91,86],cols:['heather grey','white','black'],v:{front:'crew_f',back:'crew_b'},m:ALL,a:{front:['front',.5,.34,.32],chest:['front',.61,.26,.10],back:['back',.5,.31,.36]}},
  sohood:{name:'The Hood',kind:'Brushed-fleece hoodie',gsm:350,fit:'Slightly oversized',t:[110,105,99,94],cols:['black','white','heather grey'],v:{front:'hoodie_f',back:'hoodie_b'},m:ALL,a:{front:['front',.5,.45,.25],chest:['front',.6,.34,.09],back:['back',.5,.42,.32]}},
- zip:{name:'Zip Code',kind:'Zip hoodie',gsm:250,fit:'Regular',t:[105,100,95,89],cols:['black','navy blue'],v:{front:'zip_f'},m:['emb','dtf','dtg','screen'],a:{chest:['front',.61,.37,.09],side:['front',.39,.37,.09]}},
- snap:{name:'Soho Snapback',kind:'Structured snapback cap',gsm:0,fit:'One size',t:[39,37,35,33],cols:['dark green','black','beige','pink'],v:{front:'snap_f'},m:['emb','puff','dtf'],one:true,a:{front:['front',.5,.33,.27]}}
+ zip:{name:'Zip Code',kind:'Zip hoodie',gsm:250,fit:'Regular',t:[105,100,95,89],cols:['black','navy blue'],v:{front:'zip_f',back:'zip_b'},m:['emb','dtf','dtg','screen'],a:{chest:['front',.61,.37,.09],side:['front',.39,.37,.09],back:['back',.5,.55,.26]}},
+ snap:{name:'Soho Snapback',kind:'Structured snapback cap',gsm:0,fit:'One size',t:[39,37,35,33],cols:['dark green','black','beige','pink'],v:{front:'snap_f',back:'snap_b'},m:['emb','puff','dtf'],one:true,a:{front:['front',.5,.33,.27],back:['back',.5,.42,.2]}}
 };
 const AREA_N={front:'Front',chest:'Left chest',back:'Back',side:'Right chest',lsl:'Left sleeve',rsl:'Right sleeve'};
 const AREA_F={front:1,chest:.6,back:1.1,side:.6,lsl:.5,rsl:.5};
 const SLV={tee_f:[.165,.385,.075,.45],crop_f:[.15,.5,.075,.35],longsleeve_f:[.175,.4,.075,.1],polo_f:[.16,.37,.075,.45],crew_f:[.165,.42,.075,.1],hoodie_f:[.19,.47,.08,.1],zip_f:[.19,.47,.08,.1]};
-for(const p of Object.values(P)){const v=SLV[p.v.front];if(v){p.a.rsl=['front',v[0],v[1],v[2],v[3]];p.a.lsl=['front',1-v[0],v[1],v[2],-v[3]]}}
+/* sleeves have their own side-view photos (left sleeve facing the camera; the right is the mirror), like MondayMerch.
+   SIDE: print band on the left-sleeve photo [centre x, centre y, width, height]; SDEF: where a print starts [x, y, width]. */
+const SIDEK={tee_f:'tee_s',polo_f:'polo_s',crop_f:'crop_s',longsleeve_f:'longsleeve_s',hoodie_f:'hoodie_s',crew_f:'crew_s',zip_f:'zip_s',snap_f:'snap_s'};
+const SIDE={tee_s:[.515,.27,.15,.17],polo_s:[.5,.27,.14,.17],crop_s:[.66,.34,.2,.2],longsleeve_s:[.525,.52,.13,.7],hoodie_s:[.565,.53,.13,.66],crew_s:[.545,.54,.14,.68],zip_s:[.52,.53,.13,.66],snap_s:[.66,.42,.22,.16]};
+const SDEF={tee_s:[.515,.26,.11],polo_s:[.5,.27,.1],crop_s:[.66,.33,.14],longsleeve_s:[.525,.3,.1],hoodie_s:[.565,.32,.1],crew_s:[.545,.32,.1],zip_s:[.52,.32,.1],snap_s:[.66,.42,.14]};
+for(const p of Object.values(P)){const sk=SIDEK[p.v.front];if(sk){const d=SDEF[sk];p.v.lsl=sk;p.v.rsl=sk+'r';p.a.lsl=['lsl',d[0],d[1],d[2],0];p.a.rsl=['rsl',1-d[0],d[1],d[2],0]}}
 const LIB={ydh1:'Your Design Here · block',ydh2:'Your Design Here · curated',ydh3:'Your Design Here · box',ydh4:'Your Design Here · varsity',ydh5:'Your Design Here · bubble',ydh6:'Your Design Here · script',allday:'Soho All Day',street:'Soho Street',clique:'The Clique',hood:'The Hood',mark:'sohomerch. wordmark',star:'Soho star'};
 const libSrc=(k,dark)=>'/img/prints/'+(LIB[k]?k:'ydh1')+(dark?'-d':'')+'.webp';
 const INKS=[['Marble','#f1ede6'],['Black','#111111'],['White','#ffffff'],['Signal red','#e0402b'],['Cobalt','#2f45ff'],['Gold','#c9a24a']];
@@ -127,5 +132,6 @@ async function render(st,view,cv){
  }
  for(let i=0;i<N*N;i++){const a=g.A[i];const o=i*4;if(a<=0){d[o+3]=0;continue}d[o]=toSrgb[Math.min(4096,R[i*3]*4096|0)];d[o+1]=toSrgb[Math.min(4096,R[i*3+1]*4096|0)];d[o+2]=toSrgb[Math.min(4096,R[i*3+2]*4096|0)];d[o+3]=a*255}
  x.putImageData(out,0,0);return true}
-Object.assign(ENG,{COL,MED,ALL,P,AREA_N,AREA_F,SLV,LIB,libSrc,INKS,M,TB,SIZES,art,blankAreas,DEF,price,qtyOf,printed,tierIdx,aed,drawArt,render,loadG,areaRect,N,lumH,artCache,getUp});
+const areaName=(k,a)=>P[k]?.one&&(a==='lsl'||a==='rsl')?(a==='lsl'?'Left side':'Right side'):AREA_N[a];
+Object.assign(ENG,{SIDE,areaName,COL,MED,ALL,P,AREA_N,AREA_F,SLV,LIB,libSrc,INKS,M,TB,SIZES,art,blankAreas,DEF,price,qtyOf,printed,tierIdx,aed,drawArt,render,loadG,areaRect,N,lumH,artCache,getUp});
 })();

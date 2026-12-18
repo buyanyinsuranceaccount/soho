@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team · Soho Merch</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/v2/app.css">
+<link rel="stylesheet" href="/v2/portal.css">
+<style>
+/* team side: same shell as the client portal, one page per job */
+.side{background:#1d1a1d}
+.who i{background:var(--marble)}
+.kan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--paper);border-radius:8px;padding:12px;display:grid;gap:8px;align-content:start;min-height:320px}
+.col h3{font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:0;display:flex;justify-content:space-between}
+.col h3 em{font-style:normal;color:var(--steel);font-weight:400}
+.kc{background:#fff;border-radius:6px;padding:10px 12px;font-size:13.5px;display:grid;gap:3px;border:1px solid var(--line)}
+.kc b{font-weight:600;font-size:14px}
+.kc span{color:var(--steel)}
+.kc.hot{border-color:var(--taxi);box-shadow:inset 3px 0 0 var(--taxi)}
+.kc.new{animation:pop .6s var(--ease)}@keyframes pop{30%{transform:scale(1.04)}}
+.apv{display:grid;grid-template-columns:96px 1fr auto;gap:16px;align-items:center;background:var(--paper);border-radius:8px;padding:14px}
+.apv img{width:96px;height:96px;object-fit:contain;background:var(--stone);border-radius:6px}
+.apv .tag{margin-bottom:6px}
+.apv h3{font-size:24px}
+.apv p{font-size:14.5px;color:var(--steel);margin-top:4px;max-width:62ch}
+.apv .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.apv.done{opacity:.6}
+.ch{display:inline-flex;gap:3px}
+.ch i{font-style:normal;width:20px;height:20px;border-radius:4px;display:grid;place-items:center;font-size:11px;font-weight:600;background:var(--stone);color:var(--steel)}
+.ch i.on{background:var(--ink);color:var(--marble)}
+.nq{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px;align-items:start}
+.nq form{display:grid;gap:18px}
+.nq fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
+.nq legend{font-weight:600;font-size:16px;margin-bottom:6px;padding:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three{display:grid;grid-template-columns:2fr 1.2fr .8fr 1.4fr auto;gap:8px;align-items:end}
+.three select,.three input{border:1px solid var(--line2);border-radius:var(--r);background:#fff;padding:10px;font-size:14.5px;width:100%}
+.three button{height:42px;width:42px;border-radius:var(--r);border:1px solid var(--line2);background:none;cursor:pointer}
+.sum{position:sticky;top:20px;background:var(--paper);border-radius:8px;padding:20px;display:grid;gap:8px;font-size:14.5px}
+.sum h2{font-size:30px}
+.sum .r{display:flex;justify-content:space-between;gap:10px}
+.sum .big{font-size:18px;font-weight:600;border-top:1px solid var(--line);padding-top:8px}
+.rules{display:grid;gap:10px}
+.rule{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--paper);border-radius:8px;padding:14px 16px;font-size:14.5px}
+.rule b{display:block;font-weight:600;margin-bottom:2px}
+.conn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.conn div{background:var(--paper);border-radius:8px;padding:16px;display:grid;gap:6px;font-size:14px}
+.conn b{font-size:16px;font-weight:600}
+@media(max-width:980px){.nq{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}.apv{grid-template-columns:64px 1fr}.apv img{width:64px;height:64px}.apv .acts{grid-column:1/-1;justify-content:flex-start}.conn{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" aria-label="Team">
+    <a class="logo" href="/v2/" aria-label="Soho Merch website"><svg viewBox="0 0 363.6 40" role="img" aria-label="sohomerch."><use href="/v2/sprite.svg#lg-soho"/></svg></a>
+    <div class="who"><i>MI</i><div><b>Michael</b><span>Founder · team view</span></div></div>
+    <nav class="pnav" id="pnav"></nav>
+    <div class="side-f"><a href="/v2/">Back to the website</a><a href="/v2/portal">Client view</a></div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const aed=v=>'AED '+Number(v).toLocaleString('en-US',{maximumFractionDigits:0});
+const IMG='/img/proofs/';
+/* sample data, following Michael's rules (70% after approval, 30% on delivery; samples at the 1-piece price + AED 50,
+   refunded on return; 7 to 10 working days). The backend replaces this. */
+const PRICE={allday:['Soho All Day',[58,55,52,49]],ohso:['Soho Street',[68,65,61,58]],crop:['Core Crop',[55,52,49,46]],long:['Soho All Day Long',[76,72,68,64]],club:['Soho Club',[72,69,65,62]],clique:['The Clique',[101,96,91,86]],sohood:['The Hood',[110,105,99,94]],zip:['Zip Code',[105,100,95,89]],snap:['Soho Snapback',[39,37,35,33]]};
+const tier=q=>q>=50?3:q>=20?2:q>=10?1:0;
+const PRINT={plain:['No print',0],logo:['Client logo, we place it',11],diy:['Client design from the studio',11],emb:['Embroidery',14],custom:['Custom design by Lina',11]};
+let QUOTES=[];try{QUOTES=JSON.parse(localStorage.getItem('sohomerch-v2-team-quotes')||'[]')}catch{}
+const DONE={};try{Object.assign(DONE,JSON.parse(localStorage.getItem('sohomerch-v2-team-done')||'{}'))}catch{}
+const saveDone=()=>{try{localStorage.setItem('sohomerch-v2-team-done',JSON.stringify(DONE))}catch{}};
+const D={
+ approvals:[
+  {id:'Q-2051',type:'Quote',img:'sample-club-navy.webp',t:'Atlas Studio · 24 × Soho Club',d:'Embroidery, left chest. Sample delivered 16 Dec, waiting for Sara’s decision. Margin 52%.',ok:'Approve and send'},
+  {id:'Q-2054',type:'Quote',img:'sm1042-hood.webp',t:'Pulse Fitness · 12 × The Hood',d:'Below target margin at the 10–19 tier (31%). Suggest 20 pieces or DTF instead of screen print.',ok:'Approve and send'},
+  {id:'SM-1051',type:'Mockup',img:'sm1051-v3.webp',t:'Atlas Studio · Hoodie refresh v3',d:'Lina’s revision after Sara’s comment. Round 2 of 2 included.',ok:'Send to client'},
+  {id:'SM-1049',type:'Job sheet',img:'sm1036-tee.webp',t:'Project Chaiwala · 120 × Soho All Day',d:'Screen print, 2 colours. On approval the warehouse pick list and printer booking go out.',ok:'Approve'}],
+ stages:[['Lead',[['Marina café','Asked on WhatsApp for 30 tees','',0]]],['Quote sent',[['Atlas Studio','Q-2051 · 24 polos','AED 4,250',1],['Pulse Fitness','Q-2054 · 12 hoodies','AED 1,390',0]]],['Samples',[['Atlas Studio','Soho Club sample with client','AED 122 held',1]]],['Design',[['Atlas Studio','SM-1051 · v3 with client','AED 3,749',1]]],['Approved, 70% paid',[['Project Chaiwala','SM-1049 · pick list sent','AED 6,930',0]]],['Printing',[['Atlas Studio','SM-1042 · day 3 of 10','AED 9,283',0],['HCT','SM-1044 · day 6 of 10','AED 14,200',0],['House of Habanero','SM-1039 · due in 2 days','AED 5,120',1]]],['QC and pack',[['Oatly','SM-1036 · pickup today 4pm','AED 2,300',1]]],['Delivered',[['Alserkal','SM-1030 · 30% collected','AED 4,410',0]]]],
+ samples:[['Soho Club, navy, L','Atlas Studio','With client','16 Dec','AED 122 held','wait'],['Soho All Day, white, M','Project Chaiwala','To send today','–','AED 102 held','hot'],['The Clique, grey, L','HCT','Returned 15 Dec','9 Dec','AED 151 to refund','go'],['The Hood, black, M','Atlas Studio','Returned 9 Dec','4 Dec','AED 160 refunded','off']],
+ printer:[['SM-1042','Atlas Studio','60 hoodies + 40 caps · screen + embroidery','8 Dec','17 Dec',[1,1],[1,0]],['SM-1044','HCT','Heritage range · DTF','3 Dec','14 Dec',[1,1],[1,1]],['SM-1039','House of Habanero','Market tees · screen','30 Nov','20 Dec',[1,1],[1,1]]],
+ picks:[['SM-1049','120 × Soho All Day, white','S 18 · M 36 · L 36 · XL 20 · XXL 10','To pick','wait'],['SM-1050','30 × Soho Club, navy','S 4 · M 10 · L 10 · XL 6','Picked 08:40 by Ali','go'],['Sample','1 × Soho All Day, white, M','For Project Chaiwala','To pick','wait']],
+ pack:[['SM-1036','Oatly','Pickup at the studio','Today 4pm','AED 690 (30%)'],['SM-1031','Saathi kitchen','Delivery, Al Quoz','Fri','Paid in full']],
+ stock:[['Soho All Day','white',[30,64,70,40,12],0],['Soho All Day','black',[22,48,51,30,9],0],['The Hood','black',[8,14,12,6,2],1],['Soho Club','navy blue',[10,20,18,9,4],0],['The Clique','heather grey',[5,9,7,4,1],1],['Soho Snapback','dark green',[60],0]],
+ feed:[['09:12','Pick list for SM-1049 sent to Ali on WhatsApp.'],['09:00','Printer update for SM-1042: day 3 of 10, on schedule.'],['Yesterday','Sara (Atlas Studio) left a comment on SM-1051 v2.'],['Yesterday','Pulse Fitness quote drafted below target margin; waiting for approval.'],['16 Dec','Sample for Q-2051 delivered.']],
+ rules:[['Client approves a mockup','Job sheet drafted; founder approves; warehouse gets the pick list and the printer is booked.',1],['Printing day 3 and day 5','Printer reminded on WhatsApp; client gets a progress update.',1],['Sample returned','Deposit refund queued for founder approval.',1],['Quote below target margin','Flagged in Approvals with a suggestion before it goes out.',1],['New lead on WhatsApp or email','Lead card created in the pipeline (needs the CRM connection).',0]]};
+const NAV=[['today','Today'],['approvals','Approvals'],['pipeline','Pipeline'],['quote','New quote'],['samples','Samples'],['printer','Printer'],['warehouse','Warehouse'],['packing','Packing'],['inventory','Inventory'],['automations','Automations'],['connections','Connections']];
+const open=()=>D.approvals.filter(a=>!DONE[a.id]).length+QUOTES.filter(q=>!DONE[q.id]).length;
+function nav(cur){$('#pnav').innerHTML=NAV.map(([k,n])=>`<a href="#/${k}"${k===cur?' aria-current="page"':''}>${n}${k==='approvals'&&open()?`<em>${open()}</em>`:''}</a>`).join('')}
+const pre=`<div class="pre"><span>Team view preview with sample data. Only Michael and Justin see this.</span><a href="/v2/portal">Client view</a></div>`;
+const head=(h,p,acts='')=>`${pre}<div class="ph1"><div><h1>${h}</h1>${p?`<p>${p}</p>`:''}</div>${acts?`<div class="acts">${acts}</div>`:''}</div>`;
+const ch=(w,e)=>`<span class="ch"><i class="${w?'on':''}" title="WhatsApp">W</i><i class="${e?'on':''}" title="Email">E</i></span>`;
+const allApprovals=()=>[...QUOTES.map(q=>({id:q.id,type:'Quote',img:'sm1036-tee.webp',t:`${q.company} · ${q.lines.map(l=>l.qty+' × '+PRICE[l.k][0]).join(', ')}`,d:`Created by ${q.by} from ${q.source}. ${aed(q.total)} incl. VAT.`,ok:'Approve and send'})),...D.approvals];
+const V={
+ today(){const a=allApprovals().filter(x=>!DONE[x.id]);
+  return head('Good morning, Michael.','Here’s what needs a founder today.',`<a class="btn" href="#/quote">New quote</a>`)+
+  `<div class="stats"><a class="stat hot" href="#/approvals"><small>Approvals waiting</small><b>${a.length}</b><span>Quotes, mockups and job sheets</span></a><a class="stat" href="#/samples"><small>Samples</small><b>3</b><span>1 to send today, 1 refund due</span></a><a class="stat" href="#/printer"><small>At the printer</small><b>3</b><span>1 due in 2 days</span></a><a class="stat" href="#/packing"><small>To pack today</small><b>2</b><span>1 pickup, 1 delivery</span></a></div>
+  <div class="cols"><div class="card"><div class="card-h"><h2>Needs you</h2><a href="#/approvals">All approvals</a></div>${a.slice(0,4).map(x=>`<div class="todo"><img src="${IMG+x.img}" alt=""><div><b>${esc(x.type)}: ${esc(x.t)}</b><span>${esc(x.d)}</span></div><a class="btn sm" href="#/approvals">Review</a></div>`).join('')||'<p class="muted">Nothing waiting. Nice.</p>'}</div>
+  <div class="card"><div class="card-h"><h2>Today</h2><a href="#/automations">Automations</a></div><ul class="notes">${D.feed.map(([t,x],i)=>`<li class="${i<2?'new':''}"><span>${esc(x)}<small>${t}</small></span></li>`).join('')}</ul></div></div>`},
+ approvals(){return head('Approvals','Agents draft; a founder approves before anything goes to a client, the printer or the warehouse.')+`<div class="list">${allApprovals().map(x=>`<div class="apv${DONE[x.id]?' done':''}"><img src="${IMG+x.img}" alt=""><div><span class="tag ${x.type==='Quote'?'wait':x.type==='Mockup'?'go':''}">${x.type} · ${x.id}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div><div class="acts">${DONE[x.id]?`<span class="tag go">${esc(DONE[x.id])}</span>`:`<button class="btn sm ghost" data-edit="${x.id}">Edit</button><button class="btn sm" data-ok="${x.id}" data-lbl="${esc(x.ok)}">${esc(x.ok)}</button>`}</div></div>`).join('')}</div>`},
+ pipeline(){const st=D.stages.map(([n,c])=>[n,[...c]]);QUOTES.forEach(q=>st[1][1].unshift([q.company,`${q.id} · new`,aed(q.total),1,1]));
+  return head('Pipeline','Every opportunity from first message to delivery.',`<a class="btn" href="#/quote">New quote</a>`)+`<div class="kan">${st.map(([n,c])=>`<div class="col"><h3>${n}<em>${c.length}</em></h3>${c.map(([a,b,v,hot,nw])=>`<div class="kc${hot?' hot':''}${nw?' new':''}"><b>${esc(a)}</b><span>${esc(b)}</span>${v?`<span>${v}</span>`:''}</div>`).join('')}</div>`).join('')}</div>`},
+ quote(){return head('New quote','For a company that contacts us outside the website: create the opportunity and quote here, then send it to their portal.')+`<div class="nq"><form id="nq" novalidate>
+  <fieldset><legend>Company</legend><div class="two"><label class="fld">Company<input name="company" required></label><label class="fld">Contact name<input name="contact" required></label></div><div class="two"><label class="fld">Email or WhatsApp<input name="reach" required></label><label class="fld">Came in by<select name="source"><option>WhatsApp</option><option>Email</option><option>Phone call</option><option>Walk-in</option><option>Referral</option><option>Outreach</option></select></label></div></fieldset>
+  <fieldset><legend>Items</legend><div id="lines" style="display:grid;gap:8px"></div><button type="button" class="link" id="addl" style="justify-self:start">Add another item</button></fieldset>
+  <fieldset><legend>Terms</legend><div class="two"><label class="fld">Discount<select name="disc"><option value="0">None</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option></select></label><label class="fld">Needed by (optional)<input type="date" name="date"></label></div><label class="fld">Notes for the client<textarea name="notes" placeholder="For example: includes one round of samples"></textarea></label><label style="display:flex;gap:10px;align-items:center;font-size:15px"><input type="checkbox" name="samples" style="width:18px;height:18px;accent-color:var(--ink)"> Offer samples first</label></fieldset>
+  <p class="err" id="qerr" role="alert" style="color:var(--brick);font-size:14px"></p><div style="display:flex;gap:10px"><button class="btn">Create quote</button><span class="note" style="align-self:center">It goes to Approvals first, then to the client’s portal.</span></div></form>
+  <aside class="sum" id="qsum"></aside></div>`},
+ samples(){return head('Samples','Tracked in inventory. Deposit = item’s single-piece price + AED 50 delivery, refunded when the sample comes back.')+`<div class="card"><table><thead><tr><th>Sample</th><th>Client</th><th>Status</th><th>Sent</th><th>Deposit</th><th></th></tr></thead><tbody>${D.samples.map(([s,c,st,d,dep,tg])=>`<tr><td><b>${s}</b></td><td>${c}</td><td><span class="tag ${tg==='hot'?'wait':tg}">${st}</span></td><td>${d}</td><td>${dep}</td><td style="text-align:right">${/to refund/.test(dep)?'<button class="btn sm" data-ok="ref-'+c+'" data-lbl="Refund">Refund</button>':/To send/.test(st)?'<a class="btn sm" href="#/warehouse">Pick list</a>':''}</td></tr>`).join('')}</tbody></table></div>`},
+ printer(){return head('Printer','Reminded on day 3 and day 5. The client is kept in the loop.')+`<div class="card"><table><thead><tr><th>Job</th><th>Client</th><th>What</th><th>Started</th><th>Due</th><th>Day 3</th><th>Day 5</th></tr></thead><tbody>${D.printer.map(([j,c,w,s,d,r3,r5])=>`<tr><td><b>${j}</b></td><td>${c}</td><td>${w}</td><td>${s}</td><td>${d}</td><td>${ch(...r3)}</td><td>${ch(...r5)}</td></tr>`).join('')}</tbody></table></div>`},
+ warehouse(){return head('Warehouse','Pick lists go to Ali on WhatsApp and here the moment a job sheet is approved.')+`<div class="list">${D.picks.map(([o,w,s,st,tg])=>`<div class="item" style="grid-template-columns:1fr auto"><div><h3 style="font-size:24px">${o} · ${w}</h3><p>${s}</p></div><span class="tag ${tg}">${st}</span></div>`).join('')}</div>`},
+ packing(){return head('Packing and dispatch','Collect the last 30% on delivery or pickup.')+`<div class="card"><table><thead><tr><th>Order</th><th>Client</th><th>How</th><th>When</th><th>To collect</th></tr></thead><tbody>${D.pack.map(r=>`<tr>${r.map((c,i)=>`<td>${i?c:`<b>${c}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`},
+ inventory(){return head('Inventory','Plain stock in the Dubai warehouse, by size.')+`<div class="card"><table><thead><tr><th>Style</th><th>Colour</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>XXL</th></tr></thead><tbody>${D.stock.map(([n,c,s,low])=>`<tr><td><b>${n}</b>${low?' <span class="tag wait">Low</span>':''}</td><td>${c}</td>${s.length===1?`<td colspan="5">${s[0]} (one size)</td>`:s.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`},
+ automations(){return head('Automations','What happens on its own. Anything client-facing waits for a founder.')+`<div class="rules">${D.rules.map(([w,t,on])=>`<div class="rule"><div><b>When: ${w}</b>${t}</div><span class="tag ${on?'go':'off'}">${on?'On':'Needs connection'}</span></div>`).join('')}</div>`},
+ connections(){return head('Connections','Tools the team uses. These connect once the backend is set up.')+`<div class="conn">${[['CRM','Zoho or HubSpot (to decide with Justin). Leads, companies and quotes sync both ways.'],['WhatsApp Business','Client updates, pick lists and printer reminders.'],['Stripe','70% and 30% payments, sample deposits and refunds.'],['Email','Quotes, receipts and portal invites.'],['Asana','Team tasks for each job.'],['Slack','Internal notifications, if the team prefers it to WhatsApp.']].map(([n,d])=>`<div><b>${n}</b><span class="muted">${d}</span><span class="tag off" style="justify-self:start">Not connected</span></div>`).join('')}</div>`}};
+/* new quote: lines, live totals, then into Approvals and the pipeline */
+const LOPT=Object.entries(PRICE).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join('');
+function addLine(){$('#lines').insertAdjacentHTML('beforeend',`<div class="three"><label class="fld">Item<select data-f="k">${LOPT}</select></label><label class="fld">Colour<input data-f="c" placeholder="Black"></label><label class="fld">Qty<input data-f="q" inputmode="numeric" value="20"></label><label class="fld">Print<select data-f="p">${Object.entries(PRINT).map(([k,[n]])=>`<option value="${k}">${n}</option>`).join('')}</select></label><button type="button" data-rm aria-label="Remove item">×</button></div>`);calc()}
+function lines(){return $$('#lines .three').map(r=>({k:$('[data-f=k]',r).value,c:$('[data-f=c]',r).value.trim(),qty:Math.max(1,parseInt($('[data-f=q]',r).value)||0),p:$('[data-f=p]',r).value}))}
+function calc(){const ls=lines(),disc=+($('#nq [name=disc]')?.value||0)/100;let sub=0;const rows=ls.map(l=>{const u=PRICE[l.k][1][tier(l.qty)]+PRINT[l.p][1];sub+=u*l.qty;return`<div class="r"><span>${l.qty} × ${PRICE[l.k][0]}${l.c?', '+esc(l.c):''}</span><span>${aed(u*l.qty)}</span></div>`});
+ const d=sub*disc,del=sub-d>=1000?0:50,vat=(sub-d+del)*.05,tot=sub-d+del+vat;$('#qsum').innerHTML=`<h2>Quote</h2>${rows.join('')}${disc?`<div class="r"><span>Discount ${disc*100}%</span><span>−${aed(d)}</span></div>`:''}<div class="r"><span>Delivery</span><span>${del?aed(del):'Free'}</span></div><div class="r"><span>VAT 5%</span><span>${aed(vat)}</span></div><div class="r big"><span>Total</span><span>${aed(tot)}</span></div><p class="note">70% (${aed(tot*.7)}) after the client approves the design or samples, 30% on delivery.</p>`;return tot}
+document.addEventListener('click',e=>{const ok=e.target.closest('[data-ok]');if(ok){DONE[ok.dataset.ok]=ok.dataset.lbl==='Approve'?'Approved':ok.dataset.lbl==='Refund'?'Refund sent':'Sent';saveDone();route();return}
+ const ed=e.target.closest('[data-edit]');if(ed){alertEdit(ed.dataset.edit);return}
+ if(e.target.id==='addl'){addLine();return}const rm=e.target.closest('[data-rm]');if(rm){rm.closest('.three').remove();calc()}});
+function alertEdit(id){const box=document.querySelector(`[data-edit="${id}"]`).closest('.apv');if($('.edit',box))return;box.insertAdjacentHTML('beforeend','<p class="note edit" style="grid-column:1/-1">Editing opens the quote or job sheet once the backend is connected.</p>')}
+document.addEventListener('input',e=>{if(e.target.closest('#nq'))calc()});document.addEventListener('change',e=>{if(e.target.closest('#nq'))calc()});
+document.addEventListener('submit',e=>{if(e.target.id!=='nq')return;e.preventDefault();const f=e.target;const miss=[...f.querySelectorAll('[required]')].find(i=>!i.value.trim());if(miss){$('#qerr').textContent=`Fill in “${miss.closest('label').firstChild.textContent.trim()}”.`;miss.focus();return}
+ if(!lines().length){$('#qerr').textContent='Add at least one item.';return}
+ const d=Object.fromEntries(new FormData(f)),q={id:'Q-'+(2060+QUOTES.length),company:d.company,contact:d.contact,reach:d.reach,source:d.source,by:'Michael',lines:lines(),total:calc(),samples:!!d.samples,notes:d.notes,at:new Date().toISOString()};
+ QUOTES.unshift(q);try{localStorage.setItem('sohomerch-v2-team-quotes',JSON.stringify(QUOTES))}catch{}location.hash='#/approvals'});
+function route(){const [,k='today']=(location.hash||'#/today').split('/');const v=V[k]?k:'today';nav(v);$('#main').innerHTML=V[v]();if(v==='quote')addLine();document.title=(NAV.find(n=>n[0]===v)?.[1]||'Team')+' · Soho Merch team'}
+addEventListener('hashchange',()=>{scrollTo(0,0);route()});route();
+}
+</script>
+</body>
+</html>

@@ -52,7 +52,7 @@ function blankShot(k,colour,view='front',px=640,areas,method){
  const key=[k,colour,view,px].join('|');if(!areas&&shots.has(key))return shots.get(key);
  if(!areas){try{const s=sessionStorage.getItem('v2b|'+key);if(s){const pr=Promise.resolve(s);shots.set(key,pr);return pr}}catch{}}
  const job=chain.then(async()=>{const cv=document.createElement('canvas');cv.width=cv.height=N;
-  const st={...ENG.DEF(),product:k,colour,areas:areas||ENG.blankAreas(),method:method||'dtf'};
+  const st={...ENG.DEF(),product:k,colour,areas:Object.assign(ENG.blankAreas(),areas||{}),method:method||'dtf'};
   const ok=await render(st,view,cv);if(!ok)return '';
   const o=document.createElement('canvas');o.width=o.height=px;const x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,px,px);
   const url=o.toDataURL('image/webp',.86);if(!areas)try{sessionStorage.setItem('v2b|'+key,url)}catch{}return url});
@@ -130,7 +130,7 @@ function openDrawer(focusId){lastFocus=document.activeElement;paintDrawer(focusI
 function closeDrawer(){$('#drawer').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');$('#scrim').classList.remove('on');document.body.classList.remove('lock');lastFocus&&lastFocus.focus&&lastFocus.focus()}
 
 function designDetail(l){
- if(l.design==='diy'){const ar=printedAreas(l);return ar.length?`<p class="small"><b>Your design:</b> ${ar.map(a=>AREA_N[a]).join(', ')}. Method: ${l.rec?'Soho Merch recommends, ':''}${(M[l.method]||M.dtf).name}. <a href="/v2/studio?line=${l.id}">Edit in the studio</a></p>`:`<a class="btn sm" href="/v2/studio?line=${l.id}">Open the design studio</a><p class="note">Place your logo or text on the front, back, chest or sleeves.</p>`}
+ if(l.design==='diy'){const ar=printedAreas(l);return ar.length?`<p class="small"><b>Your design:</b> ${ar.map(a=>ENG.areaName(l.k,a)).join(', ')}. Method: ${l.rec?'Soho Merch recommends, ':''}${(M[l.method]||M.dtf).name}. <a href="/v2/studio?line=${l.id}">Edit in the studio</a></p>`:`<a class="btn sm" href="/v2/studio?line=${l.id}">Open the design studio</a><p class="note">Place your logo or text on the front, back, chest or sleeves.</p>`}
  if(l.design==='artwork')return`<div class="up"><label class="btn sm ghost" style="cursor:pointer">${l.art?'Replace file':'Upload your logo'}<input type="file" accept="image/*,.pdf,.ai,.svg" class="sr" data-up></label>${l.art?.src?`<img src="${l.art.src}" alt="Your logo">`:''}<span class="small">${l.art?esc(l.art.name):'PNG, SVG, PDF or AI'}</span></div>
   <label class="fld">Where should it go?<textarea data-notes placeholder="For example: small on the left chest, team name on the back">${esc(l.notes)}</textarea></label>
   <p class="note">We place your logo and send a mockup, free. Need a small change, like a colour or layout? Say so above: our AI adapts it and a designer checks it. Printing from AED ${M.dtf.unit} a piece, confirmed with the mockup.</p>`;
@@ -176,6 +176,6 @@ function hydrate(root=document){$$('img[data-b]',root).forEach(im=>{if(im.datase
 document.addEventListener('click',e=>{const b=e.target.closest('[data-quick]');if(!b)return;e.preventDefault();const k=b.dataset.quick;const l=addLine({k,colour:CARDC[k],qty:20});bump();openDrawer(l.id)});
 
 window.V2={user,openAuth,MIN,FREE_DEL,DEL_FEE,SAMPLE_DEL,PAY1,LEAD,$,$$,esc,aed,cap,ico,SPR,DESC,CAT,catOf,MP,CARDC,photos,PJ,MB,mimg,blankShot,fillBlank,splitQ,sizeSum,printedAreas,cost,totals,addLine,getLine,save,get Q(){return Q},set Q(v){Q=v;save()},openDrawer,closeDrawer,paintDrawer,bump,card,hydrate,DOPT,readLogo};
-const boot=()=>{chrome();if(new URLSearchParams(location.search).has('basket'))openDrawer(new URLSearchParams(location.search).get('basket'))};
+const boot=()=>{chrome();if(!/\/v2\/portal/.test(location.pathname)){const sc=document.createElement('script');sc.src='/v2/assistant.js';sc.defer=true;document.body.appendChild(sc)}if(new URLSearchParams(location.search).has('basket'))openDrawer(new URLSearchParams(location.search).get('basket'))};
 if(document.body)boot();else document.addEventListener('DOMContentLoaded',boot);
 })();

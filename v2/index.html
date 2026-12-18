@@ -256,7 +256,7 @@ $('#hero').addEventListener('focusin',()=>{paused=true;$('#pz').textContent='Pla
 setInterval(()=>{if(!paused&&!document.hidden)show((at+1)%bns.length)},7000);
 
 /* client cases: their logos on our apparel */
-$('#cases').innerHTML=PJ.map(p=>`<a class="case" href="/portfolio/${p.u}.html"><div class="ph"><span class="fb">${esc(p.n)}</span><img class="m" alt="${esc(p.n)} merch by Soho Merch" data-m="${p.c}"><img class="m2" alt="" data-m="${p.h}"><span class="nm">${esc(p.n)}</span></div><span class="small muted">${esc(p.t)}</span><span class="u">See the project</span></a>`).join('');
+$('#cases').innerHTML=PJ.map(p=>`<a class="case" href="/v2/portfolio/${p.u}.html"><div class="ph"><span class="fb">${esc(p.n)}</span><img class="m" alt="${esc(p.n)} merch by Soho Merch" data-m="${p.c}"><img class="m2" alt="" data-m="${p.h}"><span class="nm">${esc(p.n)}</span></div><span class="small muted">${esc(p.t)}</span><span class="u">See the project</span></a>`).join('');
 hydrate($('#cases'));
 
 /* catalogue with category filter */

@@ -19,7 +19,7 @@ body{display:grid;grid-template-rows:64px minmax(0,1fr);background:var(--stone)}
 .top .acts{display:flex;gap:8px}
 .ws{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:0}
 .stage{position:relative;display:grid;place-items:center;min-height:0;overflow:hidden;padding:24px 24px 88px;background:radial-gradient(circle at 50% 40%,#ece6dc,var(--stone) 70%)}
-.cvw{position:relative;width:min(100%,calc(100vh - 200px));aspect-ratio:1;transition:transform .5s var(--ease)}
+.cvw{position:relative;width:min(100%,calc(100vh - 200px));aspect-ratio:1;transition:transform .55s var(--ease);transform-origin:50% 50%}
 #cv{width:100%;height:100%;display:block;pointer-events:none}
 #ov{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .mine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
@@ -116,7 +116,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
     <div class="cvw" id="cvw"><canvas id="cv" width="900" height="900" aria-label="Garment preview"></canvas><canvas id="ov" width="900" height="900" aria-hidden="true"></canvas></div>
     <p class="busy" id="busy">Preparing the garment…</p>
     <p class="hint" id="hint" aria-live="polite">Pick a print area, then add your logo or text.</p>
-    <div class="views" role="group" aria-label="View"><button data-v="front" aria-pressed="true">Front</button><button data-v="back">Back</button><button data-v="sleeves">Sleeves</button></div>
+    <div class="views" role="group" aria-label="View"><button data-v="front" aria-pressed="true">Front</button><button data-v="back">Back</button><button data-v="lsl">Left sleeve</button><button data-v="rsl">Right sleeve</button></div>
   </div>
   <aside class="panel" aria-label="Design controls">
     <div class="pb">
@@ -164,7 +164,7 @@ function start(k){const l=line;const p=P[k];
  for(const a in S.areas)S.areas[a]=art(S.areas[a]);
  const first=Object.keys(p.a).find(a=>S.areas[a].kind!=='none');if(first)S.area=first;
  if(ART?.kind==='upload')keepUpload(ART.img);
- if(!l&&ART){const ak=ART.kind==='upload'&&p.a.chest?'chest':(p.a.front?'front':Object.keys(p.a)[0]);S.areas[ak]=art({...ART,pos:null,scale:1,ink:inkFor()});S.area=ak;S.view=p.a[ak][0]==='back'?'back':'front';$('#hint').textContent='Drag your artwork to move it. Use the slider to resize.'}
+ if(!l&&ART){const ak=ART.kind==='upload'&&p.a.chest?'chest':(p.a.front?'front':Object.keys(p.a)[0]);S.areas[ak]=art({...ART,pos:null,scale:1,ink:inkFor()});S.area=ak;S.view=p.v[p.a[ak][0]]?p.a[ak][0]:'front';$('#hint').textContent='Drag your artwork to move it. Use the slider to resize.'}
  $('#pick').hidden=true;$('#added').hidden=true;mode();zoom();ui();draw()}
 function mode(){const nw=!line;$('#qrow').hidden=!nw;$('#qi').value=S.qty;$('#save').textContent=$('#save2').textContent=nw?'Add to quote':'Save design';$('#back').href=backTo(line?.id)}
 function setQ(n){S.qty=Math.max(MIN,Math.min(5000,n|0||MIN));$('#qi').value=S.qty;if(S.rec){const m=recFor();if(m!==S.method){S.method=m;draw()}}ui()}
@@ -175,8 +175,8 @@ const tab=()=>{const a=cur();return S.tabOf[S.area]||(a.kind==='none'?'upload':a
 function ui(){const p=P[S.product],a=cur();
  $('#what').innerHTML=`<b>${esc(p.name)}</b>${cap(S.colour)}, ${S.qty} pieces`;
  $('#sws').innerHTML=p.cols.map(c=>`<button class="sw" style="background:${COL[c]}" aria-label="${cap(c)}" aria-pressed="${c===S.colour}" data-c="${c}"></button>`).join('');$('#colN').textContent=cap(S.colour);
- $('#areas').innerHTML=Object.keys(p.a).map(k=>`<button data-a="${k}" aria-pressed="${k===S.area}"><span>${AREA_N[k]}</span>${S.areas[k].kind!=='none'&&!(S.areas[k].kind==='upload'&&!S.areas[k].img)?'<i aria-label="has a print"></i>':''}</button>`).join('');
- $('#aName').textContent=AREA_N[S.area].toLowerCase()+'?';
+ $('#areas').innerHTML=Object.keys(p.a).map(k=>`<button data-a="${k}" aria-pressed="${k===S.area}"><span>${ENG.areaName(S.product,k)}</span>${S.areas[k].kind!=='none'&&!(S.areas[k].kind==='upload'&&!S.areas[k].img)?'<i aria-label="has a print"></i>':''}</button>`).join('');
+ $('#aName').textContent=ENG.areaName(S.product,S.area).toLowerCase()+'?';
  const kk=tab();
  $$('#kind button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kk));
  $('#kUp').hidden=kk!=='upload';if(kk==='none')$('#adj').hidden=true;$('#kText').hidden=kk!=='text';$('#kLogo').hidden=kk!=='logo';
@@ -188,9 +188,9 @@ function ui(){const p=P[S.product],a=cur();
  $('#meth').innerHTML=`<button class="rec" data-m="rec" aria-pressed="${S.rec}"><b style="font-weight:600">Soho Merch recommends</b><span>Not sure? We choose the best method for your artwork and quantity${S.rec?`. For this piece: ${M[S.method].name}`:''}.</span></button>`+p.m.map(k=>`<button data-m="${k}" aria-pressed="${!S.rec&&k===S.method}"><b style="font-weight:500">${M[k].name}</b><span>${M[k].best}</span><em>+${aed(M[k].unit)}/area</em></button>`).join('');
  $('#mine').hidden=!UPS.length;$('#mine').innerHTML=UPS.length?'<p>Your files</p>'+UPS.map((u,i)=>`<button data-u="${i}" aria-pressed="${a.kind==='upload'&&a.img===u}" aria-label="Use your file ${i+1}"><img src="${u}" alt=""></button>`).join(''):'';
  const mx=maxScale(S.area);$('#sz').max=Math.round(mx*100);
- $$('.views button').forEach(b=>{b.hidden=b.dataset.v==='back'&&!p.v.back||b.dataset.v==='sleeves'&&!p.a.lsl;b.setAttribute('aria-pressed',b.dataset.v===viewName())});
+ $$('.views button').forEach(b=>{if(/sl$/.test(b.dataset.v))b.textContent=ENG.areaName(S.product,b.dataset.v);b.hidden=b.dataset.v==='back'&&!p.v.back||/sl$/.test(b.dataset.v)&&!p.a.lsl;b.setAttribute('aria-pressed',b.dataset.v===viewName())});
  paintPrice()}
-const viewName=()=>S.view==='back'?'back':(S.area==='lsl'||S.area==='rsl')?'sleeves':'front';
+const viewName=()=>P[S.product].v[S.view]?S.view:'front';
 function paintPrice(){const p=P[S.product],m=M[S.method],ar=Object.keys(p.a).filter(a=>{const x=S.areas[a];return x.kind!=='none'&&!(x.kind==='upload'&&!x.img)});
  const g=p.t[tierIdx(S.qty)],per=ar.reduce((s,a)=>s+m.unit*AREA_F[a],0),setup=m.setup*ar.length,tot=(g+per)*S.qty+setup;
  $('#pq').textContent=`${S.qty} pieces, ${aed(g+per,2)} each`;$('#pt').textContent=aed(tot);
@@ -198,23 +198,24 @@ function paintPrice(){const p=P[S.product],m=M[S.method],ar=Object.keys(p.a).fil
  $('#save').disabled=$('#save2').disabled=!ar.length}
 /* rendering */
 const cv=$('#cv');let busy=false,again=false;
-async function draw(){if(busy){again=true;return}busy=true;const p=P[S.product];const v=S.view==='back'&&p.v.back?'back':'front';
+async function draw(){if(busy){again=true;return}busy=true;const p=P[S.product];for(const k of Object.keys(p.a))if(has(S.areas[k])&&!(drag&&drag.ak===k))clampPos(k);const v=curView();
  const ok=await render({...S,areas:S.areas},v,cv);$('#busy').hidden=ok;drawOv();if(!ok)$('#busy').textContent='The garment photo could not load. Check your connection and reload.';
  busy=false;if(again){again=false;draw()}}
 ENG.onImg=()=>draw();
-function zoom(){const d=P[S.product].a[S.area];const z=(S.area==='lsl'||S.area==='rsl')&&S.view!=='back';$('#cvw').classList.toggle('zoom',z);if(z)$('#cvw').style.transformOrigin=`${d[1]*100}% ${d[2]*100}%`}
+let VZ={z:1,r:0,tx:0,ty:0};
+function zoom(){VZ={z:1,r:0,tx:0,ty:0};$('#cvw').style.transform=''}
 const has=a=>a&&a.kind!=='none'&&!(a.kind==='upload'&&!a.img);
 function setArea(k,move){const prev=S.area,src=S.areas[prev];let moved=null;
  if(move&&k!==prev&&has(src)&&!has(S.areas[k])){moved={prev,a:{...src}};S.areas[k]=art({...src,pos:null,scale:1,rot:0});S.areas[prev]=art();S.tabOf[k]=S.tabOf[prev];delete S.tabOf[prev]}
- S.area=k;const d=P[S.product].a[k];S.view=d[0]==='back'?'back':'front';zoom();ui();draw();
+ S.area=k;const d=P[S.product].a[k];S.view=P[S.product].v[d[0]]?d[0]:'front';zoom();ui();draw();
  const h=$('#hint');
- if(moved){h.innerHTML=`Moved to the ${AREA_N[k].toLowerCase()}.<button type="button" id="keepCopy">Keep it on the ${AREA_N[moved.prev].toLowerCase()} too</button>`;$('#keepCopy').onclick=()=>{S.areas[moved.prev]=art(moved.a);h.textContent=`Printed on the ${AREA_N[k].toLowerCase()} and the ${AREA_N[moved.prev].toLowerCase()}.`;ui();draw()}}
- else h.textContent=has(cur())?'Drag the print to move it, or drag a corner to resize.':`Add your logo or text to the ${AREA_N[k].toLowerCase()}.`}
+ if(moved){h.innerHTML=`Moved to the ${ENG.areaName(S.product,k).toLowerCase()}.<button type="button" id="keepCopy">Keep it on the ${ENG.areaName(S.product,moved.prev).toLowerCase()} too</button>`;$('#keepCopy').onclick=()=>{S.areas[moved.prev]=art(moved.a);h.textContent=`Printed on the ${ENG.areaName(S.product,k).toLowerCase()} and the ${ENG.areaName(S.product,moved.prev).toLowerCase()}.`;ui();draw()}}
+ else h.textContent=has(cur())?'Drag the print to move it, or drag a corner to resize.':`Add your logo or text to the ${ENG.areaName(S.product,k).toLowerCase()}.`}
 function inkFor(){return dark()?'#f1ede6':'#111111'}
 $('#sws').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const was=dark();S.colour=b.dataset.c;if(was!==dark())for(const a of Object.values(S.areas)){if(a.ink==='#111111'&&dark())a.ink='#f1ede6';else if((a.ink==='#f1ede6'||a.ink==='#ffffff')&&!dark())a.ink='#111111'}artCache.clear();ui();draw()};
 $('#areas').onclick=e=>{const b=e.target.closest('[data-a]');if(b)setArea(b.dataset.a,true)};
 $('.views').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const p=P[S.product],v=b.dataset.v;
- if(v==='sleeves'){setArea(S.area==='rsl'?'rsl':'lsl');return}
+ if(v==='lsl'||v==='rsl'){setArea(v);return}
  const first=Object.keys(p.a).find(a=>p.a[a][0]===v&&!/sl$/.test(a));if(first&&p.a[S.area]?.[0]!==v||/sl$/.test(S.area))setArea(first||S.area);else{S.view=v;zoom();ui();draw()}};
 $('#kind').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const a=cur(),k=b.dataset.k;S.tabOf[S.area]=k;
  if(k==='none'){Object.assign(a,art(),{pos:null})}
@@ -238,30 +239,34 @@ const dz=$('#drop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=
 /* fixed print areas (as on MondayMerch): each area has a box the print must stay inside.
    The overlay shows the box, the print's frame, four resize corners and a rotate handle. */
 const ov=$('#ov'),ox=ov.getContext('2d');
+/* sleeve print bands, measured on each garment photo: [centre x, centre y, width, height, tilt] for the right sleeve
+   (left of the picture). Short sleeves get a small patch, long sleeves a band down the arm, so prints go "up and down". */
+const SBOX={tee_f:[.165,.385,.105,.13,.45],polo_f:[.16,.37,.1,.12,.45],crop_f:[.15,.5,.11,.13,.35],longsleeve_f:[.2,.57,.1,.48,.05],hoodie_f:[.2,.6,.1,.44,.04],crew_f:[.17,.62,.1,.44,.04],zip_f:[.2,.6,.1,.44,.04]};
 const BOXF={front:1.7,back:1.45,chest:1.8,side:1.8,lsl:1.6,rsl:1.6},BOXR={front:1.3,back:1.3,chest:1,side:1,lsl:1.5,rsl:1.5};
-function box(ak){const p=P[S.product],d=p.a[ak];const w=d[3]*N*(p.one?1.25:BOXF[ak]||1.5),h=w*(p.one?.6:BOXR[ak]||1.2);return{cx:d[1]*N,cy:d[2]*N,w,h,rot:d[4]||0,view:d[0]}}
+function box(ak){const p=P[S.product],d=p.a[ak];const sb=(ak==='lsl'||ak==='rsl')&&ENG.SIDE[String(p.v[ak]).replace(/r$/,'')];if(sb){const L=ak==='lsl';return{cx:(L?sb[0]:1-sb[0])*N,cy:sb[1]*N,w:sb[2]*N,h:sb[3]*N,rot:0,view:ak}}const w=d[3]*N*(p.one?1.25:BOXF[ak]||1.5),h=w*(p.one?.6:BOXR[ak]||1.2);return{cx:d[1]*N,cy:d[2]*N,w,h,rot:d[4]||0,view:d[0]}}
 function maxScale(ak){const r=areaRect(S,ak),b=box(ak),base=P[S.product].a[ak][3]*N,ar=r?r.h/r.w:1;return Math.max(.3,Math.min(b.w/base,b.h/(base*ar)))}
 function clampPos(ak){const a=S.areas[ak];a.scale=Math.min(a.scale,maxScale(ak));const r=areaRect(S,ak);if(!r)return;const b=box(ak);
  /* keep the print's centre inside the box, measured along the box's own axes */
  const c=Math.cos(-b.rot),s2=Math.sin(-b.rot),dx=r.cx-b.cx,dy=r.cy-b.cy;let lx=dx*c-dy*s2,ly=dx*s2+dy*c;
  const mx=Math.max(0,(b.w-r.w)/2),my=Math.max(0,(b.h-r.h)/2);lx=Math.max(-mx,Math.min(mx,lx));ly=Math.max(-my,Math.min(my,ly));
  const c2=Math.cos(b.rot),s3=Math.sin(b.rot);a.pos=[(b.cx+lx*c2-ly*s3)/N,(b.cy+lx*s3+ly*c2)/N]}
-const curView=()=>{const p=P[S.product];return S.view==='back'&&p.v.back?'back':'front'};
-const HS=13,RH=46;
+const curView=()=>{const p=P[S.product];return p.v[S.view]?S.view:'front'};
+const HS=13,RH=46;const hs=()=>HS/VZ.z,rh=()=>RH/VZ.z;
 function drawOv(){ox.setTransform(1,0,0,1,0,0);ox.clearRect(0,0,N,N);if(!S)return;const v=curView(),ak=S.area,b=box(ak);if(b.view!==v)return;
- ox.save();ox.translate(b.cx,b.cy);ox.rotate(b.rot);ox.setLineDash([9,7]);ox.lineWidth=2;ox.strokeStyle=dark()?'rgba(241,237,230,.75)':'rgba(20,17,20,.5)';ox.strokeRect(-b.w/2,-b.h/2,b.w,b.h);
- ox.setLineDash([]);ox.font='600 17px Schibsted Grotesk, sans-serif';ox.fillStyle=ox.strokeStyle;ox.textAlign='center';ox.fillText(AREA_N[ak]+' print area',0,-b.h/2-10);ox.restore();
+ ox.save();ox.translate(b.cx,b.cy);ox.rotate(b.rot);ox.setLineDash([]);ox.lineWidth=1.5/VZ.z;ox.strokeStyle=dark()?'rgba(241,237,230,.55)':'rgba(20,17,20,.38)';ox.strokeRect(-b.w/2,-b.h/2,b.w,b.h);ox.globalAlpha=.55;ox.lineWidth=1/VZ.z;ox.beginPath();for(const f of[1/3,2/3]){ox.moveTo(-b.w/2+b.w*f,-b.h/2);ox.lineTo(-b.w/2+b.w*f,b.h/2);ox.moveTo(-b.w/2,-b.h/2+b.h*f);ox.lineTo(b.w/2,-b.h/2+b.h*f)}ox.stroke();ox.globalAlpha=1;
+ ox.setLineDash([]);ox.font=`600 ${17/VZ.z}px Schibsted Grotesk, sans-serif`;ox.fillStyle=ox.strokeStyle;ox.textAlign='center';ox.fillText(ENG.areaName(S.product,ak)+' print area',0,-b.h/2-10/VZ.z);ox.restore();
  const r=has(S.areas[ak])?areaRect(S,ak):null;if(!r||r.view!==v)return;
- ox.save();ox.translate(r.cx,r.cy);ox.rotate(r.rot);ox.lineWidth=2;ox.strokeStyle='#d89833';ox.strokeRect(-r.w/2,-r.h/2,r.w,r.h);
- ox.beginPath();ox.moveTo(0,-r.h/2);ox.lineTo(0,-r.h/2-RH+HS);ox.stroke();
- ox.fillStyle='#fff';[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([sx,sy])=>{ox.fillRect(sx*r.w/2-HS/2*1.4,sy*r.h/2-HS/2*1.4,HS*1.4,HS*1.4);ox.strokeRect(sx*r.w/2-HS/2*1.4,sy*r.h/2-HS/2*1.4,HS*1.4,HS*1.4)});
- ox.beginPath();ox.arc(0,-r.h/2-RH,HS*.9,0,7);ox.fill();ox.stroke();ox.restore()}
-let drag=null;const cpos=e=>{const r=ov.getBoundingClientRect();return[(e.clientX-r.left)/r.width*N,(e.clientY-r.top)/r.height*N]};
+ ox.save();ox.translate(r.cx,r.cy);ox.rotate(r.rot);ox.lineWidth=2/VZ.z;ox.strokeStyle='#d89833';ox.strokeRect(-r.w/2,-r.h/2,r.w,r.h);
+ ox.beginPath();ox.moveTo(0,-r.h/2);ox.lineTo(0,-r.h/2-rh()+hs());ox.stroke();
+ ox.fillStyle='#fff';[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([sx,sy])=>{ox.fillRect(sx*r.w/2-hs()/2*1.4,sy*r.h/2-hs()/2*1.4,hs()*1.4,hs()*1.4);ox.strokeRect(sx*r.w/2-hs()/2*1.4,sy*r.h/2-hs()/2*1.4,hs()*1.4,hs()*1.4)});
+ ox.beginPath();ox.arc(0,-r.h/2-rh(),hs()*.9,0,7);ox.fill();ox.stroke();ox.restore()}
+let drag=null;const cpos=e=>{const w=$('#cvw'),st=$('#stage').getBoundingClientRect(),W=w.offsetWidth,cx=st.left+w.offsetLeft+W/2,cy=st.top+w.offsetTop+W/2;
+ let vx=(e.clientX-cx)/VZ.z,vy=(e.clientY-cy)/VZ.z;const c=Math.cos(VZ.r),s2=Math.sin(VZ.r);const ux=vx*c-vy*s2-VZ.tx*W,uy=vx*s2+vy*c-VZ.ty*W;return[(ux+W/2)/W*N,(uy+W/2)/W*N]};
 function hit(px,py){const v=curView(),p=P[S.product];
  const order=[S.area,...Object.keys(p.a).filter(k=>k!==S.area)];
  for(const ak of order){if(!has(S.areas[ak]))continue;const r=areaRect(S,ak);if(!r||r.view!==v)continue;
-  const c=Math.cos(-r.rot),s2=Math.sin(-r.rot),dx=px-r.cx,dy=py-r.cy,lx=dx*c-dy*s2,ly=dx*s2+dy*c,t=HS*1.6;
-  if(ak===S.area){if(Math.hypot(lx,ly+r.h/2+RH)<t)return{ak,m:'rot',r};if(Math.abs(Math.abs(lx)-r.w/2)<t&&Math.abs(Math.abs(ly)-r.h/2)<t)return{ak,m:'size',r,d0:Math.hypot(dx,dy),s0:S.areas[ak].scale}}
+  const c=Math.cos(-r.rot),s2=Math.sin(-r.rot),dx=px-r.cx,dy=py-r.cy,lx=dx*c-dy*s2,ly=dx*s2+dy*c,t=hs()*1.6;
+  if(ak===S.area){if(Math.hypot(lx,ly+r.h/2+rh())<t)return{ak,m:'rot',r};if(Math.abs(Math.abs(lx)-r.w/2)<t&&Math.abs(Math.abs(ly)-r.h/2)<t)return{ak,m:'size',r,d0:Math.hypot(dx,dy),s0:S.areas[ak].scale}}
   if(Math.abs(lx)<r.w/2+8&&Math.abs(ly)<r.h/2+8)return{ak,m:'move',r,dx,dy}}return null}
 ov.addEventListener('pointerdown',e=>{if(!S)return;const[px,py]=cpos(e),h=hit(px,py);if(!h)return;drag=h;if(S.area!==h.ak){S.area=h.ak;ui()}ov.setPointerCapture(e.pointerId);drawOv()});
 ov.addEventListener('pointermove',e=>{if(!S)return;const[px,py]=cpos(e);

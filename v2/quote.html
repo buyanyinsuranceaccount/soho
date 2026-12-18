@@ -75,7 +75,7 @@
 <script>
 {
 const {$,$$,esc,aed,cap,cost,totals,printedAreas,fillBlank,openDrawer,DOPT}=V2,{P,AREA_N}=ENG;
-const designTxt=l=>l.design==='diy'?(printedAreas(l).length?'Your design: '+printedAreas(l).map(a=>AREA_N[a].toLowerCase()).join(', '):'<span class="miss">Design it yourself, not placed yet</span>'):l.design==='artwork'?(l.art?'Your logo, placed free':'Your logo, file to follow'):l.design==='custom'?'Custom design by our designer':l.design==='plain'?'No print':'<span class="miss">Design not chosen</span>';
+const designTxt=l=>l.design==='diy'?(printedAreas(l).length?'Your design: '+printedAreas(l).map(a=>ENG.areaName(l.k,a).toLowerCase()).join(', '):'<span class="miss">Design it yourself, not placed yet</span>'):l.design==='artwork'?(l.art?'Your logo, placed free':'Your logo, file to follow'):l.design==='custom'?'Custom design by our designer':l.design==='plain'?'No print':'<span class="miss">Design not chosen</span>';
 function paint(){const Q=V2.Q;
  if(!Q.length){$('#qp').innerHTML=`<div class="done"><h1>Your quote is empty.</h1><p class="muted" style="margin:18px 0 28px">Add a piece first, then come back here to send it.</p><a class="btn" href="/v2/#apparel">Shop apparel</a></div>`;return}
  $('#ol').innerHTML=Q.map(l=>{const c=cost(l);return`<div class="oi"><div class="ph"><img alt="" ${l.thumb?`src="${l.thumb}"`:`data-k="${l.k}" data-c="${esc(l.colour)}"`}></div><div><b>${l.qty} × ${esc(P[l.k].name)}</b><small>${cap(l.colour)}</small><small>${designTxt(l)}</small></div><span class="v">${aed(c.goods)}</span></div>`}).join('');
