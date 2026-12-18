@@ -30,7 +30,7 @@ const st=document.createElement('style');st.textContent=`
 .qr button{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:7px 12px;font-size:13.5px;cursor:pointer}
 .qr button:hover{border-color:var(--ink)}
 .oc{background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-.oc img{width:100%;aspect-ratio:1;object-fit:contain;background:#f4eee5}
+.oc img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--stone)}
 .oc div{padding:10px 12px;display:grid;gap:4px;font-size:14px}
 .oc b{font-weight:600}
 .oc .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}

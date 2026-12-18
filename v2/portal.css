@@ -2,15 +2,15 @@
 /* the client portal: a short overview, then one page per job (Michael, 18 Dec) */
 body{background:var(--marble)}
 .shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
-.side{position:sticky;top:0;height:100vh;background:var(--ink);color:var(--marble);display:flex;flex-direction:column;padding:22px 14px}
+.side{position:sticky;top:0;height:100vh;background:var(--rubber);color:var(--marble);display:flex;flex-direction:column;padding:22px 14px}
 .side .logo{color:var(--marble);padding:0 10px 22px}
 .side .logo svg{height:18px}
 .who{display:flex;gap:10px;align-items:center;padding:12px 10px;border-radius:8px;background:rgba(241,237,230,.07);margin-bottom:14px}
-.who i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--taxi);color:var(--ink);display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
+.who i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--sky);color:var(--ink);display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
 .who b{display:block;font-size:14.5px;font-weight:600}
 .who span{font-size:12.5px;color:var(--sand)}
 .pnav{display:grid;gap:2px}
-.pnav a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:6px;text-decoration:none;font-size:15px;color:#e6dfd4}
+.pnav a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:6px;text-decoration:none;font-size:15px;color:rgba(241,237,230,.82)}
 .pnav a:hover{background:rgba(241,237,230,.08)}
 .pnav a[aria-current=page]{background:var(--marble);color:var(--ink);font-weight:600}
 .pnav em{font-style:normal;min-width:22px;height:22px;padding:0 7px;border-radius:99px;background:var(--taxi);color:var(--ink);font-size:12px;font-weight:600;display:grid;place-items:center}
@@ -31,7 +31,7 @@ a.stat:hover{border-color:var(--line2)}
 .stat small{font-size:13.5px;color:var(--steel)}
 .stat b{font-family:var(--serif);font-weight:500;font-size:40px;line-height:1}
 .stat span{font-size:13.5px;color:var(--rubber)}
-.stat.hot{background:var(--ink);color:var(--marble)}.stat.hot small,.stat.hot span{color:var(--sand)}
+.stat.hot{background:var(--canopy);color:var(--marble)}.stat.hot small,.stat.hot span{color:var(--sky)}
 .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
 .card{background:var(--paper);border-radius:8px;padding:20px 22px}
 .card h2{font-size:30px;margin-bottom:12px}
@@ -51,7 +51,7 @@ a.stat:hover{border-color:var(--line2)}
 .notes{list-style:none;margin:0;padding:0}
 .notes li{display:grid;grid-template-columns:10px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px}
 .notes li:first-child{border-top:0}
-.notes li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sand);margin-top:7px}
+.notes li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--stone);margin-top:7px}
 .notes li.new::before{background:var(--taxi)}
 .notes small{display:block;color:var(--steel);font-size:12.5px;margin-top:2px}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
@@ -75,7 +75,7 @@ a.item:hover{box-shadow:inset 0 0 0 1px var(--line2)}
 .tl span{color:var(--steel)}
 /* approval page: the proof is big and zoomable */
 .ap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
-.viewer{position:relative;background:#e9e3d9 radial-gradient(circle,#f3eee6,#e2dbd0);border-radius:8px;height:min(76vh,780px);overflow:hidden;touch-action:none;cursor:grab;user-select:none}
+.viewer{position:relative;background:var(--stone) radial-gradient(circle,#e6eaeb,var(--stone));border-radius:8px;height:min(76vh,780px);overflow:hidden;touch-action:none;cursor:grab;user-select:none}
 .viewer.adding{cursor:crosshair}
 .viewer.grabbing{cursor:grabbing}
 .vs{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
@@ -83,7 +83,7 @@ a.item:hover{box-shadow:inset 0 0 0 1px var(--line2)}
 .pin{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--taxi);color:var(--ink);font-size:13px;font-weight:600;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;transform-origin:50% 50%}
 .pin.done{background:var(--sand)}
 .vbar{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
-.vbar>div{display:flex;gap:4px;background:rgba(248,246,242,.95);border-radius:999px;padding:4px;pointer-events:auto;box-shadow:0 4px 16px rgba(20,17,20,.08)}
+.vbar>div{display:flex;gap:4px;background:rgba(251,251,250,.95);border-radius:999px;padding:4px;pointer-events:auto;box-shadow:0 4px 16px rgba(20,17,20,.08)}
 .vbar button{height:34px;min-width:34px;padding:0 12px;border-radius:999px;border:0;background:none;cursor:pointer;font-size:14px}
 .vbar button[aria-pressed=true]{background:var(--ink);color:var(--marble)}
 .zl{font-size:13px;color:var(--steel);align-self:center;padding:0 6px;min-width:44px;text-align:center}
@@ -92,7 +92,7 @@ a.item:hover{box-shadow:inset 0 0 0 1px var(--line2)}
 .pane .card{padding:18px}
 .cmts{display:grid;gap:12px;max-height:340px;overflow:auto}
 .cm{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:14.5px}
-.cm i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--taxi);display:grid;place-items:center;font-size:12px;font-weight:600}
+.cm i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--sky);display:grid;place-items:center;font-size:12px;font-weight:600}
 .cm i.gen{background:var(--stone)}
 .cm small{display:block;color:var(--steel);font-size:12.5px}
 .cbox{display:grid;gap:8px}
@@ -114,7 +114,7 @@ a.item:hover{box-shadow:inset 0 0 0 1px var(--line2)}
 .msgs{padding:18px;display:grid;gap:14px;align-content:start;overflow:auto;max-height:480px}
 .msg{max-width:76%;display:grid;gap:3px}
 .msg p{background:#fff;border-radius:10px;padding:10px 14px;font-size:14.5px}
-.msg.me{justify-self:end}.msg.me p{background:var(--ink);color:var(--marble)}
+.msg.me{justify-self:end}.msg.me p{background:var(--rubber);color:var(--marble)}
 .msg small{font-size:12px;color:var(--steel)}
 .msg.me small{text-align:right}
 .send{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}

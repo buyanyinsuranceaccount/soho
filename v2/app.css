@@ -1,5 +1,6 @@
 /* Soho Merch v2
    Brand: Soho Merch Brand Guidelines 2026 (Asphalt, Marble, Sandstone, Taxi). Display: Libre Caslon Condensed, standing in for Eighties Comeback. Text: Schibsted Grotesk, standing in for Lyyra.
+   Colour: Marble page, City Sky greys behind the garments, Canopy and Sandstone for the big blocks, Asphalt kept for the footer and text, Taxi only as a small signal (counts, pins).
    Idea: a shop window. The garments come first and the type is set tall. Everything else stays quiet so the apparel carries the colour. */
 @font-face{font-family:'Libre Caslon Condensed';src:url(/fonts/libre-caslon-condensed-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'Libre Caslon Condensed';src:url(/fonts/libre-caslon-condensed-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
@@ -8,7 +9,7 @@
 @font-face{font-family:'Schibsted Grotesk';src:url(/fonts/schibsted-grotesk-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
 
 :root{
-  --marble:#f1ede6; --paper:#f8f6f2; --stone:#e4ddd1; --sand:#c9bdab;
+  --marble:#f1ede6; --paper:#fbfbfa; --stone:#d3d8d9; --sand:#c9bdab; --sky:#a5b9c6; --canopy:#333e2c;
   --ink:#141114; --rubber:#47403e; --steel:#55575c; --concrete:#87888a;
   --taxi:#d89833; --brick:#a85840;
   --line:rgba(20,17,20,.13); --line2:rgba(20,17,20,.24);
@@ -50,8 +51,8 @@ h3{font-size:clamp(24px,2.2vw,30px);line-height:1.02}
 .link{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer}
 
 /* announcement + header */
-.strip{background:var(--ink);color:var(--marble);font-size:13px;text-align:center;padding:8px var(--pad)}
-.strip span+span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--taxi);margin:0 14px 2px;vertical-align:middle}
+.strip{background:var(--canopy);color:var(--marble);font-size:13px;text-align:center;padding:8px var(--pad)}
+.strip span+span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--sky);margin:0 14px 2px;vertical-align:middle}
 .hdr{position:sticky;top:0;z-index:40;background:rgba(241,237,230,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .hdr .wrap{display:flex;align-items:center;gap:28px;height:68px}
 .logo{display:block;color:var(--ink);flex:none}
@@ -96,7 +97,7 @@ h3{font-size:clamp(24px,2.2vw,30px);line-height:1.02}
 .pc .row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14.5px}
 .dots{display:flex;gap:5px}
 .dots i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(20,17,20,.22)}
-.qadd{position:absolute;right:10px;top:10px;z-index:2;height:38px;padding:0 14px;border-radius:999px;border:0;background:rgba(248,246,242,.94);font-size:13.5px;font-weight:500;cursor:pointer;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s}
+.qadd{position:absolute;right:10px;top:10px;z-index:2;height:38px;padding:0 14px;border-radius:999px;border:0;background:rgba(251,251,250,.94);font-size:13.5px;font-weight:500;cursor:pointer;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s}
 .pc:hover .qadd,.qadd:focus-visible{opacity:1;transform:none}
 @media(hover:none){.qadd{opacity:1;transform:none}}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -168,7 +169,7 @@ h3{font-size:clamp(24px,2.2vw,30px);line-height:1.02}
 /* account button + sign-in dialog */
 .acct{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;cursor:pointer;font-weight:500;font-size:15px}
 .acct:hover{background:rgba(20,17,20,.06)}
-.acct i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--taxi);color:var(--ink);display:grid;place-items:center;font-size:12px;font-weight:600;margin-left:-8px}
+.acct i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--sky);color:var(--ink);display:grid;place-items:center;font-size:12px;font-weight:600;margin-left:-8px}
 @media(max-width:1080px){.acct span{display:none}.acct{padding:0 12px}.acct i{margin-left:-4px}}
 .auth{position:fixed;inset:0;z-index:70;background:rgba(20,17,20,.42);display:grid;place-items:center;padding:20px}
 .auth-c{position:relative;background:var(--paper);border-radius:10px;padding:28px;width:min(440px,100%);display:grid;gap:14px}
@@ -180,7 +181,6 @@ h3{font-size:clamp(24px,2.2vw,30px);line-height:1.02}
 .atabs button[aria-selected=true]{background:var(--paper);font-weight:600}
 /* model photos: warm the grey studio background toward the brand's marble.
    The photo blends only with the plain background, so anything under it is hidden once it loads. */
-.ph{background:#f4eee5;isolation:isolate}
-.ph>img.m,.ph>img.m2{mix-blend-mode:multiply}
+.ph{background:var(--stone);isolation:isolate}
 .ph:has(>img.m.ok)>img.blank,.ph:has(>img.m.ok)>.fb{visibility:hidden}
 .pc:hover .ph:has(>img.m2.ok)>img.m,.case:hover .ph:has(>img.m2.ok)>img.m{opacity:0}

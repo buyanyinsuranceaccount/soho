@@ -16,8 +16,8 @@
 .bn.on{opacity:1;visibility:visible;transition:opacity .9s ease}
 .media{position:absolute;inset:0}
 .media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,17,20,.86) 0%,rgba(20,17,20,.6) 40%,rgba(20,17,20,.05) 72%),linear-gradient(0deg,rgba(20,17,20,.7) 0%,transparent 30%)}
-.lineup{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:100%;background:#d9d6d1}
-.lineup .ph{border-radius:0;height:100%;background:#d9d6d1}
+.lineup{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:100%;background:var(--stone)}
+.lineup .ph{border-radius:0;height:100%;background:var(--stone)}
 .lineup .ph img.blank{padding:18% 8%}
 .lineup .ph img.m{object-position:50% 22%}
 .media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 35%}
@@ -82,11 +82,11 @@
 @media(max-width:900px){.cases{grid-template-columns:1fr 1fr}}
 
 /* we print + we have apparel */
-.both{background:var(--ink);color:var(--marble)}
+.both{background:var(--canopy);color:var(--marble)}
 .both h2{max-width:14ch}
 .both .sec-head p{color:var(--sand)}
 .halves{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.half{background:#1e1a1e;border-radius:6px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.half{background:rgba(241,237,230,.07);border-radius:6px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
 .half .im{aspect-ratio:16/9;background:#2a252a;overflow:hidden}
 .half .im img{width:100%;height:100%;object-fit:cover}
 .half .bd{padding:clamp(22px,3vw,36px);display:grid;gap:16px;align-content:start}
@@ -209,7 +209,7 @@
   </div>
 </section>
 
-<section class="sec" id="contact" aria-labelledby="ctH" style="background:var(--stone)">
+<section class="sec" id="contact" aria-labelledby="ctH" style="background:var(--sand)">
   <div class="wrap contact">
     <div><h2 id="ctH">Talk to a person.</h2><p class="muted" style="margin-top:18px;max-width:40ch">Not sure which piece or print method suits your team? Message us and we’ll help you plan the order.</p>
       <div class="ways"><a href="https://wa.me/971556699113"><b>WhatsApp</b><span>+971 55 669 9113</span></a><a href="mailto:GetMerched@sohomerch.com"><b>Email</b><span>GetMerched@sohomerch.com</span></a><a href="https://maps.google.com/?q=Soho+Merch+Dubai"><b>Studio</b><span>Dubai, UAE</span></a></div></div>
