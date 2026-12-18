@@ -66,6 +66,8 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .meth{display:grid;gap:6px}
 .meth button{border:1px solid var(--line2);background:transparent;border-radius:var(--r);padding:10px 12px;text-align:left;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
 .meth button span{font-size:12.5px;color:var(--steel)}
+.meth button>b,.meth button>span{grid-column:1;min-width:0}
+.meth button.rec{grid-template-columns:1fr}
 .meth button em{font-style:normal;font-size:13px;color:var(--steel);grid-row:1/3;grid-column:2;align-self:center}
 .meth button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#fff}
 .foot{margin-top:auto;position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:16px 22px;display:grid;gap:10px}
