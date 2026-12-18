@@ -178,6 +178,9 @@ h3{font-size:clamp(24px,2.2vw,30px);line-height:1.02}
 .atabs{display:flex;gap:4px;background:var(--stone);border-radius:999px;padding:4px;justify-self:start}
 .atabs button{border:0;background:none;border-radius:999px;height:34px;padding:0 14px;cursor:pointer;font-size:14px}
 .atabs button[aria-selected=true]{background:var(--paper);font-weight:600}
-/* model photos: warm the grey studio background toward the brand's marble */
-.ph{background:#f4eee5}
+/* model photos: warm the grey studio background toward the brand's marble.
+   The photo blends only with the plain background, so anything under it is hidden once it loads. */
+.ph{background:#f4eee5;isolation:isolate}
 .ph>img.m,.ph>img.m2{mix-blend-mode:multiply}
+.ph:has(>img.m.ok)>img.blank,.ph:has(>img.m.ok)>.fb{visibility:hidden}
+.pc:hover .ph:has(>img.m2.ok)>img.m,.case:hover .ph:has(>img.m2.ok)>img.m{opacity:0}
