@@ -88,17 +88,18 @@ function chrome(){
   document.body.insertAdjacentHTML('afterbegin',`<a class="sr" href="#main">Skip to content</a><div class="strip"><span>Prices from 1 piece</span><span>Free delivery over AED 1,000</span><span>Printed in Dubai</span></div>
   <header class="hdr"><div class="wrap"><a class="logo" href="/v2/" aria-label="Soho Merch home"><svg viewBox="0 0 363.6 40" role="img" aria-label="sohomerch."><use href="${SPR}#lg-soho"/></svg></a>
   <nav class="nav" id="nav" aria-label="Main"><a href="/v2/#apparel">Collection</a><a href="/v2/studio"${here==='/v2/studio'?' aria-current="page"':''}>Design studio</a><a href="/v2/brief"${here==='/v2/brief'?' aria-current="page"':''}>Custom design</a><a href="/v2/#work">Portfolio</a><a href="/v2/#how">How it works</a><a href="/v2/#contact">Contact</a></nav>
-  <button class="qbtn" id="qOpen" aria-label="Open your quote"><span>Quote</span><b id="qN">0</b></button><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button></div></header>`);
+  <button class="acct" id="acct" type="button"></button><button class="qbtn" id="qOpen" aria-label="Open your quote"><span>Quote</span><b id="qN">0</b></button><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button></div></header>`);
   document.body.insertAdjacentHTML('beforeend',`<footer class="ftr"><div class="wrap"><div class="ftr-cols">
    <div><p style="font-family:var(--serif);font-size:34px;line-height:1;max-width:16ch">Merch people actually want to wear.</p><p class="small" style="color:var(--sand);margin-top:14px;max-width:44ch">Premium apparel and in-house printing for teams, brands and events, from our studio in Dubai.</p></div>
    <div><h4>Shop</h4><ul><li><a href="/v2/#apparel">Full collection</a></li>${Object.entries(CAT).map(([c,v])=>`<li><a href="/v2/?cat=${c}#apparel">${v.n}</a></li>`).join('')}</ul></div>
-   <div><h4>Soho Merch</h4><ul><li><a href="/v2/studio">Design studio</a></li><li><a href="/v2/brief">Custom design brief</a></li><li><a href="/v2/#work">Portfolio</a></li><li><a href="/v2/#how">How it works</a></li><li><a href="/portal.html">Client portal</a></li></ul></div>
+   <div><h4>Soho Merch</h4><ul><li><a href="/v2/studio">Design studio</a></li><li><a href="/v2/brief">Custom design brief</a></li><li><a href="/v2/#work">Portfolio</a></li><li><a href="/v2/#how">How it works</a></li><li><a href="/v2/portal">Client portal</a></li></ul></div>
    <div><h4>Talk to us</h4><ul><li><a href="https://wa.me/971556699113">WhatsApp +971 55 669 9113</a></li><li><a href="mailto:GetMerched@sohomerch.com">GetMerched@sohomerch.com</a></li><li>Dubai, UAE</li></ul></div></div>
    <div class="ftr-mark" aria-hidden="true"><svg viewBox="0 0 363.6 40"><use href="${SPR}#lg-soho"/></svg></div>
    <div class="ftr-legal"><span>© 2026 Soho Merch. Prototype: prices are sample figures until we load the price list.</span><a href="/">See the previous version</a></div></div></footer>`);
   $('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
   $('#nav').onclick=e=>{if(e.target.closest('a'))$('#nav').classList.remove('open')};
   $('#qOpen').onclick=()=>openDrawer();
+  paintAcct();$('#acct').onclick=()=>user()?location.href='/v2/portal':openAuth('in');
  }
  document.body.insertAdjacentHTML('beforeend',`<div class="scrim" id="scrim"></div><aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drH" aria-hidden="true">
   <div class="dr-h"><h2 id="drH">Your quote</h2><button class="x" id="drX" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
@@ -107,6 +108,21 @@ function chrome(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#drawer').classList.contains('on'))closeDrawer()});
  paintCount();
 }
+/* sign in / create account (prototype: signs in on this device; real accounts come with the backend) */
+const UKEY='sohomerch-v2-user';
+const user=()=>{try{return JSON.parse(localStorage.getItem(UKEY)||'null')}catch{return null}};
+function paintAcct(){const b=$('#acct');if(!b)return;const u=user();b.innerHTML=u?`<i aria-hidden="true">${esc((u.name||u.email).split(/[\s@]/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join(''))}</i><span>My account</span>`:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Sign in</span>';b.setAttribute('aria-label',u?'My account, open the client portal':'Sign in or create an account')}
+function openAuth(mode){let m=$('#auth');if(!m){document.body.insertAdjacentHTML('beforeend',`<div class="auth" id="auth" role="dialog" aria-modal="true" aria-labelledby="authH"><div class="auth-c"><button class="x" id="authX" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5 5 19"/></svg></button><div class="atabs" role="tablist"><button role="tab" data-m="in">Sign in</button><button role="tab" data-m="up">Create account</button></div><h2 id="authH"></h2><p class="muted small" id="authP"></p><form id="authF" novalidate></form><p class="note">Prototype: this signs you in on this device only. Real accounts arrive with the client portal.</p></div></div>`);m=$('#auth');
+  $('#authX').onclick=()=>m.hidden=true;m.onclick=e=>{if(e.target===m)m.hidden=true};$('.atabs',m).onclick=e=>{const b=e.target.closest('[data-m]');if(b)paintAuth(b.dataset.m)};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)m.hidden=true})}
+ m.hidden=false;paintAuth(mode)}
+function paintAuth(mode){$$('#auth .atabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===mode));
+ $('#authH').textContent=mode==='in'?'Welcome back.':'Create your account.';
+ $('#authP').textContent=mode==='in'?'Enter your work email and we’ll send you a sign-in link. No password to remember.':'Save your quotes and designs, approve mockups and track every order in your client portal.';
+ $('#authF').innerHTML=(mode==='up'?'<label class="fld">Full name<input name="name" autocomplete="name" required></label><label class="fld">Company<input name="company" autocomplete="organization"></label>':'')+'<label class="fld">Work email<input name="email" type="email" autocomplete="email" required></label><p class="err" id="authE" role="alert" style="color:var(--brick);font-size:14px;margin:0"></p><button class="btn wide">'+(mode==='in'?'Send my sign-in link':'Create my account')+'</button>';
+ $('#authF').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(!/^\S+@\S+\.\S+$/.test(d.email||'')){$('#authE').textContent='Enter a work email.';return}if(mode==='up'&&!d.name.trim()){$('#authE').textContent='Add your name.';return}
+  const old=user()||{};localStorage.setItem(UKEY,JSON.stringify({...old,...d,name:d.name||old.name||'',since:old.since||new Date().toISOString()}));paintAcct();$('#auth').hidden=true;document.dispatchEvent(new CustomEvent('v2user'))};
+ setTimeout(()=>$('#authF input').focus(),30)}
 function paintCount(){const n=Q.length,b=$('#qN');if(!b)return;b.textContent=n;$('#qOpen').classList.toggle('has',n>0)}
 function bump(){const b=$('#qOpen');if(!b)return;b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
 let lastFocus=null;
@@ -114,7 +130,7 @@ function openDrawer(focusId){lastFocus=document.activeElement;paintDrawer(focusI
 function closeDrawer(){$('#drawer').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');$('#scrim').classList.remove('on');document.body.classList.remove('lock');lastFocus&&lastFocus.focus&&lastFocus.focus()}
 
 function designDetail(l){
- if(l.design==='diy'){const ar=printedAreas(l);return ar.length?`<p class="small"><b>Your design:</b> ${ar.map(a=>AREA_N[a]).join(', ')}. Method: ${(M[l.method]||M.dtf).name}. <a href="/v2/studio?line=${l.id}">Edit in the studio</a></p>`:`<a class="btn sm" href="/v2/studio?line=${l.id}">Open the design studio</a><p class="note">Place your logo or text on the front, back, chest or sleeves.</p>`}
+ if(l.design==='diy'){const ar=printedAreas(l);return ar.length?`<p class="small"><b>Your design:</b> ${ar.map(a=>AREA_N[a]).join(', ')}. Method: ${l.rec?'Soho Merch recommends, ':''}${(M[l.method]||M.dtf).name}. <a href="/v2/studio?line=${l.id}">Edit in the studio</a></p>`:`<a class="btn sm" href="/v2/studio?line=${l.id}">Open the design studio</a><p class="note">Place your logo or text on the front, back, chest or sleeves.</p>`}
  if(l.design==='artwork')return`<div class="up"><label class="btn sm ghost" style="cursor:pointer">${l.art?'Replace file':'Upload your logo'}<input type="file" accept="image/*,.pdf,.ai,.svg" class="sr" data-up></label>${l.art?.src?`<img src="${l.art.src}" alt="Your logo">`:''}<span class="small">${l.art?esc(l.art.name):'PNG, SVG, PDF or AI'}</span></div>
   <label class="fld">Where should it go?<textarea data-notes placeholder="For example: small on the left chest, team name on the back">${esc(l.notes)}</textarea></label>
   <p class="note">We place your logo and send a mockup, free. Need a small change, like a colour or layout? Say so above: our AI adapts it and a designer checks it. Printing from AED ${M.dtf.unit} a piece, confirmed with the mockup.</p>`;
@@ -137,7 +153,7 @@ function paintDrawer(){const b=$('#drB'),f=$('#drF');if(!b)return;
  paintFoot()}
 function paintFoot(){const f=$('#drF');if(!Q.length){f.innerHTML='';return}const t=totals(),need=Q.filter(l=>!l.design).length;
  f.innerHTML=`<div class="tot"><span>Apparel and printing${t.est?' (estimate)':''}</span><span>${aed(t.goods)}</span></div><div class="tot"><span>Logo placement and mockups</span><span>Free</span></div>${t.custom?'<div class="tot"><span>Custom design</span><span>Quoted</span></div>':''}<div class="tot"><span>Delivery${t.del?` (free over ${aed(FREE_DEL)})`:''}</span><span>${t.del?aed(t.del):'Free'}</span></div><div class="tot"><span>VAT 5%</span><span>${aed(t.vat)}</span></div><div class="tot big"><span>Total estimate</span><span>${aed(t.total)}</span></div>
- ${need?`<p class="note" style="color:var(--brick)">Choose how to design ${need===1?'1 product':need+' products'} above.</p>`:''}<a class="btn wide" href="/v2/quote" ${need?'aria-disabled="true" data-block':''}>Request quote</a><p class="note" style="text-align:center">Nothing to pay now. You can ask for plain samples on the next step.</p>`;
+ ${need?`<p class="note" style="color:var(--brick)">Choose how to design ${need===1?'1 product':need+' products'} above.</p>`:''}${!need&&Q.every(l=>l.design==='plain')?`<a class="btn wide" href="/v2/quote?pay=1">Pay now</a><a class="btn wide ghost" href="/v2/quote">Request a quote instead</a><p class="note" style="text-align:center">Plain apparel only, so you can pay now. Ready in ${LEAD}.</p>`:`<a class="btn wide" href="/v2/quote" ${need?'aria-disabled="true" data-block':''}>Request quote</a><p class="note" style="text-align:center">Nothing to pay now. You can ask for samples on the next step.</p>`}`;
  const a=$('[data-block]',f);if(a)a.onclick=e=>{e.preventDefault();const l=Q.find(x=>!x.design);$(`[data-l="${l.id}"] .dz`).scrollIntoView({behavior:'smooth',block:'center'})}}
 function lineRefresh(l){const el=$(`[data-l="${l.id}"]`);if(!el)return;const open=!$('[data-szg]',el)?.hidden;el.outerHTML=lineHTML(l);const n=$(`[data-l="${l.id}"]`);const im=$('img[data-blank]',n);if(im)fillBlank(im,l.k,l.colour,'front',240);if(open&&$('[data-szg]',n)){$('[data-szg]',n).hidden=false;$('[data-sz]',n).setAttribute('aria-expanded','true')}paintFoot()}
 document.addEventListener('click',e=>{const el=e.target.closest('#drB [data-l]');if(!el)return;const l=getLine(el.dataset.l);if(!l)return;
@@ -159,7 +175,7 @@ function card(k,i=0){const p=P[k],ph=photos(k);
 function hydrate(root=document){$$('img[data-b]',root).forEach(im=>{if(im.dataset.done)return;im.dataset.done=1;fillBlank(im,im.dataset.b,im.dataset.c||CARDC[im.dataset.b],'front',560)});$$('img[data-m]',root).forEach(im=>{if(im.dataset.done)return;im.dataset.done=1;im.dataset.m?mimg(im,im.dataset.m,800):im.remove()})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-quick]');if(!b)return;e.preventDefault();const k=b.dataset.quick;const l=addLine({k,colour:CARDC[k],qty:20});bump();openDrawer(l.id)});
 
-window.V2={MIN,FREE_DEL,DEL_FEE,SAMPLE_DEL,PAY1,LEAD,$,$$,esc,aed,cap,ico,SPR,DESC,CAT,catOf,MP,CARDC,photos,PJ,MB,mimg,blankShot,fillBlank,splitQ,sizeSum,printedAreas,cost,totals,addLine,getLine,save,get Q(){return Q},set Q(v){Q=v;save()},openDrawer,closeDrawer,paintDrawer,bump,card,hydrate,DOPT,readLogo};
+window.V2={user,openAuth,MIN,FREE_DEL,DEL_FEE,SAMPLE_DEL,PAY1,LEAD,$,$$,esc,aed,cap,ico,SPR,DESC,CAT,catOf,MP,CARDC,photos,PJ,MB,mimg,blankShot,fillBlank,splitQ,sizeSum,printedAreas,cost,totals,addLine,getLine,save,get Q(){return Q},set Q(v){Q=v;save()},openDrawer,closeDrawer,paintDrawer,bump,card,hydrate,DOPT,readLogo};
 const boot=()=>{chrome();if(new URLSearchParams(location.search).has('basket'))openDrawer(new URLSearchParams(location.search).get('basket'))};
 if(document.body)boot();else document.addEventListener('DOMContentLoaded',boot);
 })();

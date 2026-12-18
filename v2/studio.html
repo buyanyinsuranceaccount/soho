@@ -20,7 +20,17 @@ body{display:grid;grid-template-rows:64px minmax(0,1fr);background:var(--stone)}
 .ws{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:0}
 .stage{position:relative;display:grid;place-items:center;min-height:0;overflow:hidden;padding:24px 24px 88px;background:radial-gradient(circle at 50% 40%,#ece6dc,var(--stone) 70%)}
 .cvw{position:relative;width:min(100%,calc(100vh - 200px));aspect-ratio:1;transition:transform .5s var(--ease)}
-#cv{width:100%;height:100%;display:block;touch-action:none}
+#cv{width:100%;height:100%;display:block;pointer-events:none}
+#ov{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.mine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.mine p{grid-column:1/-1;margin:0;font-size:13px;color:var(--steel)}
+.mine button{aspect-ratio:1;border:1px solid var(--line);border-radius:var(--r);background:#fff;padding:6px;cursor:pointer}
+.mine button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mine img{width:100%;height:100%;object-fit:contain}
+.hint button{background:none;border:0;padding:0;margin-left:6px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:13.5px}
+.hint{pointer-events:auto}
+.meth button.rec{border-style:dashed}
+.meth button.rec[aria-pressed=true]{border-style:solid}
 .cvw.zoom{transform:scale(2.1)}
 .hint{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:rgba(248,246,242,.92);border-radius:999px;padding:8px 16px;font-size:13.5px;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
 .views{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:4px;background:rgba(248,246,242,.94);padding:4px;border-radius:999px;box-shadow:0 4px 20px rgba(20,17,20,.08)}
@@ -103,7 +113,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
   <div class="acts"><a class="btn sm ghost" id="back" href="/v2/">Back</a><button class="btn sm ghost" id="dl">Download mockup</button><button class="btn sm" id="save">Save design</button></div></header>
 <main class="ws" id="main">
   <div class="stage" id="stage">
-    <div class="cvw" id="cvw"><canvas id="cv" width="900" height="900" aria-label="Garment preview"></canvas></div>
+    <div class="cvw" id="cvw"><canvas id="cv" width="900" height="900" aria-label="Garment preview"></canvas><canvas id="ov" width="900" height="900" aria-hidden="true"></canvas></div>
     <p class="busy" id="busy">Preparing the garment…</p>
     <p class="hint" id="hint" aria-live="polite">Pick a print area, then add your logo or text.</p>
     <div class="views" role="group" aria-label="View"><button data-v="front" aria-pressed="true">Front</button><button data-v="back">Back</button><button data-v="sleeves">Sleeves</button></div>
@@ -114,11 +124,11 @@ input[type=range]{width:100%;accent-color:var(--ink)}
       <div class="grp"><h2>Print area</h2><div class="areas" id="areas" role="group" aria-label="Print area"></div></div>
       <div class="grp"><h2>What goes on the <span id="aName" style="font-weight:600;margin-right:auto"></span></h2>
         <div class="seg" id="kind" role="group" aria-label="What to add"><button data-k="upload">Logo</button><button data-k="text">Text</button><button data-k="logo">Prints</button><button data-k="none">Nothing</button></div>
-        <div id="kUp"><label class="drop" id="drop"><b>Upload your logo</b><span class="muted small">PNG or JPG with a transparent or plain background, up to 6 MB</span><input type="file" accept="image/*" class="sr" id="file"></label></div>
+        <div id="kUp"><div class="mine" id="mine" hidden></div><label class="drop" id="drop"><b>Upload your logo</b><span class="muted small">PNG or JPG with a transparent or plain background, up to 6 MB</span><input type="file" accept="image/*" class="sr" id="file"></label></div>
         <div id="kText" hidden style="display:grid;gap:8px"><textarea class="t" id="txt" aria-label="Text" maxlength="60"></textarea><select id="font" aria-label="Font"><option value="sans">Grotesk</option><option value="serif">Condensed serif</option><option value="block">Heavy block</option><option value="script">Script</option><option value="mono">Mono</option></select><div class="sws" id="inks" role="group" aria-label="Ink colour"></div></div>
         <div id="kLogo" hidden><div class="lib" id="lib" role="group" aria-label="Soho prints"></div><p class="note" style="margin-top:8px">Sample prints from the Soho Merch launch collection.</p></div>
       </div>
-      <div class="grp" id="adj"><h2>Size <small id="szV"></small></h2><input type="range" id="sz" min="40" max="160" step="1" aria-label="Print size"><button class="link small" id="reset" style="justify-self:start">Reset position</button></div>
+      <div class="grp" id="adj"><h2>Size <small id="szV"></small></h2><input type="range" id="sz" min="20" max="160" step="1" aria-label="Print size"><p class="note">Or drag the corners on the garment. Drag the round handle to rotate.</p><button class="link small" id="reset" style="justify-self:start">Reset size and position</button></div>
       <div class="grp"><h2>Print method</h2><div class="meth" id="meth" role="group" aria-label="Print method"></div></div>
     </div>
     <div class="foot"><div class="qrow" id="qrow" hidden><span>Quantity</span><span class="step"><button id="qm" aria-label="Fewer">−</button><input id="qi" inputmode="numeric" aria-label="Quantity"><button id="qp" aria-label="More">+</button></span></div><div class="tot"><span id="pq"></span><b id="pt"></b></div><p class="note" id="pn"></p><button class="btn wide" id="save2">Save design</button></div>
@@ -142,15 +152,22 @@ const backTo=id=>{const u=new URL(ref,location.origin);u.searchParams.set('baske
 $('#back').href=backTo(line?.id);
 let S;
 const AK='sohomerch-v2-art';let ART=null;try{ART=JSON.parse(sessionStorage.getItem(AK)||'null')}catch{}
+/* every logo the customer uploads stays available, so changing area never means uploading again */
+const UK='sohomerch-v2-uploads';let UPS=[];try{UPS=JSON.parse(sessionStorage.getItem(UK)||'[]')}catch{}
+function keepUpload(src){if(!src||UPS.includes(src))return;UPS.unshift(src);UPS=UPS.slice(0,6);try{sessionStorage.setItem(UK,JSON.stringify(UPS))}catch{UPS=UPS.slice(0,2);try{sessionStorage.setItem(UK,JSON.stringify(UPS))}catch{}}}
+/* "Soho Merch recommends": we pick the method from the piece and the quantity */
+function recFor(){const p=P[S.product];if(['club','zip','snap'].includes(S.product)&&p.m.includes('emb'))return 'emb';if(S.qty>=50&&p.m.includes('screen'))return 'screen';return p.m.includes('dtf')?'dtf':p.m[0]}
 function keepArt(a){ART=a?{kind:a.kind,img:a.img||null,text:a.text,logo:a.logo,font:a.font}:null;try{sessionStorage.setItem(AK,JSON.stringify(ART))}catch{}}
 function start(k){const l=line;const p=P[k];
- S={product:k,colour:l?.colour||(p.cols.includes(CARDC[k])?CARDC[k]:p.cols[0]),method:l?.method&&p.m.includes(l.method)?l.method:(p.m.includes('dtf')?'dtf':p.m[0]),areas:Object.assign(blankAreas(),l?.areas||{}),area:Object.keys(p.a)[0],view:'front',tabOf:{},brand:'SOHO',qty:l?.qty||20};
+ S={product:k,colour:l?.colour||(p.cols.includes(CARDC[k])?CARDC[k]:p.cols[0]),method:l?.method&&p.m.includes(l.method)?l.method:(p.m.includes('dtf')?'dtf':p.m[0]),areas:Object.assign(blankAreas(),l?.areas||{}),area:Object.keys(p.a)[0],view:'front',tabOf:{},brand:'SOHO',qty:l?.qty||20,rec:l?l.rec!==false:true};
+ if(S.rec)S.method=recFor();
  for(const a in S.areas)S.areas[a]=art(S.areas[a]);
  const first=Object.keys(p.a).find(a=>S.areas[a].kind!=='none');if(first)S.area=first;
+ if(ART?.kind==='upload')keepUpload(ART.img);
  if(!l&&ART){const ak=ART.kind==='upload'&&p.a.chest?'chest':(p.a.front?'front':Object.keys(p.a)[0]);S.areas[ak]=art({...ART,pos:null,scale:1,ink:inkFor()});S.area=ak;S.view=p.a[ak][0]==='back'?'back':'front';$('#hint').textContent='Drag your artwork to move it. Use the slider to resize.'}
  $('#pick').hidden=true;$('#added').hidden=true;mode();zoom();ui();draw()}
 function mode(){const nw=!line;$('#qrow').hidden=!nw;$('#qi').value=S.qty;$('#save').textContent=$('#save2').textContent=nw?'Add to quote':'Save design';$('#back').href=backTo(line?.id)}
-function setQ(n){S.qty=Math.max(MIN,Math.min(5000,n|0||MIN));$('#qi').value=S.qty;ui()}
+function setQ(n){S.qty=Math.max(MIN,Math.min(5000,n|0||MIN));$('#qi').value=S.qty;if(S.rec){const m=recFor();if(m!==S.method){S.method=m;draw()}}ui()}
 $('#qm').onclick=()=>setQ(S.qty-1);$('#qp').onclick=()=>setQ(S.qty+1);$('#qi').onchange=e=>setQ(+e.target.value);
 const dark=()=>lumH(COL[S.colour])<.45;
 const cur=()=>S.areas[S.area];
@@ -168,7 +185,9 @@ function ui(){const p=P[S.product],a=cur();
  $('#inks').innerHTML=INKS.map(([n,h])=>`<button class="sw" style="background:${h}" aria-label="${n}" aria-pressed="${a.ink===h}" data-ink="${h}"></button>`).join('');
  $('#lib').innerHTML=Object.entries(LIB).map(([k,n])=>`<button data-l="${k}" class="${dark()?'dk':''}" aria-pressed="${a.kind==='logo'&&a.logo===k}" aria-label="${esc(n)}" title="${esc(n)}"><img src="${libSrc(k,dark())}" alt="" loading="lazy"></button>`).join('');
  $('#adj').hidden=a.kind==='none'||(a.kind==='upload'&&!a.img);$('#sz').value=Math.round(a.scale*100);$('#szV').textContent=Math.round(a.scale*100)+'%';
- $('#meth').innerHTML=p.m.map(k=>`<button data-m="${k}" aria-pressed="${k===S.method}"><b style="font-weight:500">${M[k].name}</b><span>${M[k].best}</span><em>+${aed(M[k].unit)}/area</em></button>`).join('');
+ $('#meth').innerHTML=`<button class="rec" data-m="rec" aria-pressed="${S.rec}"><b style="font-weight:600">Soho Merch recommends</b><span>Not sure? We choose the best method for your artwork and quantity${S.rec?`. For this piece: ${M[S.method].name}`:''}.</span></button>`+p.m.map(k=>`<button data-m="${k}" aria-pressed="${!S.rec&&k===S.method}"><b style="font-weight:500">${M[k].name}</b><span>${M[k].best}</span><em>+${aed(M[k].unit)}/area</em></button>`).join('');
+ $('#mine').hidden=!UPS.length;$('#mine').innerHTML=UPS.length?'<p>Your files</p>'+UPS.map((u,i)=>`<button data-u="${i}" aria-pressed="${a.kind==='upload'&&a.img===u}" aria-label="Use your file ${i+1}"><img src="${u}" alt=""></button>`).join(''):'';
+ const mx=maxScale(S.area);$('#sz').max=Math.round(mx*100);
  $$('.views button').forEach(b=>{b.hidden=b.dataset.v==='back'&&!p.v.back||b.dataset.v==='sleeves'&&!p.a.lsl;b.setAttribute('aria-pressed',b.dataset.v===viewName())});
  paintPrice()}
 const viewName=()=>S.view==='back'?'back':(S.area==='lsl'||S.area==='rsl')?'sleeves':'front';
@@ -180,15 +199,20 @@ function paintPrice(){const p=P[S.product],m=M[S.method],ar=Object.keys(p.a).fil
 /* rendering */
 const cv=$('#cv');let busy=false,again=false;
 async function draw(){if(busy){again=true;return}busy=true;const p=P[S.product];const v=S.view==='back'&&p.v.back?'back':'front';
- const ok=await render({...S,areas:S.areas},v,cv);$('#busy').hidden=ok;if(!ok)$('#busy').textContent='The garment photo could not load. Check your connection and reload.';
+ const ok=await render({...S,areas:S.areas},v,cv);$('#busy').hidden=ok;drawOv();if(!ok)$('#busy').textContent='The garment photo could not load. Check your connection and reload.';
  busy=false;if(again){again=false;draw()}}
 ENG.onImg=()=>draw();
 function zoom(){const d=P[S.product].a[S.area];const z=(S.area==='lsl'||S.area==='rsl')&&S.view!=='back';$('#cvw').classList.toggle('zoom',z);if(z)$('#cvw').style.transformOrigin=`${d[1]*100}% ${d[2]*100}%`}
-function setArea(k){S.area=k;const d=P[S.product].a[k];S.view=d[0]==='back'?'back':'front';zoom();ui();draw();
- $('#hint').textContent=cur().kind==='none'?`Add your logo or text to the ${AREA_N[k].toLowerCase()}.`:'Drag the print to move it. Use the slider to resize.'}
+const has=a=>a&&a.kind!=='none'&&!(a.kind==='upload'&&!a.img);
+function setArea(k,move){const prev=S.area,src=S.areas[prev];let moved=null;
+ if(move&&k!==prev&&has(src)&&!has(S.areas[k])){moved={prev,a:{...src}};S.areas[k]=art({...src,pos:null,scale:1,rot:0});S.areas[prev]=art();S.tabOf[k]=S.tabOf[prev];delete S.tabOf[prev]}
+ S.area=k;const d=P[S.product].a[k];S.view=d[0]==='back'?'back':'front';zoom();ui();draw();
+ const h=$('#hint');
+ if(moved){h.innerHTML=`Moved to the ${AREA_N[k].toLowerCase()}.<button type="button" id="keepCopy">Keep it on the ${AREA_N[moved.prev].toLowerCase()} too</button>`;$('#keepCopy').onclick=()=>{S.areas[moved.prev]=art(moved.a);h.textContent=`Printed on the ${AREA_N[k].toLowerCase()} and the ${AREA_N[moved.prev].toLowerCase()}.`;ui();draw()}}
+ else h.textContent=has(cur())?'Drag the print to move it, or drag a corner to resize.':`Add your logo or text to the ${AREA_N[k].toLowerCase()}.`}
 function inkFor(){return dark()?'#f1ede6':'#111111'}
 $('#sws').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const was=dark();S.colour=b.dataset.c;if(was!==dark())for(const a of Object.values(S.areas)){if(a.ink==='#111111'&&dark())a.ink='#f1ede6';else if((a.ink==='#f1ede6'||a.ink==='#ffffff')&&!dark())a.ink='#111111'}artCache.clear();ui();draw()};
-$('#areas').onclick=e=>{const b=e.target.closest('[data-a]');if(b)setArea(b.dataset.a)};
+$('#areas').onclick=e=>{const b=e.target.closest('[data-a]');if(b)setArea(b.dataset.a,true)};
 $('.views').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const p=P[S.product],v=b.dataset.v;
  if(v==='sleeves'){setArea(S.area==='rsl'?'rsl':'lsl');return}
  const first=Object.keys(p.a).find(a=>p.a[a][0]===v&&!/sl$/.test(a));if(first&&p.a[S.area]?.[0]!==v||/sl$/.test(S.area))setArea(first||S.area);else{S.view=v;zoom();ui();draw()}};
@@ -202,20 +226,52 @@ $('#txt').oninput=e=>{const a=cur();a.kind='text';a.text=e.target.value||' ';ui(
 $('#font').onchange=e=>{cur().font=e.target.value;draw()};
 $('#inks').onclick=e=>{const b=e.target.closest('[data-ink]');if(!b)return;cur().ink=b.dataset.ink;ui();draw()};
 $('#lib').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const a=cur();a.kind='logo';a.logo=b.dataset.l;a.ink=inkFor();ui();draw()};
-$('#sz').oninput=e=>{cur().scale=e.target.value/100;$('#szV').textContent=e.target.value+'%';draw()};
+$('#sz').oninput=e=>{cur().scale=e.target.value/100;clampPos(S.area);$('#szV').textContent=e.target.value+'%';drawOv();draw()};
 $('#reset').onclick=()=>{const a=cur();a.pos=null;a.scale=1;a.rot=0;ui();draw()};
-$('#meth').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;S.method=b.dataset.m;ui();draw()};
+$('#meth').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;if(b.dataset.m==='rec'){S.rec=true;S.method=recFor()}else{S.rec=false;S.method=b.dataset.m}ui();draw()};
+$('#mine').onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;const a=cur();Object.assign(a,{kind:'upload',img:UPS[+b.dataset.u],pos:null,scale:1,rot:0,ink:inkFor()});S.tabOf[S.area]='upload';ui();draw()};
 function takeFile(f){if(!f)return;if(!/^image\//.test(f.type)){$('#hint').textContent='That file isn’t an image. Upload a PNG or JPG, or choose “Use my artwork” in your quote to send other formats.';return}
  if(f.size>6e6){$('#hint').textContent='That file is over 6 MB. Try a smaller PNG or JPG.';return}
- const r=new FileReader();r.onload=()=>{const a=cur();a.kind='upload';a.img=r.result;a.pos=null;a.ink=inkFor();S.tabOf[S.area]='upload';$('#hint').textContent='Drag the logo to move it. Use the slider to resize.';ui();draw()};r.readAsDataURL(f)}
+ const r=new FileReader();r.onload=async()=>{const src=await shrink(r.result);keepUpload(src);const a=cur();a.kind='upload';a.img=src;a.pos=null;a.scale=1;a.rot=0;a.ink=inkFor();S.tabOf[S.area]='upload';$('#hint').textContent='Drag the logo to move it, or drag a corner to resize.';ui();draw()};r.readAsDataURL(f)}
 $('#file').onchange=e=>takeFile(e.target.files[0]);
 const dz=$('#drop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));dz.addEventListener('drop',e=>takeFile(e.dataTransfer.files[0]));
-/* drag the print */
-let drag=null;const cpos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*N,(e.clientY-r.top)/r.height*N]};
-cv.addEventListener('pointerdown',e=>{const[px,py]=cpos(e);const p=P[S.product],v=S.view==='back'&&p.v.back?'back':'front';
- for(const ak of Object.keys(p.a)){const a=S.areas[ak];if(a.kind==='none')continue;const r=areaRect(S,ak);if(!r||r.view!==v)continue;if(Math.abs(px-r.cx)<r.w/2+12&&Math.abs(py-r.cy)<r.h/2+12){drag={ak,dx:px-r.cx,dy:py-r.cy};if(S.area!==ak){S.area=ak;ui()}cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';return}}});
-cv.addEventListener('pointermove',e=>{if(!drag){return}const[px,py]=cpos(e);S.areas[drag.ak].pos=[Math.min(.95,Math.max(.05,(px-drag.dx)/N)),Math.min(.95,Math.max(.05,(py-drag.dy)/N))];draw()});
-const end=()=>{drag=null;cv.style.cursor=''};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+/* fixed print areas (as on MondayMerch): each area has a box the print must stay inside.
+   The overlay shows the box, the print's frame, four resize corners and a rotate handle. */
+const ov=$('#ov'),ox=ov.getContext('2d');
+const BOXF={front:1.7,back:1.45,chest:1.8,side:1.8,lsl:1.6,rsl:1.6},BOXR={front:1.3,back:1.3,chest:1,side:1,lsl:1.5,rsl:1.5};
+function box(ak){const p=P[S.product],d=p.a[ak];const w=d[3]*N*(p.one?1.25:BOXF[ak]||1.5),h=w*(p.one?.6:BOXR[ak]||1.2);return{cx:d[1]*N,cy:d[2]*N,w,h,rot:d[4]||0,view:d[0]}}
+function maxScale(ak){const r=areaRect(S,ak),b=box(ak),base=P[S.product].a[ak][3]*N,ar=r?r.h/r.w:1;return Math.max(.3,Math.min(b.w/base,b.h/(base*ar)))}
+function clampPos(ak){const a=S.areas[ak];a.scale=Math.min(a.scale,maxScale(ak));const r=areaRect(S,ak);if(!r)return;const b=box(ak);
+ /* keep the print's centre inside the box, measured along the box's own axes */
+ const c=Math.cos(-b.rot),s2=Math.sin(-b.rot),dx=r.cx-b.cx,dy=r.cy-b.cy;let lx=dx*c-dy*s2,ly=dx*s2+dy*c;
+ const mx=Math.max(0,(b.w-r.w)/2),my=Math.max(0,(b.h-r.h)/2);lx=Math.max(-mx,Math.min(mx,lx));ly=Math.max(-my,Math.min(my,ly));
+ const c2=Math.cos(b.rot),s3=Math.sin(b.rot);a.pos=[(b.cx+lx*c2-ly*s3)/N,(b.cy+lx*s3+ly*c2)/N]}
+const curView=()=>{const p=P[S.product];return S.view==='back'&&p.v.back?'back':'front'};
+const HS=13,RH=46;
+function drawOv(){ox.setTransform(1,0,0,1,0,0);ox.clearRect(0,0,N,N);if(!S)return;const v=curView(),ak=S.area,b=box(ak);if(b.view!==v)return;
+ ox.save();ox.translate(b.cx,b.cy);ox.rotate(b.rot);ox.setLineDash([9,7]);ox.lineWidth=2;ox.strokeStyle=dark()?'rgba(241,237,230,.75)':'rgba(20,17,20,.5)';ox.strokeRect(-b.w/2,-b.h/2,b.w,b.h);
+ ox.setLineDash([]);ox.font='600 17px Schibsted Grotesk, sans-serif';ox.fillStyle=ox.strokeStyle;ox.textAlign='center';ox.fillText(AREA_N[ak]+' print area',0,-b.h/2-10);ox.restore();
+ const r=has(S.areas[ak])?areaRect(S,ak):null;if(!r||r.view!==v)return;
+ ox.save();ox.translate(r.cx,r.cy);ox.rotate(r.rot);ox.lineWidth=2;ox.strokeStyle='#d89833';ox.strokeRect(-r.w/2,-r.h/2,r.w,r.h);
+ ox.beginPath();ox.moveTo(0,-r.h/2);ox.lineTo(0,-r.h/2-RH+HS);ox.stroke();
+ ox.fillStyle='#fff';[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([sx,sy])=>{ox.fillRect(sx*r.w/2-HS/2*1.4,sy*r.h/2-HS/2*1.4,HS*1.4,HS*1.4);ox.strokeRect(sx*r.w/2-HS/2*1.4,sy*r.h/2-HS/2*1.4,HS*1.4,HS*1.4)});
+ ox.beginPath();ox.arc(0,-r.h/2-RH,HS*.9,0,7);ox.fill();ox.stroke();ox.restore()}
+let drag=null;const cpos=e=>{const r=ov.getBoundingClientRect();return[(e.clientX-r.left)/r.width*N,(e.clientY-r.top)/r.height*N]};
+function hit(px,py){const v=curView(),p=P[S.product];
+ const order=[S.area,...Object.keys(p.a).filter(k=>k!==S.area)];
+ for(const ak of order){if(!has(S.areas[ak]))continue;const r=areaRect(S,ak);if(!r||r.view!==v)continue;
+  const c=Math.cos(-r.rot),s2=Math.sin(-r.rot),dx=px-r.cx,dy=py-r.cy,lx=dx*c-dy*s2,ly=dx*s2+dy*c,t=HS*1.6;
+  if(ak===S.area){if(Math.hypot(lx,ly+r.h/2+RH)<t)return{ak,m:'rot',r};if(Math.abs(Math.abs(lx)-r.w/2)<t&&Math.abs(Math.abs(ly)-r.h/2)<t)return{ak,m:'size',r,d0:Math.hypot(dx,dy),s0:S.areas[ak].scale}}
+  if(Math.abs(lx)<r.w/2+8&&Math.abs(ly)<r.h/2+8)return{ak,m:'move',r,dx,dy}}return null}
+ov.addEventListener('pointerdown',e=>{if(!S)return;const[px,py]=cpos(e),h=hit(px,py);if(!h)return;drag=h;if(S.area!==h.ak){S.area=h.ak;ui()}ov.setPointerCapture(e.pointerId);drawOv()});
+ov.addEventListener('pointermove',e=>{if(!S)return;const[px,py]=cpos(e);
+ if(!drag){const h=hit(px,py);ov.style.cursor=!h?'':h.m==='move'?'grab':h.m==='rot'?'alias':'nwse-resize';return}
+ const a=S.areas[drag.ak],r=drag.r;
+ if(drag.m==='move'){a.pos=[(px-drag.dx)/N,(py-drag.dy)/N];ov.style.cursor='grabbing'}
+ else if(drag.m==='size'){a.scale=Math.max(.2,drag.s0*Math.hypot(px-r.cx,py-r.cy)/Math.max(1,drag.d0))}
+ else{const d=P[S.product].a[drag.ak];let ang=Math.atan2(py-r.cy,px-r.cx)+Math.PI/2-(d[4]||0);if(Math.abs(ang)<.07)ang=0;a.rot=ang}
+ clampPos(drag.ak);drawOv();draw();if(drag.m==='size'){$('#sz').value=Math.round(a.scale*100);$('#szV').textContent=Math.round(a.scale*100)+'%'}});
+const end=()=>{if(drag){drag=null;ov.style.cursor='';ui()}};ov.addEventListener('pointerup',end);ov.addEventListener('pointercancel',end);
 /* save back to the quote line */
 async function doSave(){const p=P[S.product];$('#save').disabled=$('#save2').disabled=true;$('#save2').textContent='Saving…';
  const hasFront=Object.keys(p.a).some(a=>p.a[a][0]==='front'&&S.areas[a].kind!=='none');
@@ -224,7 +280,7 @@ async function doSave(){const p=P[S.product];$('#save').disabled=$('#save2').dis
  const areas={};for(const[k,a]of Object.entries(S.areas))if(a.kind!=='none'&&p.a[k])areas[k]={...a,img:a.kind==='upload'?await shrink(a.img):null};
  const main=areas[S.area]||Object.values(areas)[0];if(main)keepArt(main);
  const isNew=!line;if(isNew)line=addLine({k:S.product,colour:S.colour,qty:S.qty});
- Object.assign(line,{colour:S.colour,method:S.method,areas,thumb,design:'diy'});save();
+ Object.assign(line,{colour:S.colour,method:S.method,rec:S.rec,areas,thumb,design:'diy'});save();
  if(!isNew){location.href=backTo(line.id);return}
  bump();$('#save2').textContent='Add to quote';$('#save').disabled=$('#save2').disabled=false;showAdded()}
 function showAdded(){const others=Object.keys(P).filter(k=>k!==S.product);
