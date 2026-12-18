@@ -50,12 +50,12 @@ function mimg(img,u,w=800,fail,ok){w=[320,640,1080,1600].find(x=>x>=w)||1600;con
 const shots=new Map();let chain=Promise.resolve();
 function blankShot(k,colour,view='front',px=640,areas,method){
  const key=[k,colour,view,px].join('|');if(!areas&&shots.has(key))return shots.get(key);
- if(!areas){try{const s=sessionStorage.getItem('v2b|'+key);if(s){const pr=Promise.resolve(s);shots.set(key,pr);return pr}}catch{}}
+ if(!areas){try{const s=sessionStorage.getItem('v2c|'+key);if(s){const pr=Promise.resolve(s);shots.set(key,pr);return pr}}catch{}}
  const job=chain.then(async()=>{const cv=document.createElement('canvas');cv.width=cv.height=N;
   const st={...ENG.DEF(),product:k,colour,areas:Object.assign(ENG.blankAreas(),areas||{}),method:method||'dtf'};
   const ok=await render(st,view,cv);if(!ok)return '';
   const o=document.createElement('canvas');o.width=o.height=px;const x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,px,px);
-  const url=o.toDataURL('image/webp',.86);if(!areas)try{sessionStorage.setItem('v2b|'+key,url)}catch{}return url});
+  const url=o.toDataURL('image/webp',.86);if(!areas)try{sessionStorage.setItem('v2c|'+key,url)}catch{}return url});
  chain=job.catch(()=>{});if(!areas)shots.set(key,job);return job}
 function fillBlank(img,k,colour,view,px){blankShot(k,colour,view,px).then(u=>{if(u){img.src=u}})}
 
@@ -171,7 +171,7 @@ function readLogo(f){return new Promise(res=>{if(!/^image\//.test(f.type)||/svg/
 /* product card used on the homepage and product page */
 function card(k,i=0){const p=P[k],ph=photos(k);
  return`<a class="pc" href="/v2/product?p=${k}" data-k="${k}"><div class="ph"><img class="blank" alt="" data-b="${k}"><img class="m" alt="${esc(p.name)} on a model" data-m="${ph[0]||''}"><img class="m2" alt="" data-m="${ph[1]||''}"><button class="qadd" data-quick="${k}" aria-label="Quick add ${esc(p.name)} to your quote">Quick add</button></div>
- <div class="info"><h3>${esc(p.name)}</h3><span class="muted small">${esc(p.kind)}${p.gsm?', '+p.gsm+' GSM':''}</span><span class="row"><span>From <b>${aed(p.t[3])}</b></span><span class="dots">${p.cols.map(c=>`<i style="background:${COL[c]}" title="${cap(c)}"></i>`).join('')}</span></span></div></a>`}
+ <div class="info"><h3>${esc(p.name)}</h3><span class="muted small">${esc(p.kind)}${p.gsm?', '+p.gsm+' GSM':''}</span><span class="row"><span>From <b>${aed(p.t[3])}</b></span><span class="dots">${p.cols.map(c=>`<i style="background:${ENG.swatch(k,c)}" title="${cap(c)}"></i>`).join('')}</span></span></div></a>`}
 function hydrate(root=document){$$('img[data-b]',root).forEach(im=>{if(im.dataset.done)return;im.dataset.done=1;fillBlank(im,im.dataset.b,im.dataset.c||CARDC[im.dataset.b],'front',560)});$$('img[data-m]',root).forEach(im=>{if(im.dataset.done)return;im.dataset.done=1;im.dataset.m?mimg(im,im.dataset.m,800):im.remove()})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-quick]');if(!b)return;e.preventDefault();const k=b.dataset.quick;const l=addLine({k,colour:CARDC[k],qty:20});bump();openDrawer(l.id)});
 

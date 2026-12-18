@@ -4,6 +4,11 @@ window.ENG={};
 const lumH=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const COL={'white':'#f1ede6','black':'#19191c','burgundy':'#5f1f2b','olive green':'#5f6448','navy blue':'#1f2a44','heather grey':'#a6a7a9','dark green':'#23392c','sand':'#c8b391','blush':'#e6c2bb','beige':'#d6c6a6','pink':'#e9b3c2'};
+/* Real fabric colours, sampled from Soho Merch's own photos so renders match them.
+   PSW = what the swatch shows (the photo colour); PCOL = the value the renderer needs to reproduce it. */
+const PSW={allday:{black:'#1b191a',white:'#dee2ea',burgundy:'#5c2a30','olive green':'#a2b6a1'},ohso:{black:'#1e1e1e','heather grey':'#ced0d2','dark green':'#4e553f',sand:'#e2dfd2',white:'#e3e7ed'},crop:{white:'#e6e6e6',blush:'#d2c5db','olive green':'#a6b9a5',black:'#262324'},long:{sand:'#ddd5ca',white:'#e9e9f4',black:'#1f1f25'},club:{'navy blue':'#2a3043',black:'#1a191a'},clique:{'heather grey':'#ced4d9',white:'#e7f0f9',black:'#101216'},sohood:{black:'#1d1d1d',white:'#e6e8ec','heather grey':'#d0d6dc'},zip:{black:'#131314','navy blue':'#313445'},snap:{'dark green':'#3c5132',black:'#1e201e',beige:'#deccb9',pink:'#c5b5cc'}};
+const PCOL={'allday':{'black':'#080607','white':'#dce0e9','burgundy':'#561e26','olive green':'#a0b49f'},'ohso':{'black':'#0c0c0c','heather grey':'#cccfd1','dark green':'#495139','sand':'#e1ded1','white':'#e1e6ec'},'crop':{'white':'#dbdbdb','blush':'#c7bbd0','olive green':'#9daf9c','black':'#0d0a0b'},'long':{'sand':'#dad2c8','white':'#e5e6f1','black':'#0b0c14'},'club':{'navy blue':'#1d253b','black':'#060406'},'clique':{'heather grey':'#ccd1d5','white':'#e4edf5','black':'#010103'},'sohood':{'black':'#080808','white':'#e1e3e8','heather grey':'#ccd2d8'},'zip':{'black':'#010101','navy blue':'#24273b'},'snap':{'dark green':'#354c2a','black':'#0c0f0c','beige':'#deccb9','pink':'#c5b5cb'}};
+const hex=(k,c)=>PCOL[k]?.[c]||PSW[k]?.[c]||COL[c]||'#ffffff',swatch=(k,c)=>PSW[k]?.[c]||COL[c]||'#ffffff';
 const MED={zip_s:.878,zip_sr:.878,zip_b:.882,snap_s:.863,snap_sr:.863,snap_b:.886,tee_s:.871,tee_sr:.871,longsleeve_s:.922,longsleeve_sr:.922,hoodie_s:.89,hoodie_sr:.89,crew_s:.871,crew_sr:.871,polo_s:.855,polo_sr:.855,crop_s:.847,crop_sr:.847,tee_f:.841,tee_b:.848,crop_f:.847,crop_b:.859,longsleeve_f:.834,longsleeve_b:.847,polo_f:.859,polo_b:.874,crew_f:.853,crew_b:.873,hoodie_f:.841,hoodie_b:.854,zip_f:.862,snap_f:.881};
 const ALL=['screen','dtg','emb','puff','dtf'];
 const P={
@@ -114,10 +119,10 @@ const layer=document.createElement('canvas');layer.width=layer.height=N;const lx
 function areaRect(st,ak){const p=P[st.product],d=p.a[ak],a=st.areas[ak],art1=drawArt(a,st.method,st.brand);if(!art1)return null;const w=d[3]*N*a.scale,h=w*art1.height/art1.width;const pos=a.pos||[d[1],d[2]];return{cx:pos[0]*N,cy:pos[1]*N,w,h,rot:a.rot+(d[4]||0),art:art1,view:d[0]}}
 async function render(st,view,cv){
  const p=P[st.product],k=p.v[view]||p.v.front;let g;try{g=await loadG(k)}catch(e){return false}
- const x=cv.getContext('2d'),out=x.createImageData(N,N),d=out.data,C=hexLin(COL[st.colour]||'#ffffff');
+ const x=cv.getContext('2d'),out=x.createImageData(N,N),d=out.data,C=hexLin(hex(st.product,st.colour));
  const lum=.2126*C[0]+.7152*C[1]+.0722*C[2],dark=1-Math.sqrt(lum);
  const R=new Float32Array(N*N*3);
- for(let i=0;i<N*N;i++){const a=g.A[i];if(a<=0)continue;const s=g.s[i];const sh=Math.pow(Math.min(s,1.12),1.8);const add=Math.max(s-1,0)*.08+Math.pow(Math.min(s,1.2),6)*.035*dark;R[i*3]=C[0]*sh+add;R[i*3+1]=C[1]*sh+add;R[i*3+2]=C[2]*sh+add}
+ for(let i=0;i<N*N;i++){const a=g.A[i];if(a<=0)continue;const s=g.s[i];const sh=Math.pow(Math.min(s,1.12),1.8);const add=Math.max(s-1,0)*.08+Math.pow(Math.min(s,1.2),6)*.012*dark;R[i*3]=C[0]*sh+add;R[i*3+1]=C[1]*sh+add;R[i*3+2]=C[2]*sh+add}
  // prints
  for(const ak of printed(st)){const r=areaRect(st,ak);if(!r||r.view!==(p.v[view]?view:'front'))continue;
   lx.setTransform(1,0,0,1,0,0);lx.clearRect(0,0,N,N);lx.translate(r.cx,r.cy);lx.rotate(r.rot);lx.drawImage(r.art,-r.w/2,-r.h/2,r.w,r.h);
@@ -133,5 +138,5 @@ async function render(st,view,cv){
  for(let i=0;i<N*N;i++){const a=g.A[i];const o=i*4;if(a<=0){d[o+3]=0;continue}d[o]=toSrgb[Math.min(4096,R[i*3]*4096|0)];d[o+1]=toSrgb[Math.min(4096,R[i*3+1]*4096|0)];d[o+2]=toSrgb[Math.min(4096,R[i*3+2]*4096|0)];d[o+3]=a*255}
  x.putImageData(out,0,0);return true}
 const areaName=(k,a)=>P[k]?.one&&(a==='lsl'||a==='rsl')?(a==='lsl'?'Left side':'Right side'):AREA_N[a];
-Object.assign(ENG,{SIDE,areaName,COL,MED,ALL,P,AREA_N,AREA_F,SLV,LIB,libSrc,INKS,M,TB,SIZES,art,blankAreas,DEF,price,qtyOf,printed,tierIdx,aed,drawArt,render,loadG,areaRect,N,lumH,artCache,getUp});
+Object.assign(ENG,{SIDE,areaName,COL,PCOL,PSW,hex,swatch,MED,ALL,P,AREA_N,AREA_F,SLV,LIB,libSrc,INKS,M,TB,SIZES,art,blankAreas,DEF,price,qtyOf,printed,tierIdx,aed,drawArt,render,loadG,areaRect,N,lumH,artCache,getUp});
 })();

@@ -137,7 +137,7 @@ function paintMain(){const x=views()[view]||views().at(-1);const box=$('#mainPh'
 $('#thumbs').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;view=+b.dataset.i;$$('#thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));paintMain()};
 
 /* steps */
-function paintSw(){$('#sws').innerHTML=p.cols.map(c=>`<button class="sw" style="background:${COL[c]}" aria-label="${cap(c)}" title="${cap(c)}" aria-pressed="${c===colour}" data-c="${c}"></button>`).join('');$('#colN').textContent=cap(colour)}
+function paintSw(){$('#sws').innerHTML=p.cols.map(c=>`<button class="sw" style="background:${ENG.swatch(k,c)}" aria-label="${cap(c)}" title="${cap(c)}" aria-pressed="${c===colour}" data-c="${c}"></button>`).join('');$('#colN').textContent=cap(colour)}
 $('#sws').onclick=e=>{const b=e.target.closest('[data-c]');if(!b||b.dataset.c===colour)return;colour=b.dataset.c;view=0;paintSw();paintGal();history.replaceState(null,'',`?p=${k}&c=${encodeURIComponent(colour)}`)};
 const PRE=[1,10,20,50,100];
 function paintQ(){$('#qs').innerHTML=PRE.map(n=>`<button data-n="${n}" aria-pressed="${n===qty}"><b>${n}</b><span>${aed(p.t[tierIdx(n)])} each</span></button>`).join('');$('#qi').value=qty;

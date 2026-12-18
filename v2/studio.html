@@ -171,12 +171,12 @@ function start(k){const l=line;const p=P[k];
 function mode(){const nw=!line;$('#qrow').hidden=!nw;$('#qi').value=S.qty;$('#save').textContent=$('#save2').textContent=nw?'Add to quote':'Save design';$('#back').href=backTo(line?.id)}
 function setQ(n){S.qty=Math.max(MIN,Math.min(5000,n|0||MIN));$('#qi').value=S.qty;if(S.rec){const m=recFor();if(m!==S.method){S.method=m;draw()}}ui()}
 $('#qm').onclick=()=>setQ(S.qty-1);$('#qp').onclick=()=>setQ(S.qty+1);$('#qi').onchange=e=>setQ(+e.target.value);
-const dark=()=>lumH(COL[S.colour])<.45;
+const dark=()=>lumH(ENG.swatch(S.product,S.colour))<.45;
 const cur=()=>S.areas[S.area];
 const tab=()=>{const a=cur();return S.tabOf[S.area]||(a.kind==='none'?'upload':a.kind)};
 function ui(){const p=P[S.product],a=cur();
  $('#what').innerHTML=`<b>${esc(p.name)}</b>${cap(S.colour)}, ${S.qty} pieces`;
- $('#sws').innerHTML=p.cols.map(c=>`<button class="sw" style="background:${COL[c]}" aria-label="${cap(c)}" aria-pressed="${c===S.colour}" data-c="${c}"></button>`).join('');$('#colN').textContent=cap(S.colour);
+ $('#sws').innerHTML=p.cols.map(c=>`<button class="sw" style="background:${ENG.swatch(S.product,c)}" aria-label="${cap(c)}" aria-pressed="${c===S.colour}" data-c="${c}"></button>`).join('');$('#colN').textContent=cap(S.colour);
  $('#areas').innerHTML=Object.keys(p.a).map(k=>`<button data-a="${k}" aria-pressed="${k===S.area}"><span>${ENG.areaName(S.product,k)}</span>${S.areas[k].kind!=='none'&&!(S.areas[k].kind==='upload'&&!S.areas[k].img)?'<i aria-label="has a print"></i>':''}</button>`).join('');
  $('#aName').textContent=ENG.areaName(S.product,S.area).toLowerCase()+'?';
  const kk=tab();
