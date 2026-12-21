@@ -261,6 +261,7 @@ async function start(){
  $('#main').innerHTML='<p class="muted" style="padding:40px">Loading your portal…</p>';
  try{await DB.ready}catch(x){$('#main').innerHTML=`<div class="gate"><h1>We can’t reach the portal.</h1><p class="muted">${esc(x.message)}</p></div>`;return}
  if(!DB.session){gate();return}
+ if(DB.isTeam&&!new URLSearchParams(location.search).has('client')){location.replace('/v2/team');return}
  $('.shell').classList.remove('gated');MY=DB.profile;who();if(DB.isTeam)$('.side-f').insertAdjacentHTML('afterbegin','<a href="/v2/team" style="color:var(--sky)">Open the team view</a>');
  await reload();subscribe()}
 DB?.onChange(p=>{if(!DEMO&&p&&!D)start()});
