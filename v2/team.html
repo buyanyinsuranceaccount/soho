@@ -63,6 +63,8 @@
 table.inv input{width:56px;border:1px solid var(--line2);border-radius:4px;padding:5px 6px;font-size:14px;background:#fff}table.inv input.low{border-color:var(--taxi);background:#fff8ea}
 a.kc{text-decoration:none;color:inherit}a.kc:hover{border-color:var(--ink)}
 .cols{align-items:start}
+#main .todo{grid-template-columns:1fr auto}
+.pm{display:inline-flex;gap:6px;align-items:center;margin-top:4px}.pm select{border:1px solid var(--line2);border-radius:4px;padding:5px;background:#fff;font-size:13px}
 @media(max-width:980px){.up{grid-template-columns:1fr}}
 </style>
 </head>
@@ -103,7 +105,7 @@ async function load(){const sb=DB.sb;
   q('payments','*',{order:'created_at',limit:600}),q('leads','*',{order:'created_at',limit:200}),q('activity','*',{order:'created_at',limit:80}),q('outbox','id,channel,to_addr,template,status,error,created_at,sent_at',{order:'created_at',limit:80}),
   q('inventory','*'),q('messages','*',{order:'created_at',limit:800}),q('profiles','id,email,name,company,phone,whatsapp_opt_in,role,created_at',{order:'created_at',limit:1000}),q('team_emails'),q('settings')]);
  for(const x of r)if(x.error)throw DB.err(x.error);
- const [quotes,orders,samples,payments,leads,activity,outbox,inventory,messages,profiles,teamEmails,settings]=r.map(x=>x.data);
+ const [quotes,orders,samples,payments,leads,activity,outbox,inventory,messages,profiles,teamEmails,settings]=r.map(x=>x.data);messages.reverse();
  const paths={proofs:[],uploads:[]};orders.forEach(o=>o.proofs.forEach(p=>paths.proofs.push(p.image_path)));
  [...quotes,...orders].forEach(x=>(x.lines||[]).forEach(l=>{if(l.preview)paths.uploads.push(l.preview);(l.art||[]).forEach(a=>paths.uploads.push(a))}));
  leads.forEach(l=>(l.data?.files||[]).forEach(f=>paths.uploads.push(f.path)));
@@ -226,7 +228,8 @@ document.addEventListener('click',e=>{const t=e.target;
  const sd=t.closest('[data-send]');if(sd){const d=$(`[data-disc="${sd.dataset.send}"]`)?.value;act(()=>DB.rpc('team_send_quote',{p_quote:sd.dataset.send,p_discount:d===''||d==null?null:+d,p_note:null}),sd,r=>`Sent. Order ${r.order_ref} is open: upload the mockup next.`);return}
  const qs=t.closest('[data-qstatus]');if(qs){if(!confirm('Cancel this quote? The client isn’t told automatically.'))return;act(async()=>{const{error}=await DB.sb.from('quotes').update({status:qs.dataset.s}).eq('id',qs.dataset.qstatus);if(error)throw DB.err(error)},qs,'Quote cancelled.');return}
  const sg=t.closest('[data-stage]');if(sg){act(()=>DB.rpc('team_set_stage',{p_order:sg.dataset.stage,p_stage:sg.dataset.s}),sg,`Moved to ${(SN[sg.dataset.s]||sg.dataset.s).toLowerCase()}. The client has been told.`);return}
- const pd=t.closest('[data-paid]');if(pd){const m=prompt('How was it paid? Type bank, cash or card.','bank');if(!m)return;act(()=>DB.rpc('apply_payment',{p_payment:pd.dataset.paid,p_method:m.toLowerCase().slice(0,20),p_session:null,p_intent:null}),pd,'Payment recorded.');return}
+ const pd=t.closest('[data-paid]');if(pd){pd.outerHTML=`<span class="pm"><select aria-label="Paid by"><option value="bank">Bank transfer</option><option value="cash">Cash</option><option value="card">Card machine</option></select><button class="btn sm" type="button" data-paidok="${pd.dataset.paid}">Confirm</button></span>`;return}
+ const po=t.closest('[data-paidok]');if(po){const m=po.previousElementSibling.value;act(()=>DB.rpc('apply_payment',{p_payment:po.dataset.paidok,p_method:m,p_session:null,p_intent:null}),po,'Payment recorded. The client has been told.');return}
  const sm=t.closest('[data-smp]');if(sm){act(()=>DB.rpc('team_sample_status',{p_sample:sm.dataset.smp,p_status:sm.dataset.s}),sm,'Sample updated.');return}
  const rt=t.closest('[data-rmteam]');if(rt){if(!confirm(`Remove ${rt.dataset.rmteam} from the team?`))return;act(async()=>{const{error}=await DB.sb.from('team_emails').delete().eq('email',rt.dataset.rmteam);if(error)throw DB.err(error)},rt,'Removed.');return}
  const cl=t.closest('[data-cl]');if(cl&&cl.tagName==='BUTTON'){location.hash='#/messages/'+cl.dataset.cl;return}
@@ -256,7 +259,7 @@ function gate(sent,msg){$('#pnav').innerHTML='';$('#main').innerHTML=`<div class
  const g=$('#gf');if(!g)return;g.onsubmit=async e=>{e.preventDefault();const b=$('button',g),l=b.textContent;b.disabled=true;$('#gerr').textContent='';try{if(sent){await DB.verify(sent,g.code.value.replace(/\s/g,''));start()}else{if(!/^\S+@\S+\.\S+$/.test(g.email.value))throw new Error('Enter your email.');await DB.signIn(g.email.value);gate(g.email.value.trim().toLowerCase())}}catch(x){$('#gerr').textContent=x.message;b.disabled=false;b.textContent=l}};setTimeout(()=>$('#gf input')?.focus(),30)}
 function route(){if(!D)return;const [,k='today',id]=(location.hash||'#/today').split('/');const v=V[k]?k:'today';nav(v==='order'?'pipeline':v);$('#main').innerHTML=V[v](id&&decodeURIComponent(id));if(v==='quote')addLine();const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight;
  if(v==='settings')DB.fn('checkout',{payment_id:'00000000-0000-0000-0000-000000000000'}).catch(x=>{const el=$('#cStripe');if(el){const on=x.status!==501;el.textContent=on?'Connected':'Waiting for Stripe keys';el.className='tag '+(on?'go':'off')}});
- document.title=(NAV.find(n=>n[0]===v)?.[1]||'Team')+' · Soho Merch team'}
+ document.title=(v==='order'?decodeURIComponent(id||''):NAV.find(n=>n[0]===v)?.[1]||'Team')+' · Soho Merch team'}
 let busy=null;async function reload(){if(busy)return busy;busy=load().then(d=>{D=d;const keep=document.activeElement?.closest?.('#nq,#tsend,[data-reply],#waSet');if(!keep)route()}).catch(x=>{$('#main').innerHTML=head('Something went wrong')+empty(esc(x.message))}).finally(()=>busy=null);return busy}
 let live=null;function subscribe(){if(live)return;let t;const ping=()=>{clearTimeout(t);t=setTimeout(reload,600)};live=DB.sb.channel('team');for(const tb of ['quotes','orders','proofs','proof_comments','samples','payments','messages','leads','activity'])live.on('postgres_changes',{event:'*',schema:'public',table:tb},ping);live.subscribe()}
 addEventListener('hashchange',()=>{scrollTo(0,0);route()});
