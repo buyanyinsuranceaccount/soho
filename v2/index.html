@@ -237,6 +237,7 @@
 </section>
 
 </main>
+<script src="/v2/db.js"></script>
 <script src="/v2/engine.js"></script>
 <script src="/v2/app.js"></script>
 <script>
@@ -272,7 +273,11 @@ const MI={screen:'ic-screen-printing',dtf:'ic-dtf-printing',emb:'ic-embroidery',
 $('#mth').innerHTML=['screen','dtf','emb','puff','dtg'].map(k=>`<li><svg aria-hidden="true"><use href="/v2/sprite.svg#${MI[k]}"/></svg><span>${M[k].name}</span><small>${M[k].best}</small></li>`).join('');
 
 /* contact: hand the message to the visitor's email app */
-$('#cform').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const body=`${f.get('msg')}\n\n${f.get('name')}\n${f.get('company')||''}\n${f.get('email')}`;location.href=`mailto:GetMerched@sohomerch.com?subject=${encodeURIComponent('Merch enquiry from '+(f.get('company')||f.get('name')))}&body=${encodeURIComponent(body)}`};
+$('#cform').onsubmit=async e=>{e.preventDefault();const fm=e.target,f=new FormData(fm),b=$('button',fm),l=b.textContent;let er=$('#cerr',fm);if(!er){fm.insertAdjacentHTML('beforeend','<p class="err" id="cerr" role="alert" style="color:var(--brick);font-size:14px;margin:0"></p>');er=$('#cerr',fm)}er.textContent='';
+ if(!String(f.get('name')||'').trim()){er.textContent='Add your name.';return}if(!/^\S+@\S+\.\S+$/.test(f.get('email')||'')){er.textContent='Enter an email we can reply to.';return}if(!String(f.get('msg')||'').trim()){er.textContent='Tell us what you need.';return}
+ b.disabled=true;b.textContent='Sending…';
+ try{await DB.rpc('submit_lead',{p:{kind:'contact',name:f.get('name'),email:f.get('email'),company:f.get('company')||'',message:f.get('msg')}});fm.innerHTML=`<h3 style="font-size:30px">Thanks, ${esc(String(f.get('name')).split(' ')[0])}.</h3><p>We’ve got your message and will reply within one working day. For anything urgent, WhatsApp us on +971 55 669 9113.</p>`}
+ catch(x){er.textContent=x.message;b.disabled=false;b.textContent=l}};
 }
 </script>
 </body>

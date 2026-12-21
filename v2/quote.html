@@ -51,6 +51,7 @@
       <fieldset><legend>Your details</legend>
         <div class="two"><label class="fld">Full name<input name="name" autocomplete="name" required></label><label class="fld">Work email<input name="email" type="email" autocomplete="email" required></label></div>
         <div class="two"><label class="fld">Company or team<input name="company" autocomplete="organization" required></label><label class="fld">Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" placeholder="+971"></label></div>
+        <label class="chk" style="display:flex;gap:10px;align-items:center;font-size:15px"><input type="checkbox" name="wa" style="width:18px;height:18px;accent-color:var(--ink)"> Send me order updates on WhatsApp</label>
       </fieldset>
       <fieldset id="smpF"><legend>Samples</legend>
         <div class="rad"><label><input type="radio" name="smp" value="yes"><span><b>Send me samples first</b>One of each item to check fit, fabric and colour</span></label><label><input type="radio" name="smp" value="no" checked><span><b>Skip samples</b>Go straight to your mockup and final price</span></label></div>
@@ -70,6 +71,7 @@
   <aside class="side" aria-labelledby="ordH"><h2 id="ordH">Your order</h2><div class="ol" id="ol"></div><div id="tt" style="display:grid;gap:6px"></div><button class="link" style="justify-self:start" id="edit">Edit your quote</button></aside>
 </div>
 </main>
+<script src="/v2/db.js"></script>
 <script src="/v2/engine.js"></script>
 <script src="/v2/app.js"></script>
 <script>
@@ -86,7 +88,7 @@ paint();
 const PAY=new URLSearchParams(location.search).has('pay')&&V2.Q.length&&V2.Q.every(l=>l.design==='plain');
 if(PAY){$('#qh').textContent='Checkout.';$('#qlead').textContent='Plain apparel, so you can pay now. Ready in '+V2.LEAD+' and delivered to your door.';$('#smpF').hidden=true;$('#go').textContent='Pay '+aed(totals().total)+' now'}
 /* signed in: fill in what we know */
-function prefill(){const u=V2.user();if(!u)return;const f=$('#f');for(const k of ['name','email','company'])if(u[k]&&f[k]&&!f[k].value)f[k].value=u[k]}
+function prefill(){const u=V2.user();if(!u)return;const f=$('#f');for(const k of ['name','email','company','phone'])if(u[k]&&f[k]&&!f[k].value)f[k].value=u[k];if(u.whatsapp_opt_in)f.wa.checked=true}
 prefill();document.addEventListener('v2user',prefill);
 $('#edit').onclick=()=>openDrawer();
 /* repaint when the drawer changes the basket */
@@ -98,28 +100,46 @@ function paintSmp(){const on=$('input[name=smp]:checked').value==='yes';$('#smpB
  $('#smpList').innerHTML=V2.Q.map(l=>`<label><span>${esc(P[l.k].name)}, ${esc(l.colour)}</span>${P[l.k].one?'<span class="muted small">One size</span>':`<select data-smp="${l.id}" aria-label="Sample size for ${esc(P[l.k].name)}">${ENG.SIZES.map(z=>`<option${z==='M'?' selected':''}>${z}</option>`).join('')}</select>`}</label>`).join('');
  $('#smpDep').innerHTML=`Sample deposit: <b>${aed(smpDeposit())}</b> (each item’s single-piece price plus ${aed(V2.SAMPLE_DEL)} delivery), paid by secure link. We refund it when you return the samples; return shipping is on you. Samples are plain.`}
 $$('input[name=smp]').forEach(r=>r.onchange=paintSmp);
+/* everything that goes to the server: prices are recalculated there */
+async function payloadLines(Q,status){const up=new Map();const put=async src=>{if(!src||!/^data:/.test(src))return null;if(!up.has(src))up.set(src,DB.upload(src));return up.get(src)};
+ const out=[];let i=0;for(const l of Q){i++;status(`Uploading your designs (${i} of ${Q.length})…`);
+  const art=[];if(l.art?.src){const p=await put(l.art.src);if(p)art.push(p)}
+  let ds=null;if(l.areas){ds={method:l.method,areas:{}};for(const[k,a]of Object.entries(l.areas)){if(!a||a.kind==='none')continue;const c={...a};if(c.img){const p=await put(c.img);c.img=p;if(p&&!art.includes(p))art.push(p)}ds.areas[k]=c}}
+  const preview=l.thumb?await put(l.thumb):null;
+  out.push({k:l.k,colour:l.colour,qty:l.qty,sizes:l.sizes,design:l.design,method:l.method,areas:l.design==='diy'?printedAreas(l):(l.areas?Object.keys(l.areas).filter(k=>l.areas[k]&&l.areas[k].kind!=='none'):[]),notes:l.notes||'',art,preview,design_state:ds})}
+ return out}
 $('#f').onsubmit=async e=>{e.preventDefault();const f=e.target,Q=V2.Q;$('#err').textContent='';
  const bad=[...f.querySelectorAll('[required]')].find(i=>!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value)));
  if(bad){$('#err').textContent=bad.type==='email'?'Enter a work email we can reply to.':`Fill in “${bad.closest('label').firstChild.textContent.trim()}”.`;bad.focus();return}
  if(f.del.value==='deliver'&&!f.address.value.trim()){$('#err').textContent='Add a delivery address, or choose to collect from the studio.';f.address.focus();return}
+ if(f.wa.checked&&f.phone.value.replace(/\D/g,'').length<9){$('#err').textContent='Add your WhatsApp number for order updates.';f.phone.focus();return}
  const open=Q.find(l=>!l.design||(l.design==='diy'&&!printedAreas(l).length));
  if(open){$('#err').textContent=`Choose how to design the ${P[open.k].name} first.`;openDrawer(open.id);return}
- if(PAY){const d=Object.fromEntries(new FormData(f));$('#go').disabled=true;$('#go').textContent='Opening secure payment…';
-  try{const r=await fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:Q.map(l=>({k:l.k,colour:l.colour,qty:l.qty,sizes:l.sizes})),contact:{name:d.name,email:d.email,company:d.company,phone:d.phone},delivery:d.del==='collect'?'collect':d.address})});
-   const j=await r.json().catch(()=>({}));if(r.ok&&j.url){location.href=j.url;return}
-   $('#err').textContent=j.message||'Online payment isn’t switched on yet. Request a quote instead and we’ll send you a payment link.'}catch{$('#err').textContent='We couldn’t reach the payment page. Check your connection and try again.'}
-  $('#go').disabled=false;$('#go').textContent='Pay '+aed(totals().total)+' now';return}
- const d=Object.fromEntries(new FormData(f)),t=totals(),ref='SM-Q'+Date.now().toString().slice(-6),smp=d.smp==='yes',dep=smpDeposit();
- const smpTxt=smp?'Samples first: '+Q.map(l=>`${P[l.k].name} ${l.colour} (${P[l.k].one?'one size':($(`[data-smp="${l.id}"]`)?.value||'M')})`).join(', ')+`. Sample deposit ${aed(dep)}.`:'No samples';
- const lines=Q.map(l=>`${l.qty} x ${P[l.k].name}, ${l.colour}${l.sizes?' ('+Object.entries(l.sizes).filter(x=>x[1]).map(x=>x[1]+' '+x[0]).join(', ')+')':''}: ${DOPT[l.design][0]}${l.notes?' – '+l.notes:''}`).join('\n');
- try{const R=JSON.parse(localStorage.getItem('sohomerch-v2-requests')||'[]');R.push({ref,at:new Date().toISOString(),d,samples:smp?smpTxt:'',items:Q.map(l=>({...l,thumb:''})),total:t.total});localStorage.setItem('sohomerch-v2-requests',JSON.stringify(R))}catch{}
- const body=`Quote request ${ref}\n\n${lines}\n\nTotal estimate: ${aed(t.total)} incl. VAT\n\n${d.name}\n${d.company}\n${d.email}${d.phone?'\n'+d.phone:''}\n${d.del==='collect'?'Collect from the studio':'Deliver to: '+d.address}${d.date?'\nNeeded by: '+d.date:''}${d.notes?'\nNotes: '+d.notes:''}\n${smpTxt}`;
- V2.Q=[];
- $('#qp').innerHTML=`<div class="done"><p class="muted">Reference ${ref}</p><h1 style="margin-top:8px">Quote requested.</h1><p style="margin-top:18px;font-size:18px;max-width:46ch">Thanks, ${esc(d.name.split(' ')[0])}. Here’s what happens next.</p>
-  <ol class="nx">${smp?`<li><span><b>Pay the sample deposit</b>We email ${esc(d.email)} a secure link for ${aed(dep)}: each item’s single-piece price plus ${aed(V2.SAMPLE_DEL)} delivery.</span></li><li><span><b>We send your samples</b>One plain sample of each item, delivered to you.</span></li><li><span><b>Approve or reject them in your portal</b>Check fit, fabric and colour. When you send the samples back (return shipping is on you), we refund the deposit.</span></li><li><span><b>Approve the design, pay 70%</b>We send your mockup and final price. Once you approve, you pay 70% (about ${aed(t.total*V2.PAY1)}) and we print. Delivery takes ${V2.LEAD}; the last 30% is paid on delivery.</span></li>`:`<li><span><b>We prepare your mockup</b>We place your logo or check your design and send a mockup with the final price to ${esc(d.email)}. Custom designs: first version in 3 working days.</span></li><li><span><b>Approve and pay 70%</b>Once you approve, you pay 70% (about ${aed(t.total*V2.PAY1)}) by payment link and we start printing.</span></li><li><span><b>We print and deliver</b>Ready in ${V2.LEAD}. You pay the last 30% on delivery.</span></li>`}</ol>
-  <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="mailto:GetMerched@sohomerch.com?subject=${encodeURIComponent('Quote request '+ref)}&body=${encodeURIComponent(body)}">Email us this quote</a><a class="btn ghost" href="/v2/portal">Open your client portal</a><a class="link" href="/v2/" style="align-self:center;margin-left:8px">Back to the shop</a></div>
-  <p class="note" style="margin-top:20px">Prototype: the request is saved in this browser only. Use “Email us this quote” to send it to the Soho Merch team now.</p></div>`;
- scrollTo(0,0)};
+ const d=Object.fromEntries(new FormData(f)),smp=!PAY&&d.smp==='yes';const go=$('#go'),label=go.textContent;go.disabled=true;const status=t=>go.textContent=t;
+ let res;
+ try{const lines=await payloadLines(Q,status);status(PAY?'Opening secure payment…':'Sending your quote…');
+  res=await DB.rpc('submit_quote',{p:{contact:{name:d.name,email:d.email,company:d.company,phone:d.phone},lines,
+   delivery:d.del==='collect'?{mode:'collect'}:{mode:'deliver',address:d.address},needed_by:d.date||null,notes:d.notes||'',
+   samples:smp?{items:Q.map(l=>({k:l.k,colour:l.colour,size:P[l.k].one?null:($(`[data-smp="${l.id}"]`)?.value||'M')}))}:null,
+   pay_now:!!PAY,whatsapp_opt_in:!!d.wa}})}
+ catch(x){$('#err').textContent=x.message;go.disabled=false;go.textContent=label;return}
+ const sent=[...Q];V2.Q=[];
+ let payMsg='';
+ if(PAY&&res.payment_id){try{await DB.pay(res.payment_id);return}catch(x){payMsg=x.status===501?'Online payment isn’t switched on yet, so we’ll email you a secure payment link.':x.message}}
+ done(res,d,smp,sent,payMsg)};
+function done(res,d,smp,sent,payMsg){const t=res.total;
+ $('#qp').innerHTML=`<div class="done"><p class="muted">Reference ${esc(res.ref)}</p><h1 style="margin-top:8px">${PAY?'Order received.':'Quote requested.'}</h1><p style="margin-top:18px;font-size:18px;max-width:46ch">Thanks, ${esc(d.name.split(' ')[0])}. We’ve emailed ${esc(d.email)}${d.wa?' and will message you on WhatsApp':''}. Here’s what happens next.</p>
+  ${payMsg?`<p class="note" style="margin-top:14px">${esc(payMsg)}</p>`:''}
+  <ol class="nx">${smp?`<li><span><b>Pay the sample deposit</b>${aed(res.sample_deposit)}: each item’s single-piece price plus ${aed(V2.SAMPLE_DEL)} delivery. Refunded when you return the samples.</span></li><li><span><b>We send your samples</b>One plain sample of each item, delivered to you.</span></li><li><span><b>Approve or reject them in your portal</b>Check fit, fabric and colour.</span></li><li><span><b>Approve the design, pay 70%</b>We send your mockup and final price. Once you approve, you pay 70% (about ${aed(t*V2.PAY1)}) and we print. Delivery takes ${V2.LEAD}; the last 30% is paid on delivery.</span></li>`
+  :PAY?`<li><span><b>We pick and pack</b>Your plain apparel ships in ${V2.LEAD}.</span></li><li><span><b>Track it in your portal</b>Sign in with ${esc(d.email)} to follow your order.</span></li>`
+  :`<li><span><b>We prepare your mockup</b>We place your logo or check your design and send a mockup with the final price. Custom designs: first version in 3 working days.</span></li><li><span><b>Approve it in your portal</b>Zoom in, comment on the exact spot, approve or ask for changes.</span></li><li><span><b>Pay 70%, we print</b>About ${aed(t*V2.PAY1)}. Delivery takes ${V2.LEAD}; the last 30% is paid on delivery.</span></li>`}</ol>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">${smp&&res.payment_id?`<button class="btn" id="payDep">Pay the ${aed(res.sample_deposit)} deposit now</button>`:''}<a class="btn ${smp?'ghost':''}" href="/v2/portal">Open your client portal</a><a class="link" href="/v2/" style="align-self:center;margin-left:8px">Back to the shop</a></div>
+  <p class="err" id="payErr" role="alert" style="margin-top:12px"></p></div>`;
+ const pb=$('#payDep');if(pb)pb.onclick=async()=>{pb.disabled=true;pb.textContent='Opening secure payment…';try{await DB.pay(res.payment_id)}catch(x){$('#payErr').textContent=x.status===501?'Online payment isn’t switched on yet. We’ll email you a secure payment link.':x.message;pb.disabled=false;pb.textContent=`Pay the ${aed(res.sample_deposit)} deposit now`}};
+ scrollTo(0,0)}
+/* back from Stripe */
+{const sp=new URLSearchParams(location.search);if(sp.get('paid')==='1'){$('#qp').innerHTML=`<div class="done"><p class="muted">Reference ${esc(sp.get('ref')||'')}</p><h1 style="margin-top:8px">Payment received.</h1><p style="margin-top:18px;font-size:18px;max-width:46ch">Thank you. We’ve emailed your receipt, and you can follow everything in your client portal.</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn" href="/v2/portal">Open your client portal</a><a class="link" href="/v2/" style="align-self:center">Back to the shop</a></div></div>`}
+ else if(sp.get('cancelled')==='1'&&sp.get('ref')){$('#qp').innerHTML=`<div class="done"><p class="muted">Reference ${esc(sp.get('ref'))}</p><h1 style="margin-top:8px">Payment not finished.</h1><p style="margin-top:18px;font-size:18px;max-width:46ch">Nothing was charged. Your request is saved, and you can pay any time from your client portal.</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn" href="/v2/portal#/invoices">Open your client portal</a></div></div>`}}
 }
 </script>
 </body>

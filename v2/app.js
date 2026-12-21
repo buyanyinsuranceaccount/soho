@@ -99,7 +99,7 @@ function chrome(){
   $('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
   $('#nav').onclick=e=>{if(e.target.closest('a'))$('#nav').classList.remove('open')};
   $('#qOpen').onclick=()=>openDrawer();
-  paintAcct();$('#acct').onclick=()=>user()?location.href='/v2/portal':openAuth('in');
+  paintAcct();$('#acct').onclick=()=>user()?location.href=(user().role==='team'?'/v2/team':'/v2/portal'):openAuth('in');window.DB?.ready.then(paintAcct).catch(()=>{});
  }
  document.body.insertAdjacentHTML('beforeend',`<div class="scrim" id="scrim"></div><aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drH" aria-hidden="true">
   <div class="dr-h"><h2 id="drH">Your quote</h2><button class="x" id="drX" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
@@ -108,20 +108,28 @@ function chrome(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#drawer').classList.contains('on'))closeDrawer()});
  paintCount();
 }
-/* sign in / create account (prototype: signs in on this device; real accounts come with the backend) */
-const UKEY='sohomerch-v2-user';
-const user=()=>{try{return JSON.parse(localStorage.getItem(UKEY)||'null')}catch{return null}};
-function paintAcct(){const b=$('#acct');if(!b)return;const u=user();b.innerHTML=u?`<i aria-hidden="true">${esc((u.name||u.email).split(/[\s@]/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join(''))}</i><span>My account</span>`:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Sign in</span>';b.setAttribute('aria-label',u?'My account, open the client portal':'Sign in or create an account')}
-function openAuth(mode){let m=$('#auth');if(!m){document.body.insertAdjacentHTML('beforeend',`<div class="auth" id="auth" role="dialog" aria-modal="true" aria-labelledby="authH"><div class="auth-c"><button class="x" id="authX" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5 5 19"/></svg></button><div class="atabs" role="tablist"><button role="tab" data-m="in">Sign in</button><button role="tab" data-m="up">Create account</button></div><h2 id="authH"></h2><p class="muted small" id="authP"></p><form id="authF" novalidate></form><p class="note">Prototype: this signs you in on this device only. Real accounts arrive with the client portal.</p></div></div>`);m=$('#auth');
+/* sign in / create account: email code or link (Supabase), no password */
+const user=()=>window.DB?.profile||window.DB?.cached()||null;
+function paintAcct(){const b=$('#acct');if(!b)return;const u=user();b.innerHTML=u?`<i aria-hidden="true">${esc((u.name||u.email||'?').split(/[\s@]/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join(''))}</i><span>${u.role==='team'?'Team view':'My account'}</span>`:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Sign in</span>';b.setAttribute('aria-label',u?(u.role==='team'?'Open the team view':'My account, open the client portal'):'Sign in or create an account')}
+document.addEventListener('v2user',paintAcct);
+let AUTH_NEXT=null;
+function openAuth(mode,next){AUTH_NEXT=next||null;let m=$('#auth');if(!m){document.body.insertAdjacentHTML('beforeend',`<div class="auth" id="auth" role="dialog" aria-modal="true" aria-labelledby="authH"><div class="auth-c"><button class="x" id="authX" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5 5 19"/></svg></button><div class="atabs" role="tablist"><button role="tab" data-m="in">Sign in</button><button role="tab" data-m="up">Create account</button></div><h2 id="authH"></h2><p class="muted small" id="authP"></p><form id="authF" novalidate></form></div></div>`);m=$('#auth');
   $('#authX').onclick=()=>m.hidden=true;m.onclick=e=>{if(e.target===m)m.hidden=true};$('.atabs',m).onclick=e=>{const b=e.target.closest('[data-m]');if(b)paintAuth(b.dataset.m)};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)m.hidden=true})}
  m.hidden=false;paintAuth(mode)}
-function paintAuth(mode){$$('#auth .atabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===mode));
+function paintAuth(mode,sentTo){const tabs=$('#auth .atabs');tabs.hidden=!!sentTo;$$('button',tabs).forEach(b=>b.setAttribute('aria-selected',b.dataset.m===mode));
+ if(sentTo){$('#authH').textContent='Check your email.';$('#authP').innerHTML=`We sent a sign-in link and a 6-digit code to <b>${esc(sentTo)}</b>. Click the link, or type the code here.`;
+  $('#authF').innerHTML='<label class="fld">6-digit code<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required></label><p class="err" id="authE" role="alert" style="color:var(--brick);font-size:14px;margin:0"></p><button class="btn wide">Sign in</button><button type="button" class="link" id="authBack" style="justify-self:start">Use a different email</button>';
+  $('#authBack').onclick=()=>paintAuth(mode);
+  $('#authF').onsubmit=async e=>{e.preventDefault();const c=e.target.code.value.replace(/\s/g,'');if(c.length<6){$('#authE').textContent='Enter the code from the email.';return}const btn=$('#authF .btn');btn.disabled=true;btn.textContent='Signing in…';
+   try{const p=await DB.verify(sentTo,c);$('#auth').hidden=true;paintAcct();if(AUTH_NEXT)AUTH_NEXT(p)}catch(x){$('#authE').textContent=x.message;btn.disabled=false;btn.textContent='Sign in'}};
+  setTimeout(()=>$('#authF input').focus(),30);return}
  $('#authH').textContent=mode==='in'?'Welcome back.':'Create your account.';
- $('#authP').textContent=mode==='in'?'Enter your work email and we’ll send you a sign-in link. No password to remember.':'Save your quotes and designs, approve mockups and track every order in your client portal.';
- $('#authF').innerHTML=(mode==='up'?'<label class="fld">Full name<input name="name" autocomplete="name" required></label><label class="fld">Company<input name="company" autocomplete="organization"></label>':'')+'<label class="fld">Work email<input name="email" type="email" autocomplete="email" required></label><p class="err" id="authE" role="alert" style="color:var(--brick);font-size:14px;margin:0"></p><button class="btn wide">'+(mode==='in'?'Send my sign-in link':'Create my account')+'</button>';
- $('#authF').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(!/^\S+@\S+\.\S+$/.test(d.email||'')){$('#authE').textContent='Enter a work email.';return}if(mode==='up'&&!d.name.trim()){$('#authE').textContent='Add your name.';return}
-  const old=user()||{};localStorage.setItem(UKEY,JSON.stringify({...old,...d,name:d.name||old.name||'',since:old.since||new Date().toISOString()}));paintAcct();$('#auth').hidden=true;document.dispatchEvent(new CustomEvent('v2user'))};
+ $('#authP').textContent=mode==='in'?'Enter your email and we’ll send you a sign-in link and code. No password to remember.':'Save your quotes and designs, approve mockups and track every order in your client portal.';
+ $('#authF').innerHTML=(mode==='up'?'<label class="fld">Full name<input name="name" autocomplete="name" required></label><label class="fld">Company<input name="company" autocomplete="organization"></label>':'')+'<label class="fld">Work email<input name="email" type="email" autocomplete="email" required></label><p class="err" id="authE" role="alert" style="color:var(--brick);font-size:14px;margin:0"></p><button class="btn wide">'+(mode==='in'?'Email me a sign-in code':'Create my account')+'</button>';
+ $('#authF').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(!/^\S+@\S+\.\S+$/.test(d.email||'')){$('#authE').textContent='Enter a work email.';return}if(mode==='up'&&!d.name.trim()){$('#authE').textContent='Add your name.';return}
+  const btn=$('#authF .btn');btn.disabled=true;btn.textContent='Sending…';
+  try{await DB.signIn(d.email,mode==='up'?{name:d.name.trim(),company:(d.company||'').trim()}:{});paintAuth(mode,d.email.trim().toLowerCase())}catch(x){$('#authE').textContent=x.message;btn.disabled=false;btn.textContent=mode==='in'?'Email me a sign-in code':'Create my account'}};
  setTimeout(()=>$('#authF input').focus(),30)}
 function paintCount(){const n=Q.length,b=$('#qN');if(!b)return;b.textContent=n;$('#qOpen').classList.toggle('has',n>0)}
 function bump(){const b=$('#qOpen');if(!b)return;b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}

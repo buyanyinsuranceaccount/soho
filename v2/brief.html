@@ -95,6 +95,7 @@
   <aside class="side" aria-labelledby="estH"><h2 id="estH">Your estimate</h2><div class="est-l" id="est"></div><p class="note">Estimate of the apparel with one printed area per piece. The custom design fee is quoted with your first version.</p></aside>
 </div>
 </main>
+<script src="/v2/db.js"></script>
 <script src="/v2/engine.js"></script>
 <script src="/v2/app.js"></script>
 <script>
@@ -104,8 +105,8 @@ let step=0;const qty={},files=[],chips={purpose:[],style:[]};
 const N4=4;
 function go(n,focus=true){step=n;$$('.stp').forEach(s=>s.hidden=+s.dataset.s!==n);$$('#prog li').forEach((li,i)=>{li.className=i<n?'done':i===n?'on':'';li.toggleAttribute('aria-current',i===n)});$('#prev').style.visibility=n?'visible':'hidden';$('#next').textContent=n===N4-1?'Send my brief':'Next';$('#err').textContent='';if(focus){$('#t'+n).setAttribute('tabindex','-1');$('#t'+n).focus({preventScroll:true})}scrollTo({top:0,behavior:'auto'})}
 $$('[data-chips]').forEach(g=>g.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=g.dataset.chips,multi=g.hasAttribute('data-multi');if(!multi)$$('.chip',g).forEach(x=>x!==b&&x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');chips[k]=$$('.chip[aria-pressed=true]',g).map(x=>x.textContent)});
-/* files: keep names and small previews; the real upload happens once the backend exists */
-function addFiles(list){[...list].forEach(f=>{const o={name:f.name,type:f.type,src:''};files.push(o);if(/^image\//.test(f.type)){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,96/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);o.src=c.toDataURL('image/jpeg',.7);paintFiles()};im.src=r.result};r.readAsDataURL(f)}});paintFiles()}
+/* files: small previews here; the files themselves upload when the brief is sent */
+function addFiles(list){[...list].forEach(f=>{const o={name:f.name,type:f.type,src:'',file:f};files.push(o);if(/^image\//.test(f.type)){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,96/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);o.src=c.toDataURL('image/jpeg',.7);paintFiles()};im.src=r.result};r.readAsDataURL(f)}});paintFiles()}
 function paintFiles(){$('#fl').innerHTML=files.map((f,i)=>`<span class="file">${f.src?`<img src="${f.src}" alt="">`:`<i>${esc((f.name.split('.').pop()||'').toUpperCase().slice(0,4))}</i>`}${esc(f.name)}<button type="button" data-rm="${i}" aria-label="Remove ${esc(f.name)}">×</button></span>`).join('')}
 $('#files').onchange=e=>{addFiles(e.target.files);e.target.value=''};
 $('#fl').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){files.splice(+b.dataset.rm,1);paintFiles()}};
@@ -129,15 +130,18 @@ function check(){const f=$('#f');
  return null}
 $('#prev').onclick=()=>go(Math.max(0,step-1));
 $('#next').onclick=()=>{const bad=check();if(bad){$('#err').textContent=bad[1];bad[0].focus();return}if(step<N4-1){go(step+1);return}send()};
-function send(){const f=$('#f'),d=Object.fromEntries(new FormData(f)),ref='SM-B'+Date.now().toString().slice(-6),smp=d.smp==='yes';
- const pcs=Object.keys(qty).filter(k=>qty[k]).map(k=>`${qty[k]} x ${P[k].name}`);
- const brief={ref,at:new Date().toISOString(),...d,purpose:chips.purpose,style:chips.style,files:files.map(x=>x.name),pieces:pcs};
- try{const R=JSON.parse(localStorage.getItem('sohomerch-v2-briefs')||'[]');R.push(brief);localStorage.setItem('sohomerch-v2-briefs',JSON.stringify(R))}catch{}
- const body=`Design brief ${ref}\n\nBrand: ${d.brand}${d.web?' ('+d.web+')':''}\nFor: ${chips.purpose.join(', ')||'-'}\nIdea: ${d.idea}\nStyle: ${chips.style.join(', ')||'-'}\nColours: ${d.colours||'-'}\nLinks: ${d.links||'-'}\nFiles (attach them to this email): ${files.map(x=>x.name).join(', ')||'none'}\n\nPieces: ${pcs.join(', ')||'-'}${d.suggest?' (please suggest pieces)':''}\nNeed by: ${d.date||'-'}\nBudget: ${d.budget}\nSamples first: ${smp?'yes':'no'}\nContact by: ${d.call}\n\n${d.name}\n${d.email}${d.phone?'\n'+d.phone:''}`;
- $('#bp').innerHTML=`<div class="done"><p class="muted">Reference ${ref}</p><h1 style="margin-top:8px">Brief received.</h1><p style="margin-top:18px;font-size:18px;max-width:46ch">Thanks, ${esc(d.name.split(' ')[0])}. Here’s what happens next.</p>
+async function send(){const f=$('#f'),d=Object.fromEntries(new FormData(f)),smp=d.smp==='yes';const nb=$('#next'),lbl=nb.textContent;nb.disabled=true;
+ const pcs=Object.keys(qty).filter(k=>qty[k]).map(k=>({k,qty:qty[k],name:P[k].name}));
+ const OK=/^(image\/(png|jpeg|webp|svg\+xml)|application\/pdf)$/;const paths=[],later=[];
+ try{let i=0;for(const x of files){i++;nb.textContent=`Uploading files (${i} of ${files.length})…`;if(x.file&&OK.test(x.file.type)&&x.file.size<10485760)paths.push({name:x.name,path:await DB.upload(x.file)});else later.push(x.name)}
+  nb.textContent='Sending your brief…';
+  await DB.rpc('submit_lead',{p:{kind:'brief',name:d.name,email:d.email,phone:d.phone||'',company:d.brand,message:d.idea,
+   data:{brand:d.brand,web:d.web||'',purpose:chips.purpose,style:chips.style,colours:d.colours||'',links:d.links||'',files:paths,files_to_email:later,pieces:pcs,suggest:!!d.suggest,need_by:d.date||'',budget:d.budget,samples:smp,contact_by:d.call}}})}
+ catch(x){$('#err').textContent=x.message;nb.disabled=false;nb.textContent=lbl;return}
+ $('#bp').innerHTML=`<div class="done"><h1 style="margin-top:8px">Brief received.</h1><p style="margin-top:18px;font-size:18px;max-width:46ch">Thanks, ${esc(d.name.split(' ')[0])}. We’ve emailed ${esc(d.email)}. Here’s what happens next.</p>
+  ${later.length?`<p class="note" style="margin-top:14px">We couldn’t upload ${esc(later.join(', '))} here (AI, EPS and files over 10 MB). Email them to GetMerched@sohomerch.com.</p>`:''}
   <ol class="nx"><li><span><b>${d.call==='WhatsApp'?'We message you on WhatsApp':'We call you'}</b>A designer goes through your brief with you, before or after samples depending on your project.</span></li>${smp?`<li><span><b>Plain samples, if you want them</b>One of each item; the deposit is each item’s single-piece price plus AED 50 delivery, refunded when you return them. Approve or reject them in your portal.</span></li>`:''}<li><span><b>Design versions in your portal</b>Your designer shares the first version in 3 working days, with 2 rounds of changes. Comment on each version in your client portal.</span></li><li><span><b>Approve, pay 70%, print</b>Approve the final design and price and pay 70%. We deliver in 7 to 10 working days; the last 30% is paid on delivery.</span></li></ol>
-  <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="mailto:GetMerched@sohomerch.com?subject=${encodeURIComponent('Design brief '+ref+' from '+d.brand)}&body=${encodeURIComponent(body)}">Email us this brief</a><a class="btn ghost" href="/v2/portal">Open your client portal</a></div>
-  <p class="note" style="margin-top:20px">Prototype: the brief is saved in this browser only. Use “Email us this brief” and attach your files to send it to the Soho Merch team now.</p></div>`;scrollTo(0,0)}
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="/v2/portal">Open your client portal</a><a class="link" href="/v2/" style="align-self:center">Back to the shop</a></div></div>`;scrollTo(0,0)}
 go(0,false);
 }
 </script>
