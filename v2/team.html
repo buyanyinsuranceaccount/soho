@@ -266,7 +266,7 @@ addEventListener('hashchange',()=>{scrollTo(0,0);route()});
 $('#out')?.addEventListener('click',async()=>{await DB.signOut().catch(()=>{});location.href='/v2/'});
 async function start(){$('#main').innerHTML='<p class="muted" style="padding:40px">Loading…</p>';try{await DB.ready}catch(x){gate(null,x.message);return}
  if(!DB.session)return gate();if(!DB.isTeam)return gate(null,'Team only.');
- const p=DB.profile;$('#tname').textContent=p.name||p.email;$('#tini').textContent=(p.name||p.email).split(/[\s@]/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+ const p=DB.profile,nm=p.name||p.email.split('@')[0].split(/[._-]+/).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');$('#tname').textContent=nm;$('#tname').title=nm;const sp=$('#tname').nextElementSibling;sp.textContent=p.email;sp.title=p.email;$('#tini').textContent=nm.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
  await reload();subscribe()}
 start();
 
