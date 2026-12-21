@@ -1,6 +1,6 @@
 /* Soho Merch v2
    Brand: Soho Merch Brand Guidelines 2026 (Asphalt, Marble, Sandstone, Taxi). Display: Libre Caslon Condensed, standing in for Eighties Comeback. Text: Schibsted Grotesk, standing in for Lyyra.
-   Colour: Marble page, City Sky greys behind the garments, Canopy and Sandstone for the big blocks, Asphalt kept for the footer and text, Taxi only as a small signal (counts, pins).
+   Colour: white page, City Sky greys behind the garments, Canopy and Sandstone for the big blocks, Asphalt kept for the footer and text, Taxi only as a small signal (counts, pins).
    Idea: a shop window. The garments come first and the type is set tall. Everything else stays quiet so the apparel carries the colour. */
 @font-face{font-family:'Libre Caslon Condensed';src:url(/fonts/libre-caslon-condensed-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'Libre Caslon Condensed';src:url(/fonts/libre-caslon-condensed-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
@@ -9,7 +9,7 @@
 @font-face{font-family:'Schibsted Grotesk';src:url(/fonts/schibsted-grotesk-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
 
 :root{
-  --marble:#f1ede6; --paper:#fbfbfa; --stone:#d3d8d9; --sand:#c9bdab; --sky:#a5b9c6; --canopy:#333e2c;
+  --marble:#f1ede6; --paper:#f4f5f5; --page:#ffffff; --stone:#d3d8d9; --sand:#c9bdab; --sky:#a5b9c6; --canopy:#333e2c;
   --ink:#141114; --rubber:#47403e; --steel:#55575c; --concrete:#87888a;
   --taxi:#d89833; --brick:#a85840;
   --line:rgba(20,17,20,.13); --line2:rgba(20,17,20,.24);
@@ -20,7 +20,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--marble);color:var(--ink);font:16px/1.55 var(--sans);letter-spacing:-.005em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 var(--sans);letter-spacing:-.005em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 body.lock{overflow:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -53,7 +53,7 @@ h3{font-size:clamp(24px,2.2vw,30px);line-height:1.02}
 /* announcement + header */
 .strip{background:var(--canopy);color:var(--marble);font-size:13px;text-align:center;padding:8px var(--pad)}
 .strip span+span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--sky);margin:0 14px 2px;vertical-align:middle}
-.hdr{position:sticky;top:0;z-index:40;background:rgba(241,237,230,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .hdr .wrap{display:flex;align-items:center;gap:28px;height:68px}
 .logo{display:block;color:var(--ink);flex:none}
 .logo svg{height:21px;width:auto;display:block}
@@ -68,7 +68,7 @@ h3{font-size:clamp(24px,2.2vw,30px);line-height:1.02}
 .burger{display:none;background:none;border:0;width:44px;height:44px;padding:10px;cursor:pointer}
 .burger i{display:block;height:1.5px;background:var(--ink);margin:6px 0}
 @media(max-width:1080px){
-  .nav{position:fixed;inset:68px 0 auto 0;flex-direction:column;background:var(--marble);padding:12px var(--pad) 24px;border-bottom:1px solid var(--line);display:none}
+  .nav{position:fixed;inset:68px 0 auto 0;flex-direction:column;background:var(--page);padding:12px var(--pad) 24px;border-bottom:1px solid var(--line);display:none}
   .nav.open{display:flex}
   .nav a{font-size:20px;padding:14px 4px}
   .burger{display:block;order:3}

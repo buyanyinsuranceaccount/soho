@@ -1,6 +1,6 @@
 
 /* the client portal: a short overview, then one page per job (Michael, 18 Dec) */
-body{background:var(--marble)}
+body{background:var(--page)}
 .shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
 .side{position:sticky;top:0;height:100vh;background:var(--rubber);color:var(--marble);display:flex;flex-direction:column;padding:22px 14px}
 .side .logo{color:var(--marble);padding:0 10px 22px}

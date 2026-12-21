@@ -12,7 +12,7 @@
 <style>
 html,body{height:100%}
 body{display:grid;grid-template-rows:64px minmax(0,1fr);background:var(--stone)}
-.top{display:flex;align-items:center;gap:16px;padding:0 18px;background:var(--marble);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:16px;padding:0 18px;background:var(--page);border-bottom:1px solid var(--line)}
 .top .logo svg{height:18px}
 .top .what{margin:0 auto;text-align:center;font-size:14.5px;line-height:1.25}
 .top .what b{display:block;font-size:15.5px}
@@ -94,7 +94,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .step input{width:56px;text-align:center;border:0;background:none;font-weight:600;font-size:15px}
 @media(max-width:760px){.startg{grid-template-columns:1fr}.mini{grid-template-columns:1fr 1fr}.pp-h{flex-direction:column;align-items:start}}
 /* product picker */
-.pick{position:fixed;inset:0;z-index:50;background:var(--marble);overflow:auto;padding:clamp(24px,4vw,56px) var(--pad)}
+.pick{position:fixed;inset:0;z-index:50;background:var(--page);overflow:auto;padding:clamp(24px,4vw,56px) var(--pad)}
 .pick h1{font-size:clamp(48px,6vw,88px)}
 .pick .grid{margin-top:32px}
 @media(max-width:900px){
